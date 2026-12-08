@@ -1,0 +1,85 @@
+<NAME>
+contract_first_validation
+</NAME>
+
+<DESCRIPTION>
+Move validation earlier, where it can influence the implementation rather than merely confirm it. The feedback shows that a mandatory late review did not reliably correct failures, while the simpler archived harness scored higher. This is suggestive rather than proof, but supports removing the submission interception.
+
+For repository tasks, explicitly trace helper preconditions, initialization order, and alternate paths before editing, then select a check that distinguishes a genuine fix from a superficially plausible one. This generalizes to overridden methods, shared helpers, and data-conversion pipelines without encoding any particular task’s solution.
+
+Also expose remaining calls and elapsed-time budget in tool responses so the agent can adapt its investigation and reserve time for submission. Submission itself remains immediate and predictable.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+  let reviewRequested = false;
+=======
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+      return { content: [{ type: 'text', text: displayed }],
+        details: {}, terminate: api.done };
+=======
+      const callsLeft = Math.max(0, task.limits.max_llm_calls - modelCalls);
+      const secondsLeft = Math.max(0, Math.floor(
+        task.limits.wall_clock_s - (Date.now() - startedAt) / 1000));
+      const budget = api.done ? '' : `\n[Harness budget: ${callsLeft} model calls, approximately ${secondsLeft}s remaining.${
+        callsLeft <= 2 || secondsLeft <= 30
+          ? ' Finish the implementation and submit now; avoid optional investigation.'
+          : ''
+      }]`;
+      return { content: [{ type: 'text', text: displayed + budget }],
+        details: {}, terminate: api.done };
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    tool('submit', 'Submit for grading. If budget permits, the first request triggers a one-time pre-submission review without spending a grading attempt.',
+      schema(task.kind === 'lcb' ? { code: string } : {}),
+      async args => {
+        const callsLeft = task.limits.max_llm_calls - modelCalls;
+        const secondsLeft = task.limits.wall_clock_s - (Date.now() - startedAt) / 1000;
+        if (!reviewRequested && callsLeft >= 3 && secondsLeft >= 45) {
+          reviewRequested = true;
+          return {
+            submitted: false,
+            message: `One-time review checkpoint; no grading attempt was used.
+Review the candidate you just prepared as a skeptical maintainer. Do not rewrite
+a sound solution merely to make changes. Spend at most two model turns reviewing
+and correcting concrete defects, then call submit again.
+${task.kind === 'lcb' ? `Check the submitted code against the exact interface and largest constraints.
+Try to falsify the algorithm with a small adversarial case or a brute-force
+comparison. Check ties, boundaries, state updates, and the claimed complexity.
+Submit the complete corrected source, or the original source if it remains sound.` : `Inspect the actual git diff and surrounding implementation, not just your summary.
+Trace the reported input through the modified path: are required fields initialized
+before use, are shared helpers called in the right order, and do alternate paths
+preserve existing behavior? Check the issue's requirements against nearby tests.
+Run one discriminating behavioral check if practical. If dependencies prevent
+execution, explicitly reason through the relevant helper contracts and branches;
+a syntax check alone is not behavioral evidence. Fix only concrete issues found.`}`,
+          };
+        }
+        return api.submit(args.code);
+      }),
+=======
+    tool('submit', 'Submit the current solution for grading immediately.',
+      schema(task.kind === 'lcb' ? { code: string } : {}),
+      args => api.submit(args.code)),
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+- Locate the relevant implementation and nearby tests with targeted searches.
+  Understand the root cause and existing contracts before editing.
+- Make a minimal general fix consistent with repository conventions. Preserve
+=======
+- Locate the relevant implementation and nearby tests with targeted searches.
+  Understand the root cause and existing contracts before editing.
+- Before editing, trace one failing input from the public entry point to the
+  incorrect result. Inspect the bodies of helpers you intend to reuse: their
+  required state, initialization order, mutations, and return conventions.
+  A helper used by a sibling implementation may depend on setup absent here.
+  Keep this investigation targeted to the affected path, not the whole repository.
+- Choose a discriminating regression check: it should fail on the original code
+  and exercise the precise missing behavior, not merely import or compile.
+  Include one contrasting supported case that should remain unchanged. Where
+  the path splits or converts data, check whether required metadata and options
+  survive that transformation. Use nearby tests to establish expected behavior.
+- Make a minimal general fix consistent with repository conventions. Preserve
+>>>>>>> REPLACE
+</DIFF>

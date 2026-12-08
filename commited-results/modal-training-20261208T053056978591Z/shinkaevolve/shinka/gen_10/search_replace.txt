@@ -1,0 +1,64 @@
+<NAME>
+pre_submit_contract_review
+</NAME>
+
+<DESCRIPTION>
+Add a one-time, budget-aware review checkpoint before repository submission. The feedback shows a failed patch being submitted with substantial budget remaining after dependency problems prevented behavioral testing. More environment probing is unlikely to resolve that uncertainty; reviewing the actual diff against the specification and surrounding contracts may.
+
+The checkpoint exposes the final diff and asks for concrete counterexample analysis, emphasizing initialization, transformed data, and unchanged behavior. It does not consume a grading attempt, require speculative edits, or repeatedly block submission. Algorithm tasks and tasks near their budget limits retain immediate submission.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+  const startedAt = Date.now();
+  let modelCalls = 0;
+=======
+  const startedAt = Date.now();
+  let modelCalls = 0;
+  let submissionReviewRequested = false;
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+    tool('submit', 'Submit the current solution for grading immediately.',
+      schema(task.kind === 'lcb' ? { code: string } : {}),
+      args => api.submit(args.code)),
+=======
+    tool('submit', 'Submit the current solution for grading. For repository tasks, the first call may request a final review without consuming a submission attempt; call again after reviewing.',
+      schema(task.kind === 'lcb' ? { code: string } : {}),
+      async args => {
+        const callsLeft = task.limits.max_llm_calls - modelCalls;
+        const secondsLeft = task.limits.wall_clock_s - (Date.now() - startedAt) / 1000;
+        if (task.kind === 'swe' && !submissionReviewRequested &&
+            callsLeft >= 4 && secondsLeft >= 90) {
+          submissionReviewRequested = true;
+          let diff;
+          try {
+            diff = await api.exec(
+              'git diff --check; git status --short; git diff --no-ext-diff --stat; git diff --no-ext-diff --unified=5',
+              15);
+          } catch (error) {
+            diff = { error: String(error.message || error) };
+          }
+          const rendered = JSON.stringify(diff);
+          return {
+            submitted: false,
+            review: `Final review checkpoint; no grading attempt has been used.
+Review the actual patch below as a skeptical maintainer, not just your intended fix.
+1. Re-read the task requirements and identify any requirement not covered by this diff.
+2. Trace a concrete affected input through the changed code. Verify helper preconditions,
+   initialization order, and whether options or metadata survive copies and conversions.
+3. Try to falsify the fix with one contrasting supported case: defaults versus explicit
+   options, alternate shapes/types, or repeated calls, whichever is relevant here.
+If runtime tests were blocked, inspect the actual surrounding implementation and helper
+bodies for the highest-risk assumption instead of treating syntax checks as validation.
+Use targeted tools only where this review exposes uncertainty. Fix concrete defects,
+but do not broaden the patch or refactor merely to satisfy this checkpoint.
+If no defect is found, briefly state the evidence and call submit again.`,
+            diff: rendered.length <= 16000 ? rendered
+              : rendered.slice(0, 8000) + '\n...[diff truncated; inspect affected files selectively]...\n'
+                + rendered.slice(-8000),
+          };
+        }
+        return api.submit(args.code);
+      }),
+>>>>>>> REPLACE
+</DIFF>

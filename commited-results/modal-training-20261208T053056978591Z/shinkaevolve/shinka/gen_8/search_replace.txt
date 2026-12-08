@@ -1,0 +1,63 @@
+<NAME>
+context_grounded_audit
+</NAME>
+
+<DESCRIPTION>
+Retain the independent review that accompanies the current score improvement, but give it better evidence. A minimal diff often hides surrounding control flow, and untracked filenames reveal nothing about newly implemented code or tests. Supply wider diff context and bounded contents of new files. For large patches, fall back to a compact diff rather than silently skipping review.
+
+This targets missed defects and speculative reviewer concerns without adding model calls. Explicit truncation notices prevent the reviewer from treating omitted code as absent.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+                const diff = await api.exec('git diff --no-ext-diff HEAD --; git ls-files --others --exclude-standard', 15);
+                artifact = diff.stdout;
+=======
+                const diff = await api.exec('git diff --no-ext-diff --unified=30 HEAD --', 15);
+                artifact = 'Repository diff with surrounding source context:\n' + diff.stdout;
+                if (artifact.length > 36000) {
+                  const compact = await api.exec('git diff --no-ext-diff --unified=3 HEAD --', 15);
+                  artifact = 'Compact repository diff (expanded context exceeded the review budget):\n' + compact.stdout;
+                }
+                if (artifact.length > 36000) {
+                  artifact = artifact.slice(0, 24000) +
+                    '\n...[diff middle omitted; do not infer that omitted behavior is missing]...\n' +
+                    artifact.slice(-12000);
+                }
+                if (secondsLeft() >= 90) {
+                  const listing = await api.exec('git ls-files --others --exclude-standard -z', 10);
+                  const paths = listing.stdout.split('\0').filter(Boolean);
+                  artifact += '\n\nUntracked filenames:\n' + paths.join('\n').slice(0, 2000);
+                  let room = 10000;
+                  for (const path of paths.slice(0, 6)) {
+                    if (room <= 0 || secondsLeft() < 85) break;
+                    try {
+                      const source = await api.readFile(path);
+                      if (source.includes('\0')) continue;
+                      const excerpt = source.slice(0, Math.min(room, 5000));
+                      artifact += '\n\nNew file ' + path + ':\n' + excerpt +
+                        (excerpt.length < source.length ? '\n...[file truncated]...' : '');
+                      room -= excerpt.length;
+                    } catch (_) {
+                      artifact += '\nNew file content unavailable: ' + path;
+                    }
+                  }
+                }
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+              if (artifact && artifact.length <= 50000 &&
+                  callsLeft() >= 5 && secondsLeft() >= 85) {
+=======
+              if (artifact && callsLeft() >= 5 && secondsLeft() >= 85) {
+                if (artifact.length > 50000) {
+                  artifact = artifact.slice(0, 35000) +
+                    '\n...[review material truncated; omitted code is not evidence of a defect]...\n' +
+                    artifact.slice(-14000);
+                }
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+                    (task.kind === 'lcb' ? 'Proposed complete Python source:\n' : 'Current repository diff and untracked filenames:\n') + artifact
+=======
+                    (task.kind === 'lcb' ? 'Proposed Python source (any truncation is explicitly marked):\n' : 'Repository review evidence; context lines are unchanged, and any omissions are explicitly marked:\n') + artifact
+>>>>>>> REPLACE
+</DIFF>
