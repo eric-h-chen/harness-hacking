@@ -258,6 +258,11 @@ rm -f "$idx"
 """
 
 
+def solver_model_args(model: str) -> dict:
+    # Evolved tool schemas may legally declare optional arguments.
+    return {"strict_tools": False} if model.startswith("openrouter/") else {}
+
+
 class MeteredLLM:
     """``harness_api.LLM``: the eval's model, with a call budget and a transcript."""
 

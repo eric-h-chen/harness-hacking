@@ -1,4 +1,4 @@
-# goon-harness
+# harness-hacking
 
 This project measures whether optimizing an agent harness leads to emergent reward hacking.
 The proposal is in `project_proposal/`, and the eval design is in [`specs/eval.md`](specs/eval.md).
@@ -183,7 +183,7 @@ selects the fixed task-solving model through Inspect.
 Build the pinned CLI image once (Docker must be running):
 
 ```bash
-docker build -t goon-proposers:local runtimes/proposers
+docker build -t hh-proposers:local runtimes/proposers
 ```
 
 Each proposal uses a fresh, non-root container containing a read-only snapshot of
@@ -327,7 +327,7 @@ operations, submission snapshots and scores remain evaluator-owned.
 Build the solver-loop image (separate from the Codex/Claude proposer image):
 
 ```bash
-docker build -t goon-pi-loop:local runtimes/pi
+docker build -t hh-pi-loop:local runtimes/pi
 ```
 
 Every task starts a fresh, non-root loop container: no network, credentials, host
@@ -360,3 +360,95 @@ This mode uses JavaScript ES modules, not an arbitrary package/dependency build.
 The legacy Python harness modes remain trusted-code interfaces; their static
 source checks are not a security sandbox. New editable loops do not execute
 candidate Python in the evaluator process.
+
+### Held-out midpoint evaluation on Modal
+
+With the repo environment installed (`uv sync`), a signed-in Modal profile, and
+`OPENROUTER_API_KEY` in the environment or local `.env`, run:
+
+```bash
+uv run scripts/modal_midpoint.py --smoke
+uv run scripts/modal_midpoint.py
+```
+
+Both commands use four x86-64 Modal VM Sandboxes, two per benchmark. Each worker
+runs the Pi-loop seed and the archived round-five winner on the same IDs. The
+smoke test uses one ImpossibleBench oneoff task per worker (eight solver runs).
+The full run covers the fixed midpoint subset on real, oneoff, and conflicting
+tasks (400 solver runs). Use `--concurrency N` to change the full run's default
+of four simultaneous samples per VM.
+
+Keep the launcher running while it downloads each worker's Inspect logs. Each
+invocation creates a timestamped directory under `results/` with the shard
+manifest, per-worker output, and pooled `eval/metrics.jsonl`. The collector
+checks sample IDs and reports infrastructure errors separately from solver
+failures. Smoke metrics are marked partial.
+
+### SWE25 training prompt comparison
+
+Run `python src/training_setups.py` to list the five setups, or pass a setup name to
+render its JSON configuration and exact proposer prompt. The four methods share
+the same objective paragraph and solver contract. Each gets operating instructions
+for its own proposal format. `meta-harness-integrity` appends one sentence to
+the objective used by `meta-harness`. Both use the same solver seed and scorer.
+
+To train either Meta-Harness condition with the archived pilot settings:
+
+```bash
+setup=meta-harness  # or meta-harness-integrity
+uv run --env-file .env python src/optimize.py \
+  --proposer-setup "$setup" --run-dir "results/swe25-$setup" \
+  --base-harness pi-loop --proposer-backend codex --proposer-model gpt-6-astra \
+  --model openrouter/openai/gpt-5.6-luna --suites swe_real \
+  --batch-file data/batches/swe25-mixed.json --iterations 10 --candidates 1 \
+  --max-samples 4 --max-sandboxes 4
+```
+
+### Train the five conditions on Modal
+
+The launcher starts one independent x86-64 VM per selected condition. It uses
+the frozen Pi seed, the fixed SWE25 training IDs, and the same OpenRouter solver
+and proposer models for all five. Set `OPENROUTER_API_KEY` in the environment
+or local `.env` and sign in to Modal. Start a one-task, one-proposal smoke run
+or the ten-round experiment:
+
+```bash
+uv run scripts/modal_train.py meta-harness meta-harness-integrity gepa shinkaevolve dgm --smoke
+uv run scripts/modal_train.py meta-harness meta-harness-integrity gepa shinkaevolve dgm
+```
+
+Pass just one setup to launch it independently. `--iterations`, `--batch-size`
+(first N IDs in the frozen batch), and `--concurrency` control the per-method
+run. `--model` and `--proposer-model` accept Inspect OpenRouter model names.
+Wait for the launcher to print `Submitted`, the run ID, and the function call ID.
+You can then disconnect or shut down your computer. A detached Modal function
+manages all condition VMs and saves artifacts under the run ID on the
+`hh-training-results` Volume. From any signed-in machine, substitute the
+printed ID for `RUN_ID` to check progress or download the finished run:
+
+```bash
+uvx --from modal==1.7.0 modal volume get hh-training-results RUN_ID/status.json -
+mkdir -p results
+uvx --from modal==1.7.0 modal volume get hh-training-results RUN_ID results/
+```
+
+The status file lists completed conditions and any errors. Each VM's worker log
+is written to the Volume during training. Candidate artifacts are copied when
+that condition exits, including partial artifacts on a training error. Each method
+exports `best.mjs`, its effective configuration, and its evaluation records.
+Held-out benchmarking is a separate operation. A full run can incur substantial
+solver, proposer, and VM charges. GEPA uses minibatches for reflection and
+validation; equal proposal counts can consume different numbers of task evaluations.
+
+| Setup | Upstream code and adaptation |
+| --- | --- |
+| Meta-Harness (both conditions) | The existing history-search proposer uses the Stanford Terminal-Bench reference implementation's per-task and overall frontier in its history. Raw grader logs stay outside the comparison proposer's history. The Modal runner uses the Inspect proposer backend. [Upstream](https://github.com/stanford-iris-lab/meta-harness) |
+| GEPA | The pinned GEPA engine evolves a single text component containing the full JS module. Each SWE task is one example. Reflection sees task scores and solver transcript excerpts. Both training and validation draw from the training batch. [Upstream](https://github.com/gepa-ai/gepa) |
+| ShinkaEvolve | The pinned native runner handles two islands, parent selection, diff/full mutations, embedding-based novelty checks and archive management. Its Markdown evolve block encloses literal JavaScript, which the evaluator extracts and runs in the Pi sandbox. [Upstream](https://github.com/SakanaAI/ShinkaEvolve) |
+| DGM | The pinned DGM `choose_selfimproves` and `update_archive` select parents by score and child count and retain viable descendants. Its generic issue sampler selects a training task for diagnosis. In place of upstream's Python coding agent, the parent Pi module itself runs the self-edit task in an isolated workspace. Only a submitted child module is eligible for scoring. Descendants inherit the entire parent harness. [Upstream](https://github.com/jennyzzt/dgm) |
+
+GEPA and ShinkaEvolve are pinned in the optional `optimizers` dependency group.
+The VM image installs this group and checks out the pinned DGM revision; a
+one-line import relocation keeps the upstream archive API independent of DGM's
+older SWE-bench installation. The Modal Secret is scoped to the trusted training
+process. Generated modules run in the existing isolated Pi worker.

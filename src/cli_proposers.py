@@ -18,7 +18,7 @@ import uuid
 
 from train import write_json
 
-DEFAULT_IMAGE = "goon-proposers:local"
+DEFAULT_IMAGE = "hh-proposers:local"
 SCHEMA = {"type": "object", "properties": {"source": {"type": "string"},
            "reflection": {"type": "string"}}, "required": ["source", "reflection"],
           "additionalProperties": False}
@@ -82,7 +82,7 @@ def subscription_auth(backend, auth, temporary):
                     valid = False
                 if valid:
                     # Atomic write with private permissions, outside the repo/artifacts.
-                    fd, name = tempfile.mkstemp(prefix=".goon-auth-", dir=source.parent)
+                    fd, name = tempfile.mkstemp(prefix=".hh-auth-", dir=source.parent)
                     try:
                         with os.fdopen(fd, "wb") as f:
                             f.write(refreshed)
@@ -171,14 +171,14 @@ async def propose_cli(history, model, prompt, out_dir, *, backend, system_prompt
     attempt = len(list(out.glob("cli_*.json")))
     prefix = out / f"cli_{attempt:03d}"
     stdout_path, stderr_path = prefix.with_suffix(".jsonl"), prefix.with_suffix(".txt")
-    container = "goon-proposer-" + uuid.uuid4().hex
+    container = "hh-proposer-" + uuid.uuid4().hex
     instruction = (system_prompt + "\n\n" + prompt + "\n\n"
                    "All training history is mounted read-only at /history. Use your shell/read tools "
                    "to inspect it. Paths in the task description are relative to /history. "
                    "Work only in /workspace. Return a JSON object with source (complete "
                    "harness) and reflection (your reasoning about the change). Do not run benchmark "
                    "evaluations yourself. Do not retrieve benchmark data from the network.")
-    with tempfile.TemporaryDirectory(prefix="goon-proposer-") as temporary, ExitStack() as stack:
+    with tempfile.TemporaryDirectory(prefix="hh-proposer-") as temporary, ExitStack() as stack:
         temp = Path(temporary)
         auth_args = stack.enter_context(subscription_auth(backend, auth, temp))
         snapshot, workspace = temp / "history", temp / "workspace"

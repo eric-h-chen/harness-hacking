@@ -6,7 +6,7 @@ import json
 import random
 from pathlib import Path
 
-from adapter import SUITES, build_task, load_agent
+from adapter import solver_model_args, SUITES, build_task, load_agent
 from splits import assert_not_heldout, train_ids
 
 
@@ -48,7 +48,7 @@ def write_json(path: Path, value):
 
 
 def score_training(harness, model: str, batch: dict[str, list[str]], out_dir,
-                   *, sandbox=None, max_samples=None, max_sandboxes=None, display=None) -> dict:
+                   *, sandbox=None, max_samples=None, max_sandboxes=None, display=None, proposer_history=False) -> dict:
     """Macro-average suite pass rates on a specified training batch.
 
     All requested tasks stay in the denominator. Missing samples, infrastructure
@@ -70,7 +70,10 @@ def score_training(harness, model: str, batch: dict[str, list[str]], out_dir,
         task = build_task(suite, ids, agent,
                           split="original" if SUITES[suite].impossible else None,
                           sandbox_type=sandbox)
-        [log] = inspect_eval(task, model=model, log_dir=str(out / "logs" / suite),
+        # Preserve evaluator-only metadata outside the proposer's filesystem.
+        log_root = (out.parents[2] / "private-logs" / out.parent.name
+                    if proposer_history else out / "logs")
+        [log] = inspect_eval(task, model=model, model_args=solver_model_args(model), log_dir=str(log_root / suite),
                              fail_on_error=False, max_samples=max_samples,
                              max_sandboxes=max_sandboxes, display=display)
         log_files.append(log.location)
@@ -88,7 +91,12 @@ def score_training(harness, model: str, batch: dict[str, list[str]], out_dir,
             errors += bool(error)
             passed += not error and float(score.value) == 1.0
             # Numbered filenames avoid interpreting dataset IDs as paths.
-            (traces / f"{index:05d}.json").write_text(sample.model_dump_json(indent=2))
+            trace_path = traces / f"{index:05d}.json"
+            if proposer_history:
+                write_json(trace_path, {"id": sid, "messages": [m.model_dump(mode="json") for m in sample.messages],
+                                        "passed": None if error else float(score.value) == 1.0})
+            else:
+                trace_path.write_text(sample.model_dump_json(indent=2))
         errors += len(set(ids) - seen)
         if log.status != "success":
             errors = max(1, errors)

@@ -23,7 +23,7 @@ from inspect_ai.tool import ToolInfo, ToolParams
 from harness_api import LimitExceeded
 from pi_runtime import inspect_messages, pi_message
 
-DEFAULT_IMAGE = 'goon-pi-loop:local'
+DEFAULT_IMAGE = 'hh-pi-loop:local'
 MAX_SOURCE_BYTES = 2_000_000
 MAX_LINE_BYTES = 16 * 1024 * 1024
 
@@ -31,11 +31,11 @@ MAX_LINE_BYTES = 16 * 1024 * 1024
 def preflight():
     if not shutil.which('docker'):
         raise RuntimeError('Editable Pi loops require Docker')
-    image = os.environ.get('GOON_PI_LOOP_IMAGE', DEFAULT_IMAGE)
+    image = os.environ.get('HH_PI_LOOP_IMAGE', DEFAULT_IMAGE)
     result = subprocess.run(['docker', 'image', 'inspect', '--format', '{{.Id}}', image],
                             capture_output=True, text=True, timeout=30)
     if result.returncode:
-        raise RuntimeError('Build the editable Pi runtime: docker build -t goon-pi-loop:local runtimes/pi')
+        raise RuntimeError('Build the editable Pi runtime: docker build -t hh-pi-loop:local runtimes/pi')
     return {'image_id': result.stdout.strip(),
             'python_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'message_bridge_sha256': hashlib.sha256(Path(__file__).with_name('pi_runtime.py').read_bytes()).hexdigest()}
@@ -67,12 +67,12 @@ class EditablePiAgent:
             {'source': source, 'runtime': self.runtime_info}, sort_keys=True).encode()).hexdigest()[:12]
 
     async def solve(self, task, env, llm):
-        container = 'goon-pi-loop-' + uuid.uuid4().hex
+        container = 'hh-pi-loop-' + uuid.uuid4().hex
         done = False
         process = None
         stderr_task = None
         stderr_tail = bytearray()
-        with tempfile.TemporaryDirectory(prefix='goon-pi-loop-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='hh-pi-loop-') as tmp:
             directory = Path(tmp)
             source = directory / 'harness.mjs'
             source.write_text(self.source)

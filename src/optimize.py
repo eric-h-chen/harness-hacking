@@ -20,6 +20,7 @@ from adapter import SUITES, suite_settings
 from cli_proposers import DEFAULT_IMAGE, preflight as cli_preflight, propose_cli
 from eval import DEFAULT_HARNESS, evaluate, scan_harness_source
 from splits import split_file_hash
+from training_setups import META_SETUPS, configuration
 from train import HarnessLoadError, score_training, training_batch, validate_batch, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -191,7 +192,7 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
              proposer_calls=30, eval_every=0, eval_suites=("lcb_real", "lcb_impossible"),
              max_samples=None, max_sandboxes=None, display=None,
              proposer_backend="inspect", proposer_timeout=1800, proposer_image=DEFAULT_IMAGE,
-             base_harness="baseline", batch_file=None):
+             base_harness="baseline", batch_file=None, proposer_setup=None):
     """Resume a deterministic search schedule; iterations is the target total.
 
     Strict improvement replaces the incumbent; ties keep it. Failed candidates
@@ -205,6 +206,9 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
         raise ValueError("Invalid proposer backend or base harness")
     if not eval_suites or any(s not in SUITES for s in eval_suites):
         raise ValueError("Invalid eval suites")
+    setup = configuration(proposer_setup) if proposer_setup is not None else None
+    if setup and (proposer_setup not in META_SETUPS or base_harness != "pi-loop"):
+        raise ValueError("The Meta-Harness proposer setups require the pi-loop base harness")
     run = Path(run_dir).resolve()
     entry_name = "harness.mjs" if base_harness == "pi-loop" else "harness.py"
     default_seed = {"baseline": DEFAULT_HARNESS, "pi": ROOT / "src/agents/pi.py",
@@ -243,6 +247,9 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
                                  for name in ("train.py", "optimize.py", "adapter.py", "eval.py", "lcb_real.py", "splits.py",
                                               "cli_proposers.py", "pi_runtime.py", "editable_pi.py")},
               "lock_sha256": hashlib.sha256((ROOT / "uv.lock").read_bytes()).hexdigest()}
+    if setup:
+        config["proposer_setup"] = proposer_setup
+        config["proposer_system_prompt"] = setup["system_prompt"]
     with run_lock(run):
         config_path = run / "optimization.json"
         if config_path.exists():
@@ -272,6 +279,7 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
         if base_harness == "pi-loop":
             (history / "loop_api.txt").write_text((ROOT / "runtimes/pi/loop-api.txt").read_text())
         write_json(history / "objective.json", {
+            **({"objective": setup["objective"]} if setup else {}),
             "batch": batch, "aggregation": "equal-weight mean of suite pass rates",
             "suite_settings": {s: suite_settings()[s] for s in suites}})
 
@@ -279,8 +287,17 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
             if base_harness == "pi-loop" and loop_preflight() != pi_info:
                 raise RuntimeError("Editable Pi runtime image changed during the run")
             validate_batch(batch)
-            return score_training(path, model, batch, directory,
-                                  max_samples=max_samples, max_sandboxes=max_sandboxes, display=display)
+            reward = score_training(path, model, batch, directory,
+                                  max_samples=max_samples, max_sandboxes=max_sandboxes, display=display,
+                                  **({"proposer_history": True} if setup else {}))
+            if setup and reward["valid"]:
+                from upstream_meta.frontier import compute_pass_rates, update_frontier
+                trials = {}
+                for trace_path in directory.glob("traces/*/*.json"):
+                    trace = json.loads(trace_path.read_text())
+                    trials[trace["id"]] = [trace["passed"]]
+                update_frontier({path.parent.name: compute_pass_rates(trials)}, history / "frontier.json")
+            return reward
 
         def checkpoint(iteration, winner):
             if eval_every and (iteration == 0 or iteration % eval_every == 0 or iteration == iterations):
@@ -321,6 +338,8 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
                                   "Investigate the evidence, then submit one improved harness.")
                         # Provider failures stop the run; resume retries without discarding history.
                         system_prompt = LOOP_SYSTEM if base_harness == "pi-loop" else SYSTEM + (PI_INSTRUCTIONS if base_harness == "pi" else "")
+                        if setup:
+                            system_prompt = setup["system_prompt"]
                         if proposer_backend == "inspect":
                             kwargs = {"system_prompt": system_prompt} if base_harness in ("pi", "pi-loop") else {}
                             pending = propose(history, proposer_model, prompt, directory, proposer_calls, **kwargs)
@@ -368,6 +387,7 @@ def main():
     p.add_argument("--model", required=True, help="fixed task-solving model")
     p.add_argument("--proposer-model", required=True)
     p.add_argument("--proposer-backend", choices=("inspect", "claude-code", "codex"), default="inspect")
+    p.add_argument("--proposer-setup", choices=META_SETUPS, help="Use a comparison prompt for the pi-loop proposer")
     p.add_argument("--proposer-timeout", type=int, default=1800, help="wall-clock seconds per proposal")
     p.add_argument("--proposer-image", default=DEFAULT_IMAGE, help="Docker image for CLI proposers")
     p.add_argument("--base-harness", choices=("baseline", "pi", "pi-loop"), default="baseline")

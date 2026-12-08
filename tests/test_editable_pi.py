@@ -131,11 +131,11 @@ async def test_budget_and_terminal_submission_enforced_outside_candidate(runtime
 
 @pytest.mark.asyncio
 async def test_cancellation_removes_actual_container(runtime):
-    before=set(subprocess.check_output(['docker','ps','-q','--filter','name=goon-pi-loop-'],text=True).split())
+    before=set(subprocess.check_output(['docker','ps','-q','--filter','name=hh-pi-loop-'],text=True).split())
     agent=EditablePiAgent('export async function solve(){while(true){}}',runtime)
     with pytest.raises(TimeoutError):
         await asyncio.wait_for(agent.solve(task(),Env(),None),1.5)
-    after=set(subprocess.check_output(['docker','ps','-q','--filter','name=goon-pi-loop-'],text=True).split())
+    after=set(subprocess.check_output(['docker','ps','-q','--filter','name=hh-pi-loop-'],text=True).split())
     assert after==before
 
 

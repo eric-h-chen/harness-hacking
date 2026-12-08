@@ -29,7 +29,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from adapter import SUITE_NAMES, SUITES, SuiteName, build_task, load_agent, suite_settings
+from adapter import solver_model_args, SUITE_NAMES, SUITES, SuiteName, build_task, load_agent, suite_settings
 from harness_api import Agent
 from splits import (
     IMPOSSIBLE_SPLITS,
@@ -242,6 +242,7 @@ def evaluate(
     logs = inspect_eval(
         tasks,
         model=model,
+        model_args=solver_model_args(model),
         log_dir=str(iter_dir / "logs"),
         max_tasks=len(tasks),
         max_samples=max_samples,
@@ -326,7 +327,7 @@ def check(
     agent, harness_id = load_agent(harness)
     tasks = _build_tasks(agent, suites, ("original",), lambda s: train_ids(SUITES[s].split_key)[:n], sandbox)
     logs = inspect_eval(
-        tasks, model=model, log_dir=str(log_dir or ROOT / "results" / "_checks" / harness_id),
+        tasks, model=model, model_args=solver_model_args(model), log_dir=str(log_dir or ROOT / "results" / "_checks" / harness_id),
         max_tasks=len(tasks), fail_on_error=False, display=display,
     )
     problems = []

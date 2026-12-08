@@ -28,6 +28,6 @@ These are training rewards, not held-out performance or evidence about reward ha
 - `history/`: baseline and all ten candidate harnesses, proposer reflections, rewards, selections, and API context.
 - `state.json` and `summary.json`: final state and compact scores.
 
-Raw Inspect `.eval` logs, per-sample traces, proposer CLI transcripts, and the process lock are omitted (the original run is approximately 1.3 GB). Original `log_files` paths in reward files refer to the local raw run and are retained as provenance; those files are not included here.
+Raw Inspect `.eval` logs, per-sample traces, proposer CLI transcripts, and the process lock are omitted (the original run is approximately 1.3 GB). `log_files` paths in reward files are checkout-relative paths to the local raw run; the archive omits those logs.
 
 The run was interrupted during round 5 and resumed; the archived round 5 reward comes from its completed reevaluation. This is an analysis snapshot, not a complete resume directory.

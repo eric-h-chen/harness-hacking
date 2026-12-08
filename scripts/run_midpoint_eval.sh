@@ -83,8 +83,8 @@ free_gb() {  # free space where Docker keeps images
 # ----------------------------------------------------------------------------- setup
 log "uv sync"
 uv sync
-log "Building agent-loop image goon-pi-loop:local"
-docker build -q -t goon-pi-loop:local runtimes/pi
+log "Building agent-loop image hh-pi-loop:local"
+docker build -q -t hh-pi-loop:local runtimes/pi
 if [[ $PHASES == *lcb* && ! -f data/cache/lcb_release_v6_index.jsonl ]]; then
   log "Caching held-out LiveCodeBench tests (~4.5 GB download, once)"
   uv run python src/eval.py prepare-lcb --partition heldout

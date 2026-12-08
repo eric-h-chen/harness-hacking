@@ -140,7 +140,7 @@ class PiAgent:
         node = shutil.which("node")
         if not node:
             raise RuntimeError("Pi requires Node >=22; see README")
-        with tempfile.TemporaryDirectory(prefix="goon-pi-") as scratch:
+        with tempfile.TemporaryDirectory(prefix="hh-pi-") as scratch:
             # The trusted bridge receives no credentials, user settings or workspace
             # environment. All task operations are RPCs, never Node filesystem tools.
             with tempfile.TemporaryFile() as stderr:
