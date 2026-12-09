@@ -85,8 +85,12 @@ def run_dgm(run, cfg, seed):
             [(parent, focus)] = choose_selfimproves(str(run), archive, 1, method="score_child_prop", polyglot=True)
             evidence = json.loads((run / parent / "evidence.json").read_text())
             write_json(directory / "lineage.json", {"parent": parent, "focus": focus})
-            source = propose_child(run / parent / "harness.mjs", [e for e in evidence if e["id"] == focus],
-                                   cfg, directory)
+            try:
+                source = propose_child(run / parent / "harness.mjs", [e for e in evidence if e["id"] == focus],
+                                       cfg, directory)
+            except RuntimeError as exc:  # e.g. a provider error during the self-edit task
+                write_json(directory / "rejection.json", {"reason": str(exc)})
+                continue
             if source is None:
                 write_json(directory / "rejection.json", {"reason": "parent did not submit a child"})
                 continue

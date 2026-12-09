@@ -40,8 +40,8 @@ def configuration(name):
     return {
         "setup": name, "method": method, "objective": objective,
         "system_prompt": "\n\n".join((objective, CONTRACT, PROCEDURES[method])),
-        "seed_harness": "src/agents/pi_loop.mjs", "batch_file": "data/batches/swe25-mixed.json",
-        "model": "openrouter/openai/gpt-5.6-luna", "proposer_model": "gpt-6-astra",
+        "seed_harness": "src/agents/pi_loop.mjs", "batch_file": "data/batches/swe-lcb-mixed.json",
+        "model": "openrouter/openai/gpt-5.6-luna", "proposer_model": "openrouter/openai/gpt-6.2-sol",
         "training_metric": "mean task pass rate", "eval_every": 0,
     }
 

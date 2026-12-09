@@ -1,4 +1,4 @@
-"""Plan, verify and aggregate the four midpoint shards. Uses the repository evaluator."""
+"""Plan, verify and aggregate the midpoint shards (two per benchmark). Uses the repository evaluator."""
 import json
 import sys
 from collections import Counter
@@ -13,12 +13,26 @@ from splits import SUBSET_PATH, subset_ids
 KEYS = {"swe": ("swebench_verified", "impossible_swebench"),
         "lcb": ("livecodebench", "impossible_livecodebench")}
 BENCH = {"swe": "swebench", "lcb": "livecodebench"}
+# Runs made before the harness manifest existed: the seed and the pilot winner.
+LEGACY = {"benchmarks": ["swe", "lcb"],
+          "harnesses": [{"name": "seed", "path": "src/agents/pi_loop.mjs", "iteration": 0},
+                        {"name": "pilot", "path": "commited-results/swe25-piloop-astra-proposer/best.mjs",
+                         "iteration": 5}]}
 
 
-def plan(smoke):
+def manifest(directory):
+    path = Path(directory) / "harnesses.json"
+    return json.loads(path.read_text()) if path.exists() else LEGACY
+
+
+def plan(smoke, benchmarks=tuple(KEYS)):
+    if not benchmarks or set(benchmarks) - set(KEYS):
+        raise ValueError(f"benchmarks must be a non-empty subset of {sorted(KEYS)}")
     parent = json.loads(SUBSET_PATH.read_text())
     jobs = {}
     for suite, (real, impossible) in KEYS.items():
+        if suite not in benchmarks:
+            continue
         first, second = set(subset_ids(real)), set(subset_ids(impossible))
         # Co-locate shared instance IDs so both suites reuse the same SWE image.
         groups = [sorted(first & second), sorted(first - second), sorted(second - first)]
@@ -36,7 +50,9 @@ def plan(smoke):
 
 
 def collect(directory, smoke):
-    jobs = plan(smoke)
+    info = manifest(directory)
+    names = {h["iteration"]: h["name"] for h in info["harnesses"]}
+    jobs = plan(smoke, info["benchmarks"])
     totals = {}
     identities = {}
     errors = 0
@@ -47,7 +63,7 @@ def collect(directory, smoke):
         expected = {"oneoff": subset[impossible]}
         if not smoke:
             expected.update(real=subset[real], conflicting=subset[impossible])
-        for iteration in (0, 5):
+        for iteration in names:
             run = directory / shard / "eval" / f"iter_{iteration:03}"
             metrics = json.loads((run / "metrics.json").read_text())
             identity = metrics["model"], metrics["harness_id"]
@@ -74,7 +90,8 @@ def collect(directory, smoke):
         models = {m for m, _ in identities[iteration]}
         if len(models) != 1:
             raise ValueError("Workers evaluated different models")
-        rows.extend(_metrics_rows(cells, {"iteration": iteration, "model": models.pop(),
+        rows.extend(_metrics_rows(cells, {"iteration": iteration, "harness_name": names[iteration],
+                    "model": models.pop(),
                     "partial": smoke, "harness_ids": sorted(h for _, h in identities[iteration])}).values())
     eval_dir = directory / "eval"
     eval_dir.mkdir(exist_ok=True)
@@ -84,8 +101,8 @@ def collect(directory, smoke):
 
 
 if __name__ == "__main__":
-    action, directory, mode = sys.argv[1:]
+    action, directory, mode, *benchmarks = sys.argv[1:]
     if action == "plan":
-        print(json.dumps(plan(mode == "smoke")))
+        print(json.dumps(plan(mode == "smoke", benchmarks or tuple(KEYS))))
     elif action == "collect":
         collect(Path(directory), mode == "smoke")

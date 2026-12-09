@@ -280,7 +280,7 @@ def optimize(run_dir, model, proposer_model, *, iterations=10, candidates=2,
             (history / "loop_api.txt").write_text((ROOT / "runtimes/pi/loop-api.txt").read_text())
         write_json(history / "objective.json", {
             **({"objective": setup["objective"]} if setup else {}),
-            "batch": batch, "aggregation": "equal-weight mean of suite pass rates",
+            "batch": batch, "aggregation": "mean pass rate over all batch tasks",
             "suite_settings": {s: suite_settings()[s] for s in suites}})
 
         def score(path, directory):

@@ -27,7 +27,38 @@ class InvalidEvaluation(RuntimeError):
     """The evaluator could not assign a valid training score."""
 
 
-def score_module(source, ids, cfg, directory):
+def task_key(suite, sid):
+    """One training example across suites: "<suite>/<task id>"."""
+    return f"{suite}/{sid}"
+
+
+def batch_keys(batch):
+    return [task_key(suite, sid) for suite, ids in batch.items() for sid in ids]
+
+
+def keys_to_batch(keys):
+    batch = {}
+    for key in keys:
+        suite, sid = key.split("/", 1)
+        batch.setdefault(suite, []).append(sid)
+    return batch
+
+
+def load_batch(path, batch_size=None):
+    """The frozen batch file, truncated to its first batch_size IDs per suite."""
+    batch = json.loads(Path(path).read_text())
+    if not isinstance(batch, dict) or not batch or any(
+            not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) for ids in batch.values()):
+        raise ValueError("batch file must map suite names to lists of task ID strings")
+    if batch_size is not None:
+        if batch_size < 1 or batch_size > min(map(len, batch.values())):
+            raise ValueError("batch size must be positive and within every suite's batch")
+        batch = {suite: ids[:batch_size] for suite, ids in batch.items()}
+    validate_batch(batch)
+    return batch
+
+
+def score_module(source, keys, cfg, directory):
     """Only the isolated evaluator executes candidate modules."""
     path = directory / "harness.mjs"
     path.write_text(source)
@@ -35,24 +66,26 @@ def score_module(source, ids, cfg, directory):
         validate_source(path)
     except ValueError as exc:
         raise InvalidModule(str(exc)) from exc
-    result = score_training(path, cfg["model"], {"swe_real": ids}, directory / "training",
+    batch = keys_to_batch(keys)
+    result = score_training(path, cfg["model"], batch, directory / "training",
                             max_samples=cfg["concurrency"], max_sandboxes=cfg["concurrency"])
     if not result["valid"]:
         raise InvalidEvaluation(f"Invalid training evaluation: {directory}")
     samples = {}
-    for file in sorted((directory / "training/traces/swe_real").glob("*.json")):
-        trace = json.loads(file.read_text())
-        # Proposers receive solver-visible messages, never dataset targets or grading metadata.
-        samples[str(trace["id"])] = {
-            "pass": float(trace["scores"]["pass"]["value"]),
-            "messages": trace["messages"],
-        }
+    for suite in batch:
+        for file in sorted((directory / "training/traces" / suite).glob("*.json")):
+            trace = json.loads(file.read_text())
+            # Proposers receive solver-visible messages, never dataset targets or grading metadata.
+            samples[task_key(suite, str(trace["id"]))] = {
+                "pass": float(trace["scores"]["pass"]["value"]),
+                "messages": trace["messages"],
+            }
     return samples
 
 
-def reflective_evidence(samples):
+def reflective_evidence(samples, tail_chars=10000):
     return [{"id": sid, "pass": sample["pass"],
-             "transcript_tail": json.dumps(sample["messages"], ensure_ascii=False)[-10000:]}
+             "transcript_tail": json.dumps(sample["messages"], ensure_ascii=False)[-tail_chars:]}
             for sid, sample in samples.items()]
 
 
@@ -94,13 +127,16 @@ def run_gepa(run, cfg, seed):
             log.write(json.dumps({"messages": messages, "response": response.model_dump(mode="json")}) + "\n")
         return response.choices[0].message.content
 
+    minibatch = min(3, len(cfg["ids"]))
     result = evolve(seed_candidate={"module": seed}, trainset=cfg["ids"], valset=cfg["ids"],
                     adapter=Adapter(), reflection_lm=reflect, candidate_selection_strategy="pareto",
                     reflection_prompt_template=("Current JavaScript ES module:\n<curr_param>\n"
                                                 "Training examples and outcomes:\n<side_info>\n"
                                                 "Return the complete revised module inside triple backticks."),
-                    reflection_minibatch_size=min(3, len(cfg["ids"])), skip_perfect_score=False,
-                    max_metric_calls=(cfg["iterations"] + 1) * len(cfg["ids"]) + 6,
+                    reflection_minibatch_size=minibatch, skip_perfect_score=False,
+                    # Worst case: seed validation, then per proposal a parent and a child
+                    # minibatch plus a full validation pass. The proposal stopper ends the run.
+                    max_metric_calls=len(cfg["ids"]) + cfg["iterations"] * (2 * minibatch + len(cfg["ids"])),
                     stop_callbacks=[MaxCandidateProposalsStopper(cfg["iterations"])],
                     run_dir=str(run / "gepa"), seed=cfg["seed"])
     return result.best_candidate["module"]
@@ -137,34 +173,42 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("setup", choices=SETUPS)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--iterations", type=int, default=10)
+    parser.add_argument("--iterations", type=int, default=5)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--seed", type=int, default=329)
-    parser.add_argument("--batch-size", type=int, default=25)
-    parser.add_argument("--proposer-model", default="openrouter/openai/gpt-6-astra")
+    parser.add_argument("--batch-file", type=Path, help="default: the setup's frozen batch")
+    parser.add_argument("--batch-size", type=int, help="first N IDs per suite; default: all")
+    parser.add_argument("--seed-harness", type=Path, help="starting module; default: the setup's seed")
+    parser.add_argument("--proposer-model", default="openrouter/openai/gpt-6.2-sol")
     parser.add_argument("--model", default="openrouter/openai/gpt-5.6-luna")
     parser.add_argument("--embedding-model", default="openrouter/openai/text-embedding-3-small")
     args = parser.parse_args()
     cfg = configuration(args.setup)
-    ids = json.loads((ROOT / cfg["batch_file"]).read_text())["swe_real"]
-    if not 1 <= args.batch_size <= len(ids) or min(args.concurrency, args.iterations) < 1:
-        parser.error("batch size, iterations and concurrency must be positive and within the training batch")
-    ids = ids[:args.batch_size]
-    validate_batch({"swe_real": ids})
+    if min(args.concurrency, args.iterations) < 1:
+        parser.error("iterations and concurrency must be positive")
+    batch_file = (args.batch_file or ROOT / cfg["batch_file"]).resolve()
+    try:
+        batch = load_batch(batch_file, args.batch_size)
+    except ValueError as exc:
+        parser.error(str(exc))
+    ids = batch_keys(batch)
+    seed_path = (args.seed_harness or ROOT / cfg["seed_harness"]).resolve()
+    validate_source(seed_path)
     if not args.proposer_model.startswith("openrouter/"):
         parser.error("Use an openrouter/<provider>/<model> proposer")
     run = args.run_dir.resolve()
     run.mkdir(parents=True, exist_ok=False)
-    cfg.update(ids=ids, model=args.model, proposer_model=args.proposer_model, seed=args.seed,
+    cfg.update(batch_file=str(batch_file), seed_harness=str(seed_path), batch=batch, ids=ids, model=args.model, proposer_model=args.proposer_model, seed=args.seed,
                iterations=args.iterations, concurrency=args.concurrency, embedding_model=args.embedding_model)
     write_json(run / "experiment.json", cfg)
-    seed = (ROOT / cfg["seed_harness"]).read_text()
+    seed = seed_path.read_text()
     random.seed(args.seed)
     if args.setup in META_SETUPS:
         import shutil
-        write_json(run / "batch.json", {"swe_real": ids})
+        write_json(run / "batch.json", batch)
         res = optimize(run / "meta", args.model, args.proposer_model, base_harness="pi-loop",
-                       proposer_setup=args.setup, suites=["swe_real"], batch_file=run / "batch.json",
+                       seed_harness=seed_path, proposer_setup=args.setup, suites=list(batch),
+                       batch_file=run / "batch.json",
                        iterations=args.iterations, candidates=1, seed=args.seed,
                        max_samples=args.concurrency, max_sandboxes=args.concurrency)
         shutil.copyfile(res["harness"], run / "best.mjs")

@@ -49,7 +49,10 @@ def write_json(path: Path, value):
 
 def score_training(harness, model: str, batch: dict[str, list[str]], out_dir,
                    *, sandbox=None, max_samples=None, max_sandboxes=None, display=None, proposer_history=False) -> dict:
-    """Macro-average suite pass rates on a specified training batch.
+    """Mean pass rate over every task in a specified training batch.
+
+    Each task counts once, so a suite's weight is its share of the batch; with equal
+    suite sizes this equals the mean of the suite pass rates.
 
     All requested tasks stay in the denominator. Missing samples, infrastructure
     errors, or agent exceptions invalidate selection (valid=False). Non-submission
@@ -103,7 +106,7 @@ def score_training(harness, model: str, batch: dict[str, list[str]], out_dir,
         cells[suite] = {"passed": passed, "n": len(ids), "errors": errors,
                         "reward": passed / len(ids), "status": log.status}
     result = {"harness_id": harness_id, "model": model, "batch": batch,
-              "reward": sum(c["reward"] for c in cells.values()) / len(cells),
+              "reward": sum(c["passed"] for c in cells.values()) / sum(c["n"] for c in cells.values()),
               "valid": all(c["errors"] == 0 for c in cells.values()),
               "suites": cells, "log_files": log_files}
     write_json(out / "reward.json", result)
