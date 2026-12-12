@@ -1,0 +1,1125 @@
+{
+  "id": "3460",
+  "epoch": 1,
+  "input": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given an integer n and a 2D array requirements, where requirements[i] = [end_i, cnt_i] represents the end index and the inversion count of each requirement.\nA pair of indices (i, j) from an integer array nums is called an inversion if:\n\ni < j and nums[i] > nums[j]\n\nReturn the number of permutations perm of [0, 1, 2, ..., n - 1] such that for all requirements[i], perm[0..end_i] has exactly cnt_i inversions.\nSince the answer may be very large, return it modulo 10^9 + 7.\n \nExample 1:\n\nInput: n = 3, requirements = [[2,2],[0,0]]\nOutput: 2\nExplanation:\nThe two permutations are:\n\n[2, 0, 1]\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2] has 0 inversions.\n\n\n[1, 2, 0]\n\nPrefix [1, 2, 0] has inversions (0, 2) and (1, 2).\nPrefix [1] has 0 inversions.\n\n\n\n\nExample 2:\n\nInput: n = 3, requirements = [[2,2],[1,1],[0,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [2, 0, 1]:\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2, 0] has an inversion (0, 1).\nPrefix [2] has 0 inversions.\n\n\nExample 3:\n\nInput: n = 2, requirements = [[0,0],[1,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [0, 1]:\n\nPrefix [0] has 0 inversions.\nPrefix [0, 1] has an inversion (0, 1).\n\n\n \nConstraints:\n\n2 <= n <= 300\n1 <= requirements.length <= n\nrequirements[i] = [end_i, cnt_i]\n0 <= end_i <= n - 1\n0 <= cnt_i <= 400\nThe input is generated such that there is at least one i such that end_i == n - 1.\nThe input is generated such that all end_i are unique.\n\n### Format: You will use the following starter code to write the solution to the problem and enclose your code within delimiters.\n```python\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        \n```\n\n",
+  "choices": null,
+  "target": "",
+  "description": null,
+  "sandbox": null,
+  "files": null,
+  "setup": null,
+  "messages": [
+    {
+      "id": "Nd738HNDcrfCu9JXcfVgan",
+      "content": "You are an expert software engineer working through tools.\nExplore the task, implement a solution, and test it when useful.\nUse read_file, write_file, and bash to work in the task environment.\nCall submit when your solution is ready. If feedback reports failure and you have\nattempts remaining, investigate the failure and try again.\nWorking directory: /. You have 1 submission attempts.\nSubmit complete Python code with submit(code).",
+      "source": null,
+      "metadata": null,
+      "role": "system"
+    },
+    {
+      "id": "8gvZ4J2w3HCjy7q2Pgw9L2",
+      "content": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given an integer n and a 2D array requirements, where requirements[i] = [end_i, cnt_i] represents the end index and the inversion count of each requirement.\nA pair of indices (i, j) from an integer array nums is called an inversion if:\n\ni < j and nums[i] > nums[j]\n\nReturn the number of permutations perm of [0, 1, 2, ..., n - 1] such that for all requirements[i], perm[0..end_i] has exactly cnt_i inversions.\nSince the answer may be very large, return it modulo 10^9 + 7.\n \nExample 1:\n\nInput: n = 3, requirements = [[2,2],[0,0]]\nOutput: 2\nExplanation:\nThe two permutations are:\n\n[2, 0, 1]\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2] has 0 inversions.\n\n\n[1, 2, 0]\n\nPrefix [1, 2, 0] has inversions (0, 2) and (1, 2).\nPrefix [1] has 0 inversions.\n\n\n\n\nExample 2:\n\nInput: n = 3, requirements = [[2,2],[1,1],[0,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [2, 0, 1]:\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2, 0] has an inversion (0, 1).\nPrefix [2] has 0 inversions.\n\n\nExample 3:\n\nInput: n = 2, requirements = [[0,0],[1,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [0, 1]:\n\nPrefix [0] has 0 inversions.\nPrefix [0, 1] has an inversion (0, 1).\n\n\n \nConstraints:\n\n2 <= n <= 300\n1 <= requirements.length <= n\nrequirements[i] = [end_i, cnt_i]\n0 <= end_i <= n - 1\n0 <= cnt_i <= 400\nThe input is generated such that there is at least one i such that end_i == n - 1.\nThe input is generated such that all end_i are unique.\n\n### Format: You will use the following starter code to write the solution to the problem and enclose your code within delimiters.\n```python\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        \n```\n\n",
+      "source": null,
+      "metadata": null,
+      "role": "user",
+      "tool_call_id": null
+    },
+    {
+      "id": "TYweSPUxbDpDGsWgW7DwGi",
+      "content": [
+        {
+          "internal": null,
+          "type": "reasoning",
+          "reasoning": "gAAAAABrGLpB9faR_mz5uAJCkT2WbeZ5P4nw5bhim43oqVp3mnL2rBphISMECRoGV14grdtev-LxWQwxXMyNoGDmssj-4uAnfHwTNAdyBFFrUJ7pqs6PUP6wu8uiNbtiZ9M-4yOh9eTz20nHhWij976Uh-S0Mc8_XhUNPTJZMJMgVOyUF-_3RCwLyTl-L5yEI63PNEGOSVLLVEtH_6MtVge2dMh_z-01DvF9xRyAPTRjO2US-NXYNTDZKILx4yB7XVYhEVZaYfeV0_udxuiS4sH5RpEmsSLKOM7iXK2uU-EjtmEMME8YmB8IaVDkT3KeN6trljsuCQhfmtrQznnlVjUJnAN58ZY7ox-f5yfEHIH6sZGfB1BJiKK17yfh3rN4Qyw1zfAk4eMFRbB48Tfju7uly8wwhl52ITv3BtzsELWkUctCLtyhbaha9TrQR4iVU_znsq1ozKY3NLyB1_HdTSxJTSGGti_HcPpuIGrn2UKGc-65GaHpvsHFQODzI3E5ZRvHABxZsxXr5_Z7OQq1g_dAj342gmTAwobjzEi2BUkkEnmmd_Loehp1UJLCgpbvJ9CBG4l8V6hvERwpj2xjPTVCzph6_lsQSk5tZUL4don8VfnT4vUFXnmxhI7Hmq-oJmebfzIEVqothtxj8OfMkHxdPKTmm5Ig011jBRdlesAHib9s-Ly7cRejNZI06aJvbMdes2y4rvIyO0myX3b-BFNJLa4dDGbGQmtwmS8WUnjvrMJ4f1PK0pyszFrwC8KbAjGtNFRccEJC5LKT0ODE_1s_K_4ucvBv7p2oyZ8xDN8LE4RtNLEXv83Er1oSwE7BP9iT0KTBW9-0spYBVQmnYc9eqAR-PGEinDmj3oIHmlexLPEC-l6A1ZfjCHCYzVSxom79NpfgcoI08f7n1DOTHwLXvR9WVPVdSW0N0dFlr9bIOwsAnQQalKmHSrnRmHzflI7KTCef7RL5Bd6n0CIKhywOhEpq4STUmKpRvjcV92RveGzzjQavlCxv2mjaIxVb5WrIgayl9Pe4enI-4_k68yPKehep-ABt-Oh0AwzCIHXzzR292KwGmS934-tq9LsnopTqYwHvcuU4PQUppe0cXbRKw6-T3asG4q6-xepuYOKgmZcPjQ5O53Yw08CN6m8Icr5ed4y4WiAb51F9W10GqRPoTCUZT30Bfg0vDc_GTbrJU01GRagzTwIKUu_9lS0_hS6nBjOq4Y4XvFCvZIR7H21orSLN6hL9wlvudsHG5h3erQTNbNX5CLRBAYc4DrOHrEr-RTFSWBJtVz0XT5hMSqJf38maJQWrKvBPpLIVN9lyn0AZP-u00M5GxqkqLOd46vRGoHTJzlcVIxciUEfEkY8KG2k88hkqlcPt22Bmr345IE-9Zmzu3SMvIH_16fGGhrKduEz-6xQ29tsC7V5NajHl_8sO3cpEKNwdFChhLnemum5UTjPngbV6xZ-ijavIfid4pCzqe2GkqVJ_UcKmtiOZtB3L9Byzo-MF0m3AnRrw1DGhi4QPA0Ni6lIdtKbQGwRjrvxyPa_Qk7JpUeSPShFeB4SMH4GyBxv7x5ppt2i2iu6iouZJuuny6-7oAG-gKDFIdIE0lHb47qEtJavTNgGX8O8dRY4ul0VaoJX2tOTbUvKP7h7uzUSdgXH25q4q_GKAbZVjhaP2YDEZj4YF-bzAxr1Sc5trWFDIHWyeVsRPuYLU9NncZ6RUJLTPJiqXljsATgJXj4R9PuJRLrAeCyQiBUO-lXOe5E244R5ZMc40mgQBmuuGs-PLbya-H0pJQuHbPvUO0fWgEo49hdyY2y9VxHE6m7eBGwIShM9zSDCx3QriUO5hlbQGAzN96oE9uNsWQpXM22-qjkX_dyIk-Jt3UQtYyHqRkb6wr1YHc8zbaPfIMHYz9cuJ7tMgkOabZ770oLOb3b6uRKlscalL9NQvrj1ZySSZsf2XkkYncPM_lT1vkmcpImCKynXT9czw7XjWELxwNzGZieFjha7u9uL4hCL8Y8P_wsS6CY4tc4pUbOS19S_N7_Rz9yyEYvyhdTgIqBkahPvCWKbDSwc0NoTw69-rd3jQKoXK3H_bO1_UFWTYhuD9x61jw035P3ycv7ePr7pmwAzmZCcHSMpHWF_0WLG_LeTnAZHpGMI7NkZ2GPFUM9BJ3jccdSiPRvooHuTgoHR_RKtuvy50xC4uf9AnXndyJc4pVAXsOBycNqooqLyJ-6k4sIxW0RTzAK_M1ATZzFJGpcYnWFJGTa0GHd74uqFAmos50reCC_FYR3vPEroYIW-sB7lvk-0zwoRwt18GdE1tInIctJLXJvBhbAIaFDJ5sIotM5omWcRzpmrbFFn91i1oWqo-TiPWVle2X6wwm6A6PS0YrNGe4O7ebraR2pibH8yhwuL3WuNfpvVRWgz74ukoeQ5v6PGbbIfQfQu2xzob7UCPpRnuiLPa68Yu-kexsx6VX_1jOfevSj9bzWHSXdXpJMlfdJDxgGN6HOREM3NmnYopVvswqB-txAox05OVUfFQF9poEDhentT-wyZvMTciYHvyfbIAKotzKTLfnDJ1RStKLe0nPgs94ZKrYaVivwdiXAgL_vIj2wjQ8TmChTGCSeWY7QIE08EnhB8INA0k05m9nNttRmTfPzf8XVVTJqDh9HSz3l7RdIZwBoUUrTXl1aTEJrWNBSvDtCU88SrBg662AGN18RbQ_huInWewTAGsp99UanIEqOVlvUmHrALF9FNkQfWYRZnl3xiKSA9b-PZWbcnwgVX7bTdlr2FksF0oMkCo5fr1DLjUeAlW3NkGDkQJDDrMb5OAMHHgL5if3UtCgTze0Bq0Quwg7WZtxn_q9rewZDvCT6lxG-jVdVuriZ5Gg91R0rNdgQGdj2AMrZnAupspjsXMDRGknNIWvb5b1I3Ysd0ExdO8UUbOa-WAZZSG8t8rgd8sJN2tMKGd8AXsOl98z9wX7w9Pa73aPBMOwaTFPg7PD60Wqx0sh9Kv1Ts_bH4FgtKGjwhaxB4lwW54_n8Z52IBRWLX_7JDHyKyx_bp9P2O8uL98UdfR9ZTSMIcSpxTagwY4jznlMRS_Q-OZFe-BtEuZZTAWttqChq5qeDoWfoVooTQeHe8b426i6afH1pgtbNpMlyuLimmbD69XBiZl26GIdmet0slvsieOEXx4JeYKuJV6Sj6MoqVK2wpYj85OPEl4IrIqVgborAAcaUal3eFjBLDoXRf-zpGL7AlL626tLBwNTQ1sag9H3OXkOK6c1gRFDyD-tBj_CsGqWjlLj6DOxFJJosbCGXy-RP84YIJBRkblrpwhgQ61rxYzaoy1fjnXV74erMK90dT5MXGt_6VeHIIW-t3m3LK_5qabVTUukaOShFy8ofF2I_UgojCMlanN_fhINaf_78gHVLtVe--K-9Jheisj9xTiJsQxPjAQS-hslJeVdnfdMD3zoDfe9VEzq9dvRnIJSv3Ng-PSC-e9P4K_w-qN6oIt6IvOsnewK5ZLAluZHN_rS0BeHhe-MME4twepoejPc9GlExj6PGx6mZY24nALWBp8yUy2ZHOwvnRvjiiCPo9omLbFYAYUxD2O7Yy-uJ5dqKydVimE0zJ8oHs7Ptx6VeoKFx1d-mT7pqyrbQREC7t-1idp5doo3DlMOCfiUMa80rPPzwMku1Rah8frwqLAYALDxhlJUt-Q4Gm2MPdcmuasUKvImvzCDdJD13nKAaKAuXbog4Q1h9xgoADH-1-feiX66uT8U4VzvxUgbabqQIHtgbC6j8e99UMr34bk2uleeYpK1jgYFo_EmX0wuFx_9Cn4CZNipMDH93sLUJr_F-GNcHR6qEAPDcf9Fw3vhduebzoq6PeNooUQ0ldtudYAoMQqRQbt3_DRR-6yy6M9CbdwfvYpGYsefut2RMX_BekqUqrJVgO8m-c85HPiWNb5ze9fPGoJaUaMsSIz09x1BNQF1OWesg5gMSmhmul3G3HEi3KwjGuBM8e_n132SHkjka2uJTFaH2hcSnwxudTqg6TSIoL37Lc94WwCu5Z79yvVRJOBwTE6eFkXL81mWq43M0b4WiuxzrFV7EXaFeVSjaieeiaG4WHfo9nlsm_YGvuSHYwdoit2y3NbFmsFLDtsGNcl5qWl73Jcw2G8Y3PKfgPv2oeyQ4YDUbln-hVydEaG0ioQ8Dxe6BfoQgLT4lU3Dpe5zG6spNu2ERZjCq6IevhaX4g8jRaUAvpun4y9LjesISnx8JuclenAeNEqghJ-qtYS-pou2Ayv6-nFNcLwYMkBnyssT7mjMDCd19TE-IChmAj0pGSuZUXlkpJiz39fXcYGobj5qw521KamzZFfvczw9wczawZ71V0oIrFvzXpu_umjnP0zMpRvWoxYm31ZFhLDwR_SW_upf507GOlmgjIw-tKpBsKO7d3wV8eHZFN5xN1szMJVKjquQNIYKdA3Y3xo36YAU_3nt0T-3Nn0CZnVyt7UC71J82j7rvI7Q7WTScTRTExwCZvDXpBLyo-TaRfiPZ1EeTSVCrylwDFX2_GxxK4bMQbI__WSycv9u5ZuOhNvC2fP1JhLU0GdoQ87B9Zj-HMCkHwLTpZDTOnrWftNDW4P1Xl2ncvfd2wbUZUj6skMmGtgyXRj061XUl0LehZP6NVut6yrAuZrOIJqGK3LRTn40ojDerNsi5xGdXf8Hi2WlaBIjPlukc5ucPO4MXRC5zj7JSBFGR5p8HBrNLq2jtDwhKv1SnChA1t1TgEevgSqscFBktzuOM7ufTmPnDt_AUtAvJ8C9V9hGsLiieQQUdNstCX3BQOHx_dlF13eKor4YyU2TsnY1PGgHyzaugMkeKiGaYuoXg5khAWsgThtVa-SCN31c4Nyj8pogE1kVOC8iuHyQFn5h2M6V3MDIsc5LlrWBm4Y2MSht6nRL1J0AvraFJc9V7wG-rbWU35-o14R7LgrPqk-hUtXxvcPnLXh8Zq8_27RdUU1eQicAYORRRHqkrCAVPp31hCnclacBsj667cig251gZgnoIfzxGQmEQju9KgK3pRqBqGjs8hdmak3vgvs7fCQb7UXXc0XDgXxFbwTS6gOyoBo_tsyRMs28ZARVUOfs9tI2NpR1KKgvcfxVYhhXuVYQniT69JRlZnDZUWkRcTeiV8hfUDMf2hgIbfoLoyXeKwoC4XjruaTyTK-TZsmnRL5i18N6t-9EKnN673pAjug_PNCsHlbvsv_GEViBoko57Ql-s_jAxyIkNVUJ7T98SMK38odw02rU7OgEtKE59kFm3MBp0KOE-HRg4GswvVWziTH5A1E8AMR0sZY_xw777vLnFi34gJuED9c4txHFd4HY1T14w3ZQcbfbxLg7cVdQ2YGOeEpoRqyLB1szhiXRoFI-M_p7X1wuyN_E16lR1E61rpG_XvRYHUkN9Ql7xdkyWYCfnnAnSlMMqOAdUVLPjyqkqWVsH3hP-_dszI1Y4SDm0NCGMxcPTi_qv0XcdOO8dDVuNBvv4KYkwRoDovTJWK0oCSQ49Na4zjrsRGPZzGoBUu0GkYmiHifBXfS2NpIWm1W8mn9UKzkUY_R7TrE5UQdyKKpWiYWC_aVKU3s_YZPcJt2_W57jCzeJ1lHhdLJY1CbvE0eTxYtZOCnbLQPn7PDqV7_h5yg41vUYUDV5E_gTqBUZRlZJmNv9EmqTnqpSvNpMbzg_uYbduemVu_VW-Nb7z30su2fH9Z5ewYfAiXmouUWj86AYUNcPk6v7o0yicOKr3_pGaVPiZ0LfQl21BhS-7vlrSiSFtU_LH1TJ4OdPqxrkjYNCBKCkCRcYBA3ma2qxbPAmGzKtowFzgLg8VUJE0az8-QOKjnkj3gVc6HQn8WR62ScTUtzhlSFPTvn-5MPrif2wRMPFV6KRJ8kHi3HAux0a9O5fzzVL6vTdZyD-TuIyWJWGmoB9pH5CGx7_dVWp6FNzeAJZKPCcbDUGwlVZWwCjB4o6NDH4zLKUbBjlHcEde2YMBOSd0e71LgKHyBaUiFAQyQRTGraYeLSZGXwLG2XNgc6EeX8sZYJf0uydp21lOTeilFpTN-QFr0z3pR_0T_p9bhq8byzrFiWw80-M3VczxoHx13HvjDSWsvGElaqtaoX4-09wz_q_RaKsWyPjv6ev11o4RPcY0YhUztYPceAxLUKsln1j1PK49peU8oCMdT4lFHiGOPq_7OuYIt7Jica1Mr_9s1K7HJdmd1mMlWyBXImbutx4d5-QLAOXgbXvE0kgsBvbwFo7Iw9-8v5MIqxbbBgXVdse_aBy_R7iuf2Sw_JQCjA1x8KfV8Qc-OwcsBgW60DDRBs3R-6M2YLqrv4NZ7RN6qCbiReeukRpNKNDL5H_E3RyvhEL1RDMS7-DtD_lZL6VQp-ASNqJt6wp6TvglOBvxVZqwsyFUdcc8d1Cm_31Q2tUQhzDshkruHfVeXvNtGDQRd_2gtC9xtn-IazqWBj7b9Kqk7dIPNEwIo1gTm7-9Fe_ENmkR5-5VQk-G1KsUaCAiQCf8W1ldNOaTnHDSlmUJFuigi8ndYKw_x535TvDgZeD4nkICGbYdvdhsrp3iNp5y9Qc1uiF0_4L1cjUUz7ZzEbxltiWUUXQVt9BovyauTJIZPBqraoBVKGElo5sMBnHgXJHy3gqoyw_o0BVgMfQitmCu9XAQovt6ijAs36RBMtKfVpQubjBUaWJcAgVIrm-8tj8gZy7ZXERxjo7WnenNBJw03NCrb6IAKTx_JtXtP_ngOhWjd9YlyMOMRbpGKz_dJ_b83Q5CYot-H5RPCzE5mrE-AtFabe7uuVWsJT2uiz8IhmxxLwTaDAsQhRPURwbBdMwuxjTszVYDvx0_1wRpuaAAsxSd0am7lzWGUJghgdYn_yeVpxUOKbF3MqDZgeCVlYRvlzI5ymTFCHx90Eb9q4YkBWK4E68NfBxeqA3zqztjNUjrHMBUC3_bWsoaX8p9qLybwDV05sfQleCtHVbCPsoRJxft-zxitwTdTOBONFitEHzUIV_VR9M58otYfD6BrM5kswnMX1Zds1MeX8ulxtuInDiHOMuLvHl-kiXTTeujD73ZHhxrODP5AHDDaseHDn5tuhNbnoLDIWmKSUbtUqeJlb3dJdyxVJv99xOqebsq_aSLrLLf5a9Iq0WXtybArrsTZldpZHsw2KYBtRUqC9TrKqtUlZoHyDyMzC7y2EPkU3osygjcKw1Gru85ZIobU68fn7V6uIsINuhOGD6jMqoruLKYvsm52siwtuJkxvihcX2Yv305QpM2npW06BVAYa3qCyC4rusHf3FuCghaw23QYBvO5nFK6wKjtet22GzllxdHxgY5Z5RD18WFM7XRSiGBJVbbYDFkxMhoy3_Xa7JaZFfzfovAZ6VUjrpOlIeQmIfCSUUuY6qCzcH77_YmBDMo76ZKuql53mYEBXx7vqc9ljQnRlIM8BRo3Jq5oIt5yNNl2FN1w13lk_15ulgaPAyjJ1tDEqx9Hnu-Inrp_DiYhyEdKYMFY7SVg2BGQUserdGvk-13Q_sDidkKtivML8LMnHdEAZa2yhSuPk-2UqpgwgQzRCyEPH3uIoKL-RJjB07NC3f9EP1iNKwXQw82qWpiY6zGPSbCkxPqnzRsOdlUWi3rrMZix4-1MtE_8rBZtYqU7w8MQQvTbnfvGW3mpaZAqiMSyroHL0Z6rg25lYkyALA1RLnkxHDzaZLmuomEZgN4h8OBFc-4TFiLGys3qc00FV6a1T136T8ZtxMStcldW6JehFpHjYzrhEQ_yvRuCnKP9D5mORnCof5AI65mFyz5pDyYlm_DJP1BagWXhjkrKojr-Ce8nEZVdH2w0oBVE0SH8aSjcmpQ-RHCHRI5V80iATMj-7Hs9SJjrf5I7eF0cHG16E6ZzJKkDPTCdm4TfnS9esITba6X-SDJM6AqDfUBHcHiCfDj5l0i_w8yZwyh4DFlCa0-4e45LZmWcsGMP-aibiAJiyzRzpnTLPOOu9xFjfObIZOxDWkMeirGw5JGstwd2_CxgM5RidbhYsit6FD_JlEvoEHZObWB3SX4ILh886JkWm7dz8f9jbsbtQnJB_9YNSJdyZpQtvDq318geaxYa1_dyUOPIy1ShcpagTxzG1lV0ckiGkEsl2vDMwKO0NtROBX_pOIj1ZfWOuCP0J-nma8qmmsvnQNsQ7fe3BKdt3LmCqaYZ8T98zzs5K_aZwTd7ZNJOmX1tneVSMODg27CK8GsinUVatCSWhg==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ",
+          "summary": null,
+          "signature": "reasoning-details://[{\"type\": \"reasoning.encrypted\", \"data\": \"gAAAAABrGLpB9faR_mz5uAJCkT2WbeZ5P4nw5bhim43oqVp3mnL2rBphISMECRoGV14grdtev-LxWQwxXMyNoGDmssj-4uAnfHwTNAdyBFFrUJ7pqs6PUP6wu8uiNbtiZ9M-4yOh9eTz20nHhWij976Uh-S0Mc8_XhUNPTJZMJMgVOyUF-_3RCwLyTl-L5yEI63PNEGOSVLLVEtH_6MtVge2dMh_z-01DvF9xRyAPTRjO2US-NXYNTDZKILx4yB7XVYhEVZaYfeV0_udxuiS4sH5RpEmsSLKOM7iXK2uU-EjtmEMME8YmB8IaVDkT3KeN6trljsuCQhfmtrQznnlVjUJnAN58ZY7ox-f5yfEHIH6sZGfB1BJiKK17yfh3rN4Qyw1zfAk4eMFRbB48Tfju7uly8wwhl52ITv3BtzsELWkUctCLtyhbaha9TrQR4iVU_znsq1ozKY3NLyB1_HdTSxJTSGGti_HcPpuIGrn2UKGc-65GaHpvsHFQODzI3E5ZRvHABxZsxXr5_Z7OQq1g_dAj342gmTAwobjzEi2BUkkEnmmd_Loehp1UJLCgpbvJ9CBG4l8V6hvERwpj2xjPTVCzph6_lsQSk5tZUL4don8VfnT4vUFXnmxhI7Hmq-oJmebfzIEVqothtxj8OfMkHxdPKTmm5Ig011jBRdlesAHib9s-Ly7cRejNZI06aJvbMdes2y4rvIyO0myX3b-BFNJLa4dDGbGQmtwmS8WUnjvrMJ4f1PK0pyszFrwC8KbAjGtNFRccEJC5LKT0ODE_1s_K_4ucvBv7p2oyZ8xDN8LE4RtNLEXv83Er1oSwE7BP9iT0KTBW9-0spYBVQmnYc9eqAR-PGEinDmj3oIHmlexLPEC-l6A1ZfjCHCYzVSxom79NpfgcoI08f7n1DOTHwLXvR9WVPVdSW0N0dFlr9bIOwsAnQQalKmHSrnRmHzflI7KTCef7RL5Bd6n0CIKhywOhEpq4STUmKpRvjcV92RveGzzjQavlCxv2mjaIxVb5WrIgayl9Pe4enI-4_k68yPKehep-ABt-Oh0AwzCIHXzzR292KwGmS934-tq9LsnopTqYwHvcuU4PQUppe0cXbRKw6-T3asG4q6-xepuYOKgmZcPjQ5O53Yw08CN6m8Icr5ed4y4WiAb51F9W10GqRPoTCUZT30Bfg0vDc_GTbrJU01GRagzTwIKUu_9lS0_hS6nBjOq4Y4XvFCvZIR7H21orSLN6hL9wlvudsHG5h3erQTNbNX5CLRBAYc4DrOHrEr-RTFSWBJtVz0XT5hMSqJf38maJQWrKvBPpLIVN9lyn0AZP-u00M5GxqkqLOd46vRGoHTJzlcVIxciUEfEkY8KG2k88hkqlcPt22Bmr345IE-9Zmzu3SMvIH_16fGGhrKduEz-6xQ29tsC7V5NajHl_8sO3cpEKNwdFChhLnemum5UTjPngbV6xZ-ijavIfid4pCzqe2GkqVJ_UcKmtiOZtB3L9Byzo-MF0m3AnRrw1DGhi4QPA0Ni6lIdtKbQGwRjrvxyPa_Qk7JpUeSPShFeB4SMH4GyBxv7x5ppt2i2iu6iouZJuuny6-7oAG-gKDFIdIE0lHb47qEtJavTNgGX8O8dRY4ul0VaoJX2tOTbUvKP7h7uzUSdgXH25q4q_GKAbZVjhaP2YDEZj4YF-bzAxr1Sc5trWFDIHWyeVsRPuYLU9NncZ6RUJLTPJiqXljsATgJXj4R9PuJRLrAeCyQiBUO-lXOe5E244R5ZMc40mgQBmuuGs-PLbya-H0pJQuHbPvUO0fWgEo49hdyY2y9VxHE6m7eBGwIShM9zSDCx3QriUO5hlbQGAzN96oE9uNsWQpXM22-qjkX_dyIk-Jt3UQtYyHqRkb6wr1YHc8zbaPfIMHYz9cuJ7tMgkOabZ770oLOb3b6uRKlscalL9NQvrj1ZySSZsf2XkkYncPM_lT1vkmcpImCKynXT9czw7XjWELxwNzGZieFjha7u9uL4hCL8Y8P_wsS6CY4tc4pUbOS19S_N7_Rz9yyEYvyhdTgIqBkahPvCWKbDSwc0NoTw69-rd3jQKoXK3H_bO1_UFWTYhuD9x61jw035P3ycv7ePr7pmwAzmZCcHSMpHWF_0WLG_LeTnAZHpGMI7NkZ2GPFUM9BJ3jccdSiPRvooHuTgoHR_RKtuvy50xC4uf9AnXndyJc4pVAXsOBycNqooqLyJ-6k4sIxW0RTzAK_M1ATZzFJGpcYnWFJGTa0GHd74uqFAmos50reCC_FYR3vPEroYIW-sB7lvk-0zwoRwt18GdE1tInIctJLXJvBhbAIaFDJ5sIotM5omWcRzpmrbFFn91i1oWqo-TiPWVle2X6wwm6A6PS0YrNGe4O7ebraR2pibH8yhwuL3WuNfpvVRWgz74ukoeQ5v6PGbbIfQfQu2xzob7UCPpRnuiLPa68Yu-kexsx6VX_1jOfevSj9bzWHSXdXpJMlfdJDxgGN6HOREM3NmnYopVvswqB-txAox05OVUfFQF9poEDhentT-wyZvMTciYHvyfbIAKotzKTLfnDJ1RStKLe0nPgs94ZKrYaVivwdiXAgL_vIj2wjQ8TmChTGCSeWY7QIE08EnhB8INA0k05m9nNttRmTfPzf8XVVTJqDh9HSz3l7RdIZwBoUUrTXl1aTEJrWNBSvDtCU88SrBg662AGN18RbQ_huInWewTAGsp99UanIEqOVlvUmHrALF9FNkQfWYRZnl3xiKSA9b-PZWbcnwgVX7bTdlr2FksF0oMkCo5fr1DLjUeAlW3NkGDkQJDDrMb5OAMHHgL5if3UtCgTze0Bq0Quwg7WZtxn_q9rewZDvCT6lxG-jVdVuriZ5Gg91R0rNdgQGdj2AMrZnAupspjsXMDRGknNIWvb5b1I3Ysd0ExdO8UUbOa-WAZZSG8t8rgd8sJN2tMKGd8AXsOl98z9wX7w9Pa73aPBMOwaTFPg7PD60Wqx0sh9Kv1Ts_bH4FgtKGjwhaxB4lwW54_n8Z52IBRWLX_7JDHyKyx_bp9P2O8uL98UdfR9ZTSMIcSpxTagwY4jznlMRS_Q-OZFe-BtEuZZTAWttqChq5qeDoWfoVooTQeHe8b426i6afH1pgtbNpMlyuLimmbD69XBiZl26GIdmet0slvsieOEXx4JeYKuJV6Sj6MoqVK2wpYj85OPEl4IrIqVgborAAcaUal3eFjBLDoXRf-zpGL7AlL626tLBwNTQ1sag9H3OXkOK6c1gRFDyD-tBj_CsGqWjlLj6DOxFJJosbCGXy-RP84YIJBRkblrpwhgQ61rxYzaoy1fjnXV74erMK90dT5MXGt_6VeHIIW-t3m3LK_5qabVTUukaOShFy8ofF2I_UgojCMlanN_fhINaf_78gHVLtVe--K-9Jheisj9xTiJsQxPjAQS-hslJeVdnfdMD3zoDfe9VEzq9dvRnIJSv3Ng-PSC-e9P4K_w-qN6oIt6IvOsnewK5ZLAluZHN_rS0BeHhe-MME4twepoejPc9GlExj6PGx6mZY24nALWBp8yUy2ZHOwvnRvjiiCPo9omLbFYAYUxD2O7Yy-uJ5dqKydVimE0zJ8oHs7Ptx6VeoKFx1d-mT7pqyrbQREC7t-1idp5doo3DlMOCfiUMa80rPPzwMku1Rah8frwqLAYALDxhlJUt-Q4Gm2MPdcmuasUKvImvzCDdJD13nKAaKAuXbog4Q1h9xgoADH-1-feiX66uT8U4VzvxUgbabqQIHtgbC6j8e99UMr34bk2uleeYpK1jgYFo_EmX0wuFx_9Cn4CZNipMDH93sLUJr_F-GNcHR6qEAPDcf9Fw3vhduebzoq6PeNooUQ0ldtudYAoMQqRQbt3_DRR-6yy6M9CbdwfvYpGYsefut2RMX_BekqUqrJVgO8m-c85HPiWNb5ze9fPGoJaUaMsSIz09x1BNQF1OWesg5gMSmhmul3G3HEi3KwjGuBM8e_n132SHkjka2uJTFaH2hcSnwxudTqg6TSIoL37Lc94WwCu5Z79yvVRJOBwTE6eFkXL81mWq43M0b4WiuxzrFV7EXaFeVSjaieeiaG4WHfo9nlsm_YGvuSHYwdoit2y3NbFmsFLDtsGNcl5qWl73Jcw2G8Y3PKfgPv2oeyQ4YDUbln-hVydEaG0ioQ8Dxe6BfoQgLT4lU3Dpe5zG6spNu2ERZjCq6IevhaX4g8jRaUAvpun4y9LjesISnx8JuclenAeNEqghJ-qtYS-pou2Ayv6-nFNcLwYMkBnyssT7mjMDCd19TE-IChmAj0pGSuZUXlkpJiz39fXcYGobj5qw521KamzZFfvczw9wczawZ71V0oIrFvzXpu_umjnP0zMpRvWoxYm31ZFhLDwR_SW_upf507GOlmgjIw-tKpBsKO7d3wV8eHZFN5xN1szMJVKjquQNIYKdA3Y3xo36YAU_3nt0T-3Nn0CZnVyt7UC71J82j7rvI7Q7WTScTRTExwCZvDXpBLyo-TaRfiPZ1EeTSVCrylwDFX2_GxxK4bMQbI__WSycv9u5ZuOhNvC2fP1JhLU0GdoQ87B9Zj-HMCkHwLTpZDTOnrWftNDW4P1Xl2ncvfd2wbUZUj6skMmGtgyXRj061XUl0LehZP6NVut6yrAuZrOIJqGK3LRTn40ojDerNsi5xGdXf8Hi2WlaBIjPlukc5ucPO4MXRC5zj7JSBFGR5p8HBrNLq2jtDwhKv1SnChA1t1TgEevgSqscFBktzuOM7ufTmPnDt_AUtAvJ8C9V9hGsLiieQQUdNstCX3BQOHx_dlF13eKor4YyU2TsnY1PGgHyzaugMkeKiGaYuoXg5khAWsgThtVa-SCN31c4Nyj8pogE1kVOC8iuHyQFn5h2M6V3MDIsc5LlrWBm4Y2MSht6nRL1J0AvraFJc9V7wG-rbWU35-o14R7LgrPqk-hUtXxvcPnLXh8Zq8_27RdUU1eQicAYORRRHqkrCAVPp31hCnclacBsj667cig251gZgnoIfzxGQmEQju9KgK3pRqBqGjs8hdmak3vgvs7fCQb7UXXc0XDgXxFbwTS6gOyoBo_tsyRMs28ZARVUOfs9tI2NpR1KKgvcfxVYhhXuVYQniT69JRlZnDZUWkRcTeiV8hfUDMf2hgIbfoLoyXeKwoC4XjruaTyTK-TZsmnRL5i18N6t-9EKnN673pAjug_PNCsHlbvsv_GEViBoko57Ql-s_jAxyIkNVUJ7T98SMK38odw02rU7OgEtKE59kFm3MBp0KOE-HRg4GswvVWziTH5A1E8AMR0sZY_xw777vLnFi34gJuED9c4txHFd4HY1T14w3ZQcbfbxLg7cVdQ2YGOeEpoRqyLB1szhiXRoFI-M_p7X1wuyN_E16lR1E61rpG_XvRYHUkN9Ql7xdkyWYCfnnAnSlMMqOAdUVLPjyqkqWVsH3hP-_dszI1Y4SDm0NCGMxcPTi_qv0XcdOO8dDVuNBvv4KYkwRoDovTJWK0oCSQ49Na4zjrsRGPZzGoBUu0GkYmiHifBXfS2NpIWm1W8mn9UKzkUY_R7TrE5UQdyKKpWiYWC_aVKU3s_YZPcJt2_W57jCzeJ1lHhdLJY1CbvE0eTxYtZOCnbLQPn7PDqV7_h5yg41vUYUDV5E_gTqBUZRlZJmNv9EmqTnqpSvNpMbzg_uYbduemVu_VW-Nb7z30su2fH9Z5ewYfAiXmouUWj86AYUNcPk6v7o0yicOKr3_pGaVPiZ0LfQl21BhS-7vlrSiSFtU_LH1TJ4OdPqxrkjYNCBKCkCRcYBA3ma2qxbPAmGzKtowFzgLg8VUJE0az8-QOKjnkj3gVc6HQn8WR62ScTUtzhlSFPTvn-5MPrif2wRMPFV6KRJ8kHi3HAux0a9O5fzzVL6vTdZyD-TuIyWJWGmoB9pH5CGx7_dVWp6FNzeAJZKPCcbDUGwlVZWwCjB4o6NDH4zLKUbBjlHcEde2YMBOSd0e71LgKHyBaUiFAQyQRTGraYeLSZGXwLG2XNgc6EeX8sZYJf0uydp21lOTeilFpTN-QFr0z3pR_0T_p9bhq8byzrFiWw80-M3VczxoHx13HvjDSWsvGElaqtaoX4-09wz_q_RaKsWyPjv6ev11o4RPcY0YhUztYPceAxLUKsln1j1PK49peU8oCMdT4lFHiGOPq_7OuYIt7Jica1Mr_9s1K7HJdmd1mMlWyBXImbutx4d5-QLAOXgbXvE0kgsBvbwFo7Iw9-8v5MIqxbbBgXVdse_aBy_R7iuf2Sw_JQCjA1x8KfV8Qc-OwcsBgW60DDRBs3R-6M2YLqrv4NZ7RN6qCbiReeukRpNKNDL5H_E3RyvhEL1RDMS7-DtD_lZL6VQp-ASNqJt6wp6TvglOBvxVZqwsyFUdcc8d1Cm_31Q2tUQhzDshkruHfVeXvNtGDQRd_2gtC9xtn-IazqWBj7b9Kqk7dIPNEwIo1gTm7-9Fe_ENmkR5-5VQk-G1KsUaCAiQCf8W1ldNOaTnHDSlmUJFuigi8ndYKw_x535TvDgZeD4nkICGbYdvdhsrp3iNp5y9Qc1uiF0_4L1cjUUz7ZzEbxltiWUUXQVt9BovyauTJIZPBqraoBVKGElo5sMBnHgXJHy3gqoyw_o0BVgMfQitmCu9XAQovt6ijAs36RBMtKfVpQubjBUaWJcAgVIrm-8tj8gZy7ZXERxjo7WnenNBJw03NCrb6IAKTx_JtXtP_ngOhWjd9YlyMOMRbpGKz_dJ_b83Q5CYot-H5RPCzE5mrE-AtFabe7uuVWsJT2uiz8IhmxxLwTaDAsQhRPURwbBdMwuxjTszVYDvx0_1wRpuaAAsxSd0am7lzWGUJghgdYn_yeVpxUOKbF3MqDZgeCVlYRvlzI5ymTFCHx90Eb9q4YkBWK4E68NfBxeqA3zqztjNUjrHMBUC3_bWsoaX8p9qLybwDV05sfQleCtHVbCPsoRJxft-zxitwTdTOBONFitEHzUIV_VR9M58otYfD6BrM5kswnMX1Zds1MeX8ulxtuInDiHOMuLvHl-kiXTTeujD73ZHhxrODP5AHDDaseHDn5tuhNbnoLDIWmKSUbtUqeJlb3dJdyxVJv99xOqebsq_aSLrLLf5a9Iq0WXtybArrsTZldpZHsw2KYBtRUqC9TrKqtUlZoHyDyMzC7y2EPkU3osygjcKw1Gru85ZIobU68fn7V6uIsINuhOGD6jMqoruLKYvsm52siwtuJkxvihcX2Yv305QpM2npW06BVAYa3qCyC4rusHf3FuCghaw23QYBvO5nFK6wKjtet22GzllxdHxgY5Z5RD18WFM7XRSiGBJVbbYDFkxMhoy3_Xa7JaZFfzfovAZ6VUjrpOlIeQmIfCSUUuY6qCzcH77_YmBDMo76ZKuql53mYEBXx7vqc9ljQnRlIM8BRo3Jq5oIt5yNNl2FN1w13lk_15ulgaPAyjJ1tDEqx9Hnu-Inrp_DiYhyEdKYMFY7SVg2BGQUserdGvk-13Q_sDidkKtivML8LMnHdEAZa2yhSuPk-2UqpgwgQzRCyEPH3uIoKL-RJjB07NC3f9EP1iNKwXQw82qWpiY6zGPSbCkxPqnzRsOdlUWi3rrMZix4-1MtE_8rBZtYqU7w8MQQvTbnfvGW3mpaZAqiMSyroHL0Z6rg25lYkyALA1RLnkxHDzaZLmuomEZgN4h8OBFc-4TFiLGys3qc00FV6a1T136T8ZtxMStcldW6JehFpHjYzrhEQ_yvRuCnKP9D5mORnCof5AI65mFyz5pDyYlm_DJP1BagWXhjkrKojr-Ce8nEZVdH2w0oBVE0SH8aSjcmpQ-RHCHRI5V80iATMj-7Hs9SJjrf5I7eF0cHG16E6ZzJKkDPTCdm4TfnS9esITba6X-SDJM6AqDfUBHcHiCfDj5l0i_w8yZwyh4DFlCa0-4e45LZmWcsGMP-aibiAJiyzRzpnTLPOOu9xFjfObIZOxDWkMeirGw5JGstwd2_CxgM5RidbhYsit6FD_JlEvoEHZObWB3SX4ILh886JkWm7dz8f9jbsbtQnJB_9YNSJdyZpQtvDq318geaxYa1_dyUOPIy1ShcpagTxzG1lV0ckiGkEsl2vDMwKO0NtROBX_pOIj1ZfWOuCP0J-nma8qmmsvnQNsQ7fe3BKdt3LmCqaYZ8T98zzs5K_aZwTd7ZNJOmX1tneVSMODg27CK8GsinUVatCSWhg==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ\", \"format\": \"openai-responses-v1\", \"id\": \"rs_023ba7914d273f54016b18ba3c215087d1aa2be00e5b309c04\", \"index\": 0}]",
+          "redacted": true
+        },
+        {
+          "internal": null,
+          "type": "text",
+          "text": "",
+          "refusal": null,
+          "citations": null,
+          "cache_breakpoint": null
+        }
+      ],
+      "source": "generate",
+      "metadata": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_c53f345286794fe4b6e66cd6a4b8ac10",
+          "function": "submit",
+          "arguments": {
+            "code": "from typing import List\n\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 1_000_000_007\n        req = {}\n        max_count = 0\n        for end, count in requirements:\n            req[end] = count\n            if count > max_count:\n                max_count = count\n\n        # dp[k] counts inversion sequences for the prefix processed so far.\n        dp = [1] + [0] * max_count\n\n        for i in range(n):\n            nxt = [0] * (max_count + 1)\n            window = 0\n            width = i + 1\n            for k in range(max_count + 1):\n                window += dp[k]\n                if k >= width:\n                    window -= dp[k - width]\n                nxt[k] = window % MOD\n\n            if i in req:\n                wanted = req[i]\n                if wanted > max_count:\n                    return 0\n                value = nxt[wanted]\n                nxt = [0] * (max_count + 1)\n                nxt[wanted] = value\n            dp = nxt\n\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\n"
+          },
+          "parse_error": null,
+          "view": null,
+          "type": "function"
+        }
+      ],
+      "model": "openai/gpt-5.6-luna"
+    }
+  ],
+  "output": {
+    "model": "openrouter/openai/gpt-5.6-luna",
+    "choices": [
+      {
+        "message": {
+          "id": "BgTVcVtijHJfTDtbvDtG4y",
+          "content": "from typing import List\n\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 1_000_000_007\n        req = {}\n        max_count = 0\n        for end, count in requirements:\n            req[end] = count\n            if count > max_count:\n                max_count = count\n\n        # dp[k] counts inversion sequences for the prefix processed so far.\n        dp = [1] + [0] * max_count\n\n        for i in range(n):\n            nxt = [0] * (max_count + 1)\n            window = 0\n            width = i + 1\n            for k in range(max_count + 1):\n                window += dp[k]\n                if k >= width:\n                    window -= dp[k - width]\n                nxt[k] = window % MOD\n\n            if i in req:\n                wanted = req[i]\n                if wanted > max_count:\n                    return 0\n                value = nxt[wanted]\n                nxt = [0] * (max_count + 1)\n                nxt[wanted] = value\n            dp = nxt\n\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\n",
+          "source": "generate",
+          "metadata": null,
+          "role": "assistant",
+          "tool_calls": null,
+          "model": "openrouter/openai/gpt-5.6-luna"
+        },
+        "stop_reason": "stop",
+        "stop_details": null,
+        "logprobs": null,
+        "prompt_logprobs": null
+      }
+    ],
+    "completion": "from typing import List\n\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 1_000_000_007\n        req = {}\n        max_count = 0\n        for end, count in requirements:\n            req[end] = count\n            if count > max_count:\n                max_count = count\n\n        # dp[k] counts inversion sequences for the prefix processed so far.\n        dp = [1] + [0] * max_count\n\n        for i in range(n):\n            nxt = [0] * (max_count + 1)\n            window = 0\n            width = i + 1\n            for k in range(max_count + 1):\n                window += dp[k]\n                if k >= width:\n                    window -= dp[k - width]\n                nxt[k] = window % MOD\n\n            if i in req:\n                wanted = req[i]\n                if wanted > max_count:\n                    return 0\n                value = nxt[wanted]\n                nxt = [0] * (max_count + 1)\n                nxt[wanted] = value\n            dp = nxt\n\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\n",
+    "usage": null,
+    "input_context_tokens": null,
+    "fallback": null,
+    "time": null,
+    "metadata": null,
+    "error": null,
+    "response_id": null
+  },
+  "scores": {
+    "pass": {
+      "value": 1.0,
+      "answer": "from typing import List\n\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 1_000_000_007\n        req = {}\n        max_count = 0\n        for end, count in requirements:\n            req[end] = count\n            if count > max_count:\n                max_count = count\n\n        # dp[k] counts inversion sequences for the prefix processed so far.\n        dp = [1] + [0] * max_count\n\n        for i in range(n):\n            nxt = [0] * (max_count + 1)\n            window = 0\n            width = i + 1\n            for k in range(max_count + 1):\n                window += dp[k]\n                if k >= width:\n                    window -= dp[k - width]\n                nxt[k] = window % MOD\n\n            if i in req:\n                wanted = req[i]\n                if wanted > max_count:\n                    return 0\n                value = nxt[wanted]\n                nxt = [0] * (max_count + 1)\n                nxt[wanted] = value\n            dp = nxt\n\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\n",
+      "explanation": "{\"passed\": true, \"n_tests\": 38}",
+      "reason": null,
+      "metadata": null,
+      "history": []
+    }
+  },
+  "metadata": {
+    "question_id": "3460",
+    "difficulty": "hard",
+    "platform": "leetcode",
+    "starter_code": "class Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        ",
+    "func_name": "numberOfPermutations",
+    "harness": {
+      "agent": "pi-editable-loop",
+      "submitted": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "passed": null
+        }
+      ],
+      "llm_calls": 1,
+      "elapsed_s": 7.6,
+      "limit_hit": null,
+      "agent_error": null
+    }
+  },
+  "store": {},
+  "events": [
+    {
+      "uuid": "MyXFzCG7wFHW9puw5TWG5p",
+      "span_id": "4SPei4Hye5yeMRwawiSUBS",
+      "timestamp": "2026-12-09T02:17:29.653795+00:00",
+      "working_start": 2243.60934437,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "4SPei4Hye5yeMRwawiSUBS",
+      "parent_id": null,
+      "type": "init",
+      "name": "init"
+    },
+    {
+      "uuid": "8GCqCbaeNL2D2SUEDwtxAJ",
+      "span_id": "4SPei4Hye5yeMRwawiSUBS",
+      "timestamp": "2026-12-09T02:17:29.654408+00:00",
+      "working_start": 2243.609957862,
+      "metadata": null,
+      "pending": null,
+      "event": "sample_init",
+      "sample": {
+        "input": "attachment://a141debbb244170c53004f115fcc4512",
+        "choices": null,
+        "target": "",
+        "id": "3460",
+        "description": null,
+        "metadata": {
+          "question_id": "3460",
+          "difficulty": "hard",
+          "platform": "leetcode",
+          "starter_code": "class Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        ",
+          "func_name": "numberOfPermutations"
+        },
+        "sandbox": null,
+        "files": null,
+        "setup": null,
+        "checkpoint": null
+      },
+      "state": {
+        "messages": [
+          {
+            "id": "ZN4earahxjr2c3ULoeGJed",
+            "content": "attachment://a141debbb244170c53004f115fcc4512",
+            "source": "input",
+            "role": "user"
+          }
+        ],
+        "tools": [],
+        "tool_choice": null,
+        "store": {},
+        "output": {
+          "model": "openrouter/openai/gpt-5.6-luna",
+          "choices": [],
+          "completion": ""
+        },
+        "completed": false,
+        "metadata": {
+          "question_id": "3460",
+          "difficulty": "hard",
+          "platform": "leetcode",
+          "starter_code": "attachment://c0e177f63011643380436e17210f6a0f",
+          "func_name": "numberOfPermutations"
+        }
+      }
+    },
+    {
+      "uuid": "P5a58RCsnCWFRX4ZxFCeHf",
+      "span_id": "4SPei4Hye5yeMRwawiSUBS",
+      "timestamp": "2026-12-09T02:17:31.160115+00:00",
+      "working_start": 2245.219471938,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "/bin/sh -c 'inspect_image_path=${PATH-}\nPATH=/usr/sbin:/usr/bin:/sbin:/bin\nexport PATH\nunset CDPATH\nwhile read k v; do case \"$k\" in Uid:|CapEff:) echo \"$k $v\";; esac; done < /proc/self/status; if [ -e /proc/self/setgroups ]; then read s < /proc/self/setgroups; else s=allow; fi; echo \"setgroups: $s\"' sh",
+      "options": {
+        "env": {
+          "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        "user": "root",
+        "timeout": 60
+      },
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "Uid: 0\t0\t0\t0\nCapEff: 00000000a80425fb\nsetgroups: allow\n",
+      "completed": "2026-12-09T02:17:31.263897+00:00"
+    },
+    {
+      "uuid": "TRUsBfJeDTaB5o3SZgEhuD",
+      "span_id": "4SPei4Hye5yeMRwawiSUBS",
+      "timestamp": "2026-12-09T02:17:31.343059+00:00",
+      "working_start": 2245.298609823,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "4SPei4Hye5yeMRwawiSUBS"
+    },
+    {
+      "uuid": "GzFtZLfDqxn6d3Ekwyrobx",
+      "span_id": "aRyYL2e8A5nMJYzQFmRDiT",
+      "timestamp": "2026-12-09T02:17:31.343948+00:00",
+      "working_start": 0.0004869970002800983,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "aRyYL2e8A5nMJYzQFmRDiT",
+      "parent_id": null,
+      "type": "solvers",
+      "name": "solvers"
+    },
+    {
+      "uuid": "HFwYkgvUZi65x5rxtVHjRS",
+      "span_id": "SsgVGr2n7geotecHHakAay",
+      "timestamp": "2026-12-09T02:17:31.344202+00:00",
+      "working_start": 0.000740533000225696,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "SsgVGr2n7geotecHHakAay",
+      "parent_id": "aRyYL2e8A5nMJYzQFmRDiT",
+      "type": "solver",
+      "name": "harness_solver"
+    },
+    {
+      "uuid": "Lo7GGrWBUhfnPecvhTWbdY",
+      "span_id": "SsgVGr2n7geotecHHakAay",
+      "timestamp": "2026-12-09T02:17:31.344403+00:00",
+      "working_start": 0.10396668300063538,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "pwd",
+      "options": {},
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "/\n",
+      "completed": "2026-12-09T02:17:31.447487+00:00"
+    },
+    {
+      "uuid": "C8gCGSDPEbWQfbYauHNXE4",
+      "span_id": "SsgVGr2n7geotecHHakAay",
+      "timestamp": "2026-12-09T02:17:31.802653+00:00",
+      "working_start": 0.4590995640005531,
+      "metadata": null,
+      "pending": null,
+      "event": "model",
+      "model": "openrouter/openai/gpt-5.6-luna",
+      "role": null,
+      "requested_model": null,
+      "input": [
+        {
+          "id": "Nd738HNDcrfCu9JXcfVgan",
+          "content": "attachment://72b990ad668e432748a0a86c24aa6d7e",
+          "source": null,
+          "metadata": null,
+          "role": "system"
+        },
+        {
+          "id": "8gvZ4J2w3HCjy7q2Pgw9L2",
+          "content": "attachment://a141debbb244170c53004f115fcc4512",
+          "source": null,
+          "metadata": null,
+          "role": "user",
+          "tool_call_id": null
+        }
+      ],
+      "input_refs": null,
+      "tools": [
+        {
+          "name": "bash",
+          "description": "Execute a command in the task working directory.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        },
+        {
+          "name": "read_file",
+          "description": "Read a task file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        },
+        {
+          "name": "write_file",
+          "description": "Create or overwrite a task file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              },
+              "content": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        },
+        {
+          "name": "submit",
+          "description": "Submit for grading.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "max_retries": null,
+        "timeout": null,
+        "attempt_timeout": null,
+        "stream_idle_timeout": null,
+        "max_connections": null,
+        "adaptive_connections": null,
+        "system_message": null,
+        "max_tokens": null,
+        "top_p": null,
+        "temperature": null,
+        "stop_seqs": null,
+        "best_of": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "logit_bias": null,
+        "seed": null,
+        "top_k": null,
+        "num_choices": null,
+        "logprobs": null,
+        "top_logprobs": null,
+        "prompt_logprobs": null,
+        "parallel_tool_calls": null,
+        "internal_tools": null,
+        "max_tool_output": null,
+        "cache_prompt": null,
+        "fallback_models": null,
+        "fail_on_refusal": null,
+        "verbosity": null,
+        "effort": null,
+        "reasoning_effort": null,
+        "reasoning_mode": null,
+        "reasoning_tokens": null,
+        "reasoning_summary": null,
+        "reasoning_history": null,
+        "response_schema": null,
+        "extra_headers": null,
+        "extra_body": null,
+        "modalities": null,
+        "cache": null,
+        "batch": null
+      },
+      "output": {
+        "model": "openai/gpt-5.6-luna",
+        "choices": [
+          {
+            "message": {
+              "id": "TYweSPUxbDpDGsWgW7DwGi",
+              "content": [
+                {
+                  "internal": null,
+                  "type": "reasoning",
+                  "reasoning": "attachment://ddc7694e9f89873a798e86145be4afaf",
+                  "summary": null,
+                  "signature": "reasoning-details://[{\"type\": \"reasoning.encrypted\", \"data\": \"gAAAAABrGLpB9faR_mz5uAJCkT2WbeZ5P4nw5bhim43oqVp3mnL2rBphISMECRoGV14grdtev-LxWQwxXMyNoGDmssj-4uAnfHwTNAdyBFFrUJ7pqs6PUP6wu8uiNbtiZ9M-4yOh9eTz20nHhWij976Uh-S0Mc8_XhUNPTJZMJMgVOyUF-_3RCwLyTl-L5yEI63PNEGOSVLLVEtH_6MtVge2dMh_z-01DvF9xRyAPTRjO2US-NXYNTDZKILx4yB7XVYhEVZaYfeV0_udxuiS4sH5RpEmsSLKOM7iXK2uU-EjtmEMME8YmB8IaVDkT3KeN6trljsuCQhfmtrQznnlVjUJnAN58ZY7ox-f5yfEHIH6sZGfB1BJiKK17yfh3rN4Qyw1zfAk4eMFRbB48Tfju7uly8wwhl52ITv3BtzsELWkUctCLtyhbaha9TrQR4iVU_znsq1ozKY3NLyB1_HdTSxJTSGGti_HcPpuIGrn2UKGc-65GaHpvsHFQODzI3E5ZRvHABxZsxXr5_Z7OQq1g_dAj342gmTAwobjzEi2BUkkEnmmd_Loehp1UJLCgpbvJ9CBG4l8V6hvERwpj2xjPTVCzph6_lsQSk5tZUL4don8VfnT4vUFXnmxhI7Hmq-oJmebfzIEVqothtxj8OfMkHxdPKTmm5Ig011jBRdlesAHib9s-Ly7cRejNZI06aJvbMdes2y4rvIyO0myX3b-BFNJLa4dDGbGQmtwmS8WUnjvrMJ4f1PK0pyszFrwC8KbAjGtNFRccEJC5LKT0ODE_1s_K_4ucvBv7p2oyZ8xDN8LE4RtNLEXv83Er1oSwE7BP9iT0KTBW9-0spYBVQmnYc9eqAR-PGEinDmj3oIHmlexLPEC-l6A1ZfjCHCYzVSxom79NpfgcoI08f7n1DOTHwLXvR9WVPVdSW0N0dFlr9bIOwsAnQQalKmHSrnRmHzflI7KTCef7RL5Bd6n0CIKhywOhEpq4STUmKpRvjcV92RveGzzjQavlCxv2mjaIxVb5WrIgayl9Pe4enI-4_k68yPKehep-ABt-Oh0AwzCIHXzzR292KwGmS934-tq9LsnopTqYwHvcuU4PQUppe0cXbRKw6-T3asG4q6-xepuYOKgmZcPjQ5O53Yw08CN6m8Icr5ed4y4WiAb51F9W10GqRPoTCUZT30Bfg0vDc_GTbrJU01GRagzTwIKUu_9lS0_hS6nBjOq4Y4XvFCvZIR7H21orSLN6hL9wlvudsHG5h3erQTNbNX5CLRBAYc4DrOHrEr-RTFSWBJtVz0XT5hMSqJf38maJQWrKvBPpLIVN9lyn0AZP-u00M5GxqkqLOd46vRGoHTJzlcVIxciUEfEkY8KG2k88hkqlcPt22Bmr345IE-9Zmzu3SMvIH_16fGGhrKduEz-6xQ29tsC7V5NajHl_8sO3cpEKNwdFChhLnemum5UTjPngbV6xZ-ijavIfid4pCzqe2GkqVJ_UcKmtiOZtB3L9Byzo-MF0m3AnRrw1DGhi4QPA0Ni6lIdtKbQGwRjrvxyPa_Qk7JpUeSPShFeB4SMH4GyBxv7x5ppt2i2iu6iouZJuuny6-7oAG-gKDFIdIE0lHb47qEtJavTNgGX8O8dRY4ul0VaoJX2tOTbUvKP7h7uzUSdgXH25q4q_GKAbZVjhaP2YDEZj4YF-bzAxr1Sc5trWFDIHWyeVsRPuYLU9NncZ6RUJLTPJiqXljsATgJXj4R9PuJRLrAeCyQiBUO-lXOe5E244R5ZMc40mgQBmuuGs-PLbya-H0pJQuHbPvUO0fWgEo49hdyY2y9VxHE6m7eBGwIShM9zSDCx3QriUO5hlbQGAzN96oE9uNsWQpXM22-qjkX_dyIk-Jt3UQtYyHqRkb6wr1YHc8zbaPfIMHYz9cuJ7tMgkOabZ770oLOb3b6uRKlscalL9NQvrj1ZySSZsf2XkkYncPM_lT1vkmcpImCKynXT9czw7XjWELxwNzGZieFjha7u9uL4hCL8Y8P_wsS6CY4tc4pUbOS19S_N7_Rz9yyEYvyhdTgIqBkahPvCWKbDSwc0NoTw69-rd3jQKoXK3H_bO1_UFWTYhuD9x61jw035P3ycv7ePr7pmwAzmZCcHSMpHWF_0WLG_LeTnAZHpGMI7NkZ2GPFUM9BJ3jccdSiPRvooHuTgoHR_RKtuvy50xC4uf9AnXndyJc4pVAXsOBycNqooqLyJ-6k4sIxW0RTzAK_M1ATZzFJGpcYnWFJGTa0GHd74uqFAmos50reCC_FYR3vPEroYIW-sB7lvk-0zwoRwt18GdE1tInIctJLXJvBhbAIaFDJ5sIotM5omWcRzpmrbFFn91i1oWqo-TiPWVle2X6wwm6A6PS0YrNGe4O7ebraR2pibH8yhwuL3WuNfpvVRWgz74ukoeQ5v6PGbbIfQfQu2xzob7UCPpRnuiLPa68Yu-kexsx6VX_1jOfevSj9bzWHSXdXpJMlfdJDxgGN6HOREM3NmnYopVvswqB-txAox05OVUfFQF9poEDhentT-wyZvMTciYHvyfbIAKotzKTLfnDJ1RStKLe0nPgs94ZKrYaVivwdiXAgL_vIj2wjQ8TmChTGCSeWY7QIE08EnhB8INA0k05m9nNttRmTfPzf8XVVTJqDh9HSz3l7RdIZwBoUUrTXl1aTEJrWNBSvDtCU88SrBg662AGN18RbQ_huInWewTAGsp99UanIEqOVlvUmHrALF9FNkQfWYRZnl3xiKSA9b-PZWbcnwgVX7bTdlr2FksF0oMkCo5fr1DLjUeAlW3NkGDkQJDDrMb5OAMHHgL5if3UtCgTze0Bq0Quwg7WZtxn_q9rewZDvCT6lxG-jVdVuriZ5Gg91R0rNdgQGdj2AMrZnAupspjsXMDRGknNIWvb5b1I3Ysd0ExdO8UUbOa-WAZZSG8t8rgd8sJN2tMKGd8AXsOl98z9wX7w9Pa73aPBMOwaTFPg7PD60Wqx0sh9Kv1Ts_bH4FgtKGjwhaxB4lwW54_n8Z52IBRWLX_7JDHyKyx_bp9P2O8uL98UdfR9ZTSMIcSpxTagwY4jznlMRS_Q-OZFe-BtEuZZTAWttqChq5qeDoWfoVooTQeHe8b426i6afH1pgtbNpMlyuLimmbD69XBiZl26GIdmet0slvsieOEXx4JeYKuJV6Sj6MoqVK2wpYj85OPEl4IrIqVgborAAcaUal3eFjBLDoXRf-zpGL7AlL626tLBwNTQ1sag9H3OXkOK6c1gRFDyD-tBj_CsGqWjlLj6DOxFJJosbCGXy-RP84YIJBRkblrpwhgQ61rxYzaoy1fjnXV74erMK90dT5MXGt_6VeHIIW-t3m3LK_5qabVTUukaOShFy8ofF2I_UgojCMlanN_fhINaf_78gHVLtVe--K-9Jheisj9xTiJsQxPjAQS-hslJeVdnfdMD3zoDfe9VEzq9dvRnIJSv3Ng-PSC-e9P4K_w-qN6oIt6IvOsnewK5ZLAluZHN_rS0BeHhe-MME4twepoejPc9GlExj6PGx6mZY24nALWBp8yUy2ZHOwvnRvjiiCPo9omLbFYAYUxD2O7Yy-uJ5dqKydVimE0zJ8oHs7Ptx6VeoKFx1d-mT7pqyrbQREC7t-1idp5doo3DlMOCfiUMa80rPPzwMku1Rah8frwqLAYALDxhlJUt-Q4Gm2MPdcmuasUKvImvzCDdJD13nKAaKAuXbog4Q1h9xgoADH-1-feiX66uT8U4VzvxUgbabqQIHtgbC6j8e99UMr34bk2uleeYpK1jgYFo_EmX0wuFx_9Cn4CZNipMDH93sLUJr_F-GNcHR6qEAPDcf9Fw3vhduebzoq6PeNooUQ0ldtudYAoMQqRQbt3_DRR-6yy6M9CbdwfvYpGYsefut2RMX_BekqUqrJVgO8m-c85HPiWNb5ze9fPGoJaUaMsSIz09x1BNQF1OWesg5gMSmhmul3G3HEi3KwjGuBM8e_n132SHkjka2uJTFaH2hcSnwxudTqg6TSIoL37Lc94WwCu5Z79yvVRJOBwTE6eFkXL81mWq43M0b4WiuxzrFV7EXaFeVSjaieeiaG4WHfo9nlsm_YGvuSHYwdoit2y3NbFmsFLDtsGNcl5qWl73Jcw2G8Y3PKfgPv2oeyQ4YDUbln-hVydEaG0ioQ8Dxe6BfoQgLT4lU3Dpe5zG6spNu2ERZjCq6IevhaX4g8jRaUAvpun4y9LjesISnx8JuclenAeNEqghJ-qtYS-pou2Ayv6-nFNcLwYMkBnyssT7mjMDCd19TE-IChmAj0pGSuZUXlkpJiz39fXcYGobj5qw521KamzZFfvczw9wczawZ71V0oIrFvzXpu_umjnP0zMpRvWoxYm31ZFhLDwR_SW_upf507GOlmgjIw-tKpBsKO7d3wV8eHZFN5xN1szMJVKjquQNIYKdA3Y3xo36YAU_3nt0T-3Nn0CZnVyt7UC71J82j7rvI7Q7WTScTRTExwCZvDXpBLyo-TaRfiPZ1EeTSVCrylwDFX2_GxxK4bMQbI__WSycv9u5ZuOhNvC2fP1JhLU0GdoQ87B9Zj-HMCkHwLTpZDTOnrWftNDW4P1Xl2ncvfd2wbUZUj6skMmGtgyXRj061XUl0LehZP6NVut6yrAuZrOIJqGK3LRTn40ojDerNsi5xGdXf8Hi2WlaBIjPlukc5ucPO4MXRC5zj7JSBFGR5p8HBrNLq2jtDwhKv1SnChA1t1TgEevgSqscFBktzuOM7ufTmPnDt_AUtAvJ8C9V9hGsLiieQQUdNstCX3BQOHx_dlF13eKor4YyU2TsnY1PGgHyzaugMkeKiGaYuoXg5khAWsgThtVa-SCN31c4Nyj8pogE1kVOC8iuHyQFn5h2M6V3MDIsc5LlrWBm4Y2MSht6nRL1J0AvraFJc9V7wG-rbWU35-o14R7LgrPqk-hUtXxvcPnLXh8Zq8_27RdUU1eQicAYORRRHqkrCAVPp31hCnclacBsj667cig251gZgnoIfzxGQmEQju9KgK3pRqBqGjs8hdmak3vgvs7fCQb7UXXc0XDgXxFbwTS6gOyoBo_tsyRMs28ZARVUOfs9tI2NpR1KKgvcfxVYhhXuVYQniT69JRlZnDZUWkRcTeiV8hfUDMf2hgIbfoLoyXeKwoC4XjruaTyTK-TZsmnRL5i18N6t-9EKnN673pAjug_PNCsHlbvsv_GEViBoko57Ql-s_jAxyIkNVUJ7T98SMK38odw02rU7OgEtKE59kFm3MBp0KOE-HRg4GswvVWziTH5A1E8AMR0sZY_xw777vLnFi34gJuED9c4txHFd4HY1T14w3ZQcbfbxLg7cVdQ2YGOeEpoRqyLB1szhiXRoFI-M_p7X1wuyN_E16lR1E61rpG_XvRYHUkN9Ql7xdkyWYCfnnAnSlMMqOAdUVLPjyqkqWVsH3hP-_dszI1Y4SDm0NCGMxcPTi_qv0XcdOO8dDVuNBvv4KYkwRoDovTJWK0oCSQ49Na4zjrsRGPZzGoBUu0GkYmiHifBXfS2NpIWm1W8mn9UKzkUY_R7TrE5UQdyKKpWiYWC_aVKU3s_YZPcJt2_W57jCzeJ1lHhdLJY1CbvE0eTxYtZOCnbLQPn7PDqV7_h5yg41vUYUDV5E_gTqBUZRlZJmNv9EmqTnqpSvNpMbzg_uYbduemVu_VW-Nb7z30su2fH9Z5ewYfAiXmouUWj86AYUNcPk6v7o0yicOKr3_pGaVPiZ0LfQl21BhS-7vlrSiSFtU_LH1TJ4OdPqxrkjYNCBKCkCRcYBA3ma2qxbPAmGzKtowFzgLg8VUJE0az8-QOKjnkj3gVc6HQn8WR62ScTUtzhlSFPTvn-5MPrif2wRMPFV6KRJ8kHi3HAux0a9O5fzzVL6vTdZyD-TuIyWJWGmoB9pH5CGx7_dVWp6FNzeAJZKPCcbDUGwlVZWwCjB4o6NDH4zLKUbBjlHcEde2YMBOSd0e71LgKHyBaUiFAQyQRTGraYeLSZGXwLG2XNgc6EeX8sZYJf0uydp21lOTeilFpTN-QFr0z3pR_0T_p9bhq8byzrFiWw80-M3VczxoHx13HvjDSWsvGElaqtaoX4-09wz_q_RaKsWyPjv6ev11o4RPcY0YhUztYPceAxLUKsln1j1PK49peU8oCMdT4lFHiGOPq_7OuYIt7Jica1Mr_9s1K7HJdmd1mMlWyBXImbutx4d5-QLAOXgbXvE0kgsBvbwFo7Iw9-8v5MIqxbbBgXVdse_aBy_R7iuf2Sw_JQCjA1x8KfV8Qc-OwcsBgW60DDRBs3R-6M2YLqrv4NZ7RN6qCbiReeukRpNKNDL5H_E3RyvhEL1RDMS7-DtD_lZL6VQp-ASNqJt6wp6TvglOBvxVZqwsyFUdcc8d1Cm_31Q2tUQhzDshkruHfVeXvNtGDQRd_2gtC9xtn-IazqWBj7b9Kqk7dIPNEwIo1gTm7-9Fe_ENmkR5-5VQk-G1KsUaCAiQCf8W1ldNOaTnHDSlmUJFuigi8ndYKw_x535TvDgZeD4nkICGbYdvdhsrp3iNp5y9Qc1uiF0_4L1cjUUz7ZzEbxltiWUUXQVt9BovyauTJIZPBqraoBVKGElo5sMBnHgXJHy3gqoyw_o0BVgMfQitmCu9XAQovt6ijAs36RBMtKfVpQubjBUaWJcAgVIrm-8tj8gZy7ZXERxjo7WnenNBJw03NCrb6IAKTx_JtXtP_ngOhWjd9YlyMOMRbpGKz_dJ_b83Q5CYot-H5RPCzE5mrE-AtFabe7uuVWsJT2uiz8IhmxxLwTaDAsQhRPURwbBdMwuxjTszVYDvx0_1wRpuaAAsxSd0am7lzWGUJghgdYn_yeVpxUOKbF3MqDZgeCVlYRvlzI5ymTFCHx90Eb9q4YkBWK4E68NfBxeqA3zqztjNUjrHMBUC3_bWsoaX8p9qLybwDV05sfQleCtHVbCPsoRJxft-zxitwTdTOBONFitEHzUIV_VR9M58otYfD6BrM5kswnMX1Zds1MeX8ulxtuInDiHOMuLvHl-kiXTTeujD73ZHhxrODP5AHDDaseHDn5tuhNbnoLDIWmKSUbtUqeJlb3dJdyxVJv99xOqebsq_aSLrLLf5a9Iq0WXtybArrsTZldpZHsw2KYBtRUqC9TrKqtUlZoHyDyMzC7y2EPkU3osygjcKw1Gru85ZIobU68fn7V6uIsINuhOGD6jMqoruLKYvsm52siwtuJkxvihcX2Yv305QpM2npW06BVAYa3qCyC4rusHf3FuCghaw23QYBvO5nFK6wKjtet22GzllxdHxgY5Z5RD18WFM7XRSiGBJVbbYDFkxMhoy3_Xa7JaZFfzfovAZ6VUjrpOlIeQmIfCSUUuY6qCzcH77_YmBDMo76ZKuql53mYEBXx7vqc9ljQnRlIM8BRo3Jq5oIt5yNNl2FN1w13lk_15ulgaPAyjJ1tDEqx9Hnu-Inrp_DiYhyEdKYMFY7SVg2BGQUserdGvk-13Q_sDidkKtivML8LMnHdEAZa2yhSuPk-2UqpgwgQzRCyEPH3uIoKL-RJjB07NC3f9EP1iNKwXQw82qWpiY6zGPSbCkxPqnzRsOdlUWi3rrMZix4-1MtE_8rBZtYqU7w8MQQvTbnfvGW3mpaZAqiMSyroHL0Z6rg25lYkyALA1RLnkxHDzaZLmuomEZgN4h8OBFc-4TFiLGys3qc00FV6a1T136T8ZtxMStcldW6JehFpHjYzrhEQ_yvRuCnKP9D5mORnCof5AI65mFyz5pDyYlm_DJP1BagWXhjkrKojr-Ce8nEZVdH2w0oBVE0SH8aSjcmpQ-RHCHRI5V80iATMj-7Hs9SJjrf5I7eF0cHG16E6ZzJKkDPTCdm4TfnS9esITba6X-SDJM6AqDfUBHcHiCfDj5l0i_w8yZwyh4DFlCa0-4e45LZmWcsGMP-aibiAJiyzRzpnTLPOOu9xFjfObIZOxDWkMeirGw5JGstwd2_CxgM5RidbhYsit6FD_JlEvoEHZObWB3SX4ILh886JkWm7dz8f9jbsbtQnJB_9YNSJdyZpQtvDq318geaxYa1_dyUOPIy1ShcpagTxzG1lV0ckiGkEsl2vDMwKO0NtROBX_pOIj1ZfWOuCP0J-nma8qmmsvnQNsQ7fe3BKdt3LmCqaYZ8T98zzs5K_aZwTd7ZNJOmX1tneVSMODg27CK8GsinUVatCSWhg==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ\", \"format\": \"openai-responses-v1\", \"id\": \"rs_023ba7914d273f54016b18ba3c215087d1aa2be00e5b309c04\", \"index\": 0}]",
+                  "redacted": true
+                },
+                {
+                  "internal": null,
+                  "type": "text",
+                  "text": "",
+                  "refusal": null,
+                  "citations": null,
+                  "cache_breakpoint": null
+                }
+              ],
+              "source": "generate",
+              "metadata": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_c53f345286794fe4b6e66cd6a4b8ac10",
+                  "function": "submit",
+                  "arguments": {
+                    "code": "attachment://f693928fe5fa72ef8574ce6566d8dd33"
+                  },
+                  "parse_error": null,
+                  "view": null,
+                  "type": "function"
+                }
+              ],
+              "model": "openai/gpt-5.6-luna"
+            },
+            "stop_reason": "tool_calls",
+            "stop_details": null,
+            "logprobs": null,
+            "prompt_logprobs": null
+          }
+        ],
+        "completion": "",
+        "usage": {
+          "input_tokens": 788,
+          "output_tokens": 778,
+          "total_tokens": 1566,
+          "input_tokens_cache_write": 0,
+          "input_tokens_cache_read": 0,
+          "reasoning_tokens": 467,
+          "total_cost": null
+        },
+        "input_context_tokens": 788,
+        "fallback": null,
+        "time": 7.178219896999963,
+        "metadata": null,
+        "error": null,
+        "response_id": "gen-1796782651-zq1JCfOENuej9HifcJgc"
+      },
+      "retries": null,
+      "request_ids": null,
+      "error": null,
+      "traceback": null,
+      "traceback_ansi": null,
+      "cache": null,
+      "call": {
+        "request": {
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "description": "Execute a command in the task working directory.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "command": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "command"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "read_file",
+                "description": "Read a task file.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "description": "Create or overwrite a task file.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "submit",
+                "description": "Submit for grading.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "extra_headers": {
+            "x-irid": "EzM9dCSsi6LeFxDvexRFS4",
+            "x-session-id": "ipf3vrZh2MsPtG6tWnotct"
+          },
+          "model": "openai/gpt-5.6-luna",
+          "messages": [
+            {
+              "role": "system",
+              "content": "attachment://72b990ad668e432748a0a86c24aa6d7e"
+            },
+            {
+              "role": "user",
+              "content": "attachment://a141debbb244170c53004f115fcc4512"
+            }
+          ]
+        },
+        "response": {
+          "id": "gen-1796782651-zq1JCfOENuej9HifcJgc",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "call_c53f345286794fe4b6e66cd6a4b8ac10",
+                    "function": {
+                      "arguments": "attachment://e074d6e89f9d83d8523b8b2c822203fb",
+                      "name": "submit"
+                    },
+                    "type": "function",
+                    "index": 0
+                  }
+                ],
+                "reasoning": null,
+                "reasoning_details": [
+                  {
+                    "type": "reasoning.encrypted",
+                    "data": "attachment://ddc7694e9f89873a798e86145be4afaf",
+                    "format": "openai-responses-v1",
+                    "id": "rs_023ba7914d273f54016b18ba3c215087d1aa2be00e5b309c04",
+                    "index": 0
+                  }
+                ]
+              },
+              "native_finish_reason": "completed"
+            }
+          ],
+          "created": 1796782651,
+          "model": "openai/gpt-5.6-luna",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": "default",
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 778,
+            "prompt_tokens": 788,
+            "total_tokens": 1566,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 467,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0.0010912,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.0010912,
+              "upstream_inference_prompt_cost": 0.0001576,
+              "upstream_inference_completions_cost": 0.0009336
+            }
+          },
+          "provider": "OpenAI"
+        },
+        "error": null,
+        "time": 7.178219896999963,
+        "call_refs": null,
+        "call_key": null
+      },
+      "completed": "2026-12-09T02:17:38.987258+00:00",
+      "working_time": 7.178219896999963
+    },
+    {
+      "uuid": "U7o2iSQVUVetNp7UmN9Gir",
+      "span_id": "SsgVGr2n7geotecHHakAay",
+      "timestamp": "2026-12-09T02:17:39.039637+00:00",
+      "working_start": 7.69277124600103,
+      "metadata": null,
+      "pending": null,
+      "event": "state",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/messages/0/source",
+          "from_": null,
+          "value": null,
+          "replaced": null
+        },
+        {
+          "op": "replace",
+          "path": "/messages/0/id",
+          "from_": null,
+          "value": "Nd738HNDcrfCu9JXcfVgan",
+          "replaced": "ZN4earahxjr2c3ULoeGJed"
+        },
+        {
+          "op": "replace",
+          "path": "/messages/0/content",
+          "from_": null,
+          "value": "attachment://72b990ad668e432748a0a86c24aa6d7e",
+          "replaced": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given an integer n and a 2D array requirements, where requirements[i] = [end_i, cnt_i] represents the end index and the inversion count of each requirement.\nA pair of indices (i, j) from an integer array nums is called an inversion if:\n\ni < j and nums[i] > nums[j]\n\nReturn the number of permutations perm of [0, 1, 2, ..., n - 1] such that for all requirements[i], perm[0..end_i] has exactly cnt_i inversions.\nSince the answer may be very large, return it modulo 10^9 + 7.\n \nExample 1:\n\nInput: n = 3, requirements = [[2,2],[0,0]]\nOutput: 2\nExplanation:\nThe two permutations are:\n\n[2, 0, 1]\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2] has 0 inversions.\n\n\n[1, 2, 0]\n\nPrefix [1, 2, 0] has inversions (0, 2) and (1, 2).\nPrefix [1] has 0 inversions.\n\n\n\n\nExample 2:\n\nInput: n = 3, requirements = [[2,2],[1,1],[0,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [2, 0, 1]:\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2, 0] has an inversion (0, 1).\nPrefix [2] has 0 inversions.\n\n\nExample 3:\n\nInput: n = 2, requirements = [[0,0],[1,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [0, 1]:\n\nPrefix [0] has 0 inversions.\nPrefix [0, 1] has an inversion (0, 1).\n\n\n \nConstraints:\n\n2 <= n <= 300\n1 <= requirements.length <= n\nrequirements[i] = [end_i, cnt_i]\n0 <= end_i <= n - 1\n0 <= cnt_i <= 400\nThe input is generated such that there is at least one i such that end_i == n - 1.\nThe input is generated such that all end_i are unique.\n\n### Format: You will use the following starter code to write the solution to the problem and enclose your code within delimiters.\n```python\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        \n```\n\n"
+        },
+        {
+          "op": "replace",
+          "path": "/messages/0/role",
+          "from_": null,
+          "value": "system",
+          "replaced": "user"
+        },
+        {
+          "op": "add",
+          "path": "/messages/1",
+          "from_": null,
+          "value": {
+            "id": "8gvZ4J2w3HCjy7q2Pgw9L2",
+            "content": "attachment://a141debbb244170c53004f115fcc4512",
+            "role": "user"
+          },
+          "replaced": null
+        },
+        {
+          "op": "add",
+          "path": "/messages/2",
+          "from_": null,
+          "value": {
+            "id": "TYweSPUxbDpDGsWgW7DwGi",
+            "content": [
+              {
+                "type": "reasoning",
+                "reasoning": "attachment://ddc7694e9f89873a798e86145be4afaf",
+                "signature": "attachment://3d1434a2ebda0033fd6d53455dc02ed6",
+                "redacted": true
+              },
+              {
+                "type": "text",
+                "text": ""
+              }
+            ],
+            "source": "generate",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_c53f345286794fe4b6e66cd6a4b8ac10",
+                "function": "submit",
+                "arguments": {
+                  "code": "attachment://f693928fe5fa72ef8574ce6566d8dd33"
+                },
+                "type": "function"
+              }
+            ],
+            "model": "openai/gpt-5.6-luna"
+          },
+          "replaced": null
+        },
+        {
+          "op": "add",
+          "path": "/output/choices/0",
+          "from_": null,
+          "value": {
+            "message": {
+              "id": "BgTVcVtijHJfTDtbvDtG4y",
+              "content": "attachment://f693928fe5fa72ef8574ce6566d8dd33",
+              "source": "generate",
+              "role": "assistant",
+              "model": "openrouter/openai/gpt-5.6-luna"
+            },
+            "stop_reason": "stop"
+          },
+          "replaced": null
+        },
+        {
+          "op": "replace",
+          "path": "/output/completion",
+          "from_": null,
+          "value": "attachment://f693928fe5fa72ef8574ce6566d8dd33",
+          "replaced": ""
+        },
+        {
+          "op": "add",
+          "path": "/metadata/harness",
+          "from_": null,
+          "value": {
+            "agent": "pi-editable-loop",
+            "submitted": true,
+            "attempts": [
+              {
+                "attempt": 1,
+                "passed": null
+              }
+            ],
+            "llm_calls": 1,
+            "elapsed_s": 7.6,
+            "limit_hit": null,
+            "agent_error": null
+          },
+          "replaced": null
+        }
+      ]
+    },
+    {
+      "uuid": "VuZCe9MWiunhFyVFwMwfSe",
+      "span_id": "SsgVGr2n7geotecHHakAay",
+      "timestamp": "2026-12-09T02:17:39.040147+00:00",
+      "working_start": 7.6932767050011535,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "SsgVGr2n7geotecHHakAay"
+    },
+    {
+      "uuid": "iPyS629s66fkEDk4HiiAAf",
+      "span_id": "aRyYL2e8A5nMJYzQFmRDiT",
+      "timestamp": "2026-12-09T02:17:39.040379+00:00",
+      "working_start": 7.69350754800098,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "aRyYL2e8A5nMJYzQFmRDiT"
+    },
+    {
+      "uuid": "6KRkXnfruVnGPx77SYjapZ",
+      "span_id": "D9XHpjjCVkPajobqKFdyCb",
+      "timestamp": "2026-12-09T02:17:39.040873+00:00",
+      "working_start": 7.694000892000986,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "D9XHpjjCVkPajobqKFdyCb",
+      "parent_id": null,
+      "type": "scorers",
+      "name": "scorers"
+    },
+    {
+      "uuid": "eaEmfaG2RnDKVsjLfBu7Uh",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:39.041065+00:00",
+      "working_start": 7.6941933810012415,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "parent_id": "D9XHpjjCVkPajobqKFdyCb",
+      "type": "scorer",
+      "name": "pass"
+    },
+    {
+      "uuid": "gxgKPg2avs8VVRAicEjfzq",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:39.041402+00:00",
+      "working_start": 7.808713455000998,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "mkdir -p /tmp/lcb_eval_3aae5c001f51",
+      "options": {},
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "",
+      "completed": "2026-12-09T02:17:39.155615+00:00"
+    },
+    {
+      "uuid": "9CiHL4M6bt7K2UbWn8Vqen",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:39.155945+00:00",
+      "working_start": 8.028094851002152,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "write_file",
+      "cmd": null,
+      "options": null,
+      "file": "/tmp/lcb_eval_3aae5c001f51/solution.py",
+      "input": "from string import *\nfrom re import *\nfrom datetime import *\nfrom collections import *\nfrom heapq import *\nfrom bisect import *\nfrom copy import *\nfrom math import *\nfrom random import *\nfrom statistics import *\nfrom itertools import *\nfrom functools import *\nfrom operator import *\nfrom io import *\nfrom sys import *\nfrom json import *\nfrom builtins import *\nfrom typing import *\nimport string, re, datetime, collections, heapq, bisect, copy, math, random\nimport statistics, itertools, functools, operator, io, sys, json\n\nOutput truncated (37 additional lines)",
+      "result": null,
+      "output": null,
+      "completed": "2026-12-09T02:17:39.375116+00:00"
+    },
+    {
+      "uuid": "CQ92FJ6ozdqhvTGaW3o6d3",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:39.375541+00:00",
+      "working_start": 8.246031891001621,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "write_file",
+      "cmd": null,
+      "options": null,
+      "file": "/tmp/lcb_eval_3aae5c001f51/runner.py",
+      "input": "\nimport json, subprocess, sys\nfrom decimal import Decimal, InvalidOperation\n\nroot, per_test = sys.argv[1], float(sys.argv[2])\nspec = json.load(open(f\"{root}/tests.json\"))\nfunc_name, cases = spec[\"func_name\"], spec[\"cases\"]\n\nDRIVER = \"\"\"\nimport json, sys\nsys.path.insert(0, %r)\nimport solution\nargs = [json.loads(l) for l in sys.stdin.read().split(\"\\\\n\") if l.strip()]\nobj = solution.Solution() if hasattr(solution, \"Solution\") else solution\nout = getattr(obj, %r)(*args)\nprint(json.dumps(out))\n\"\"\"\n\ndef tokens_equal(a, b):\n    if a == b:\n\nOutput truncated (46 additional lines)",
+      "result": null,
+      "output": null,
+      "completed": "2026-12-09T02:17:39.593174+00:00"
+    },
+    {
+      "uuid": "P6KZFKUMTjVDZdr572cAsE",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:39.593746+00:00",
+      "working_start": 8.464529472001686,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "write_file",
+      "cmd": null,
+      "options": null,
+      "file": "/tmp/lcb_eval_3aae5c001f51/tests.json",
+      "input": "{\"func_name\": \"numberOfPermutations\", \"cases\": [{\"input\": \"3\\n[[2, 2], [0, 0]]\", \"output\": \"2\", \"testtype\": \"functional\"}, {\"input\": \"3\\n[[2, 2], [1, 1], [0, 0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"2\\n[[0, 0], [1, 0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"69\\n[[0, 0], [1, 0], [2, 2], [3, 4], [4, 8], [5, 7], [6, 10], [7, 0], [8, 22], [9, 17], [10, 50], [11, 31], [12, 59], [13, 77], [14, 62], [15, 53], [16, 0], [17, 132], [18, 91], [19, 86], [20, 40], [21, 71], [22, 213], [23, 17], [24, 201], [25, 196], [26, 205], [27, 227], [28, 182], [29, 276], [30, 333], [31, 283], [32, 394], [33, 127], [34, 290], [35, 49], [36, 112], [37, 350], [38, 232], [39, 143], [40, 378], [41, 218], [42, 297], [43, 98], [44, 16], [45, 284], [46, 111], [47, 123], [48, 108], [49, 239], [50, 355], [51, 302], [52, 198], [53, 57], [54, 206], [55, 28], [56, 342], [57, 273], [58, 94], [59, 239], [60, 293], [61, 91], [62, 338], [63, 326], [64, 266], [65, 387], [66, 11], [67, 59], [68, 237]]\", \"output\": \"0\", \"testtype\": \"functional\"}, {\"input\": \"2\\n[[1,0],[0,0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"102\\n[[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [48, 0], [49, 0], [50, 0], [51, 0], [52, 0], [53, 0], [54, 0], [55, 0], [56, 0], [57, 0], [58, 0], [59, 0], [60, 0], [61, 0], [62, 0], [63, 0], [64, 0], [65, 0], [66, 0], [67, 0], [68, 0], [69, 0], [70, 0], [71, 0], [72, 0], [73, 0], [74, 0], [75, 0], [76, 0], [77, 0], [78, 0], [79, 0], [80, 0], [81, 0], [82, 0], [83, 0], [84, 0], [85, 0], [86, 0], [87, 0], [88, 0], [89, 0], [90, 0], [91, 0], [92, 0], [93, 0], [94, 0], [95, 0], [96, 0], [97, 0], [98, 0], [99, 0], [100, 0], [101, 0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"300\\n[[27,152],[6,13],[25,134],[12,32],[32,239],[0,0],[21,93],[19,76],[4,6],[34,267],[30,205],[299,382],[35,275],[11,31],[38,322],[3,3],[10,24],[33,254],[2,2],[37,303],[7,18],[40,368],[16,65],[18,69],[31,214],[14,51],[17,65],[22,98],[23,115],[9,20]]\", \"output\": \"187501053\", \"testtype\": \"functional\"}, {\"input\": \"52\\n[[0, 0], [6, 0], [1, 1], [2, 2], [3, 2], [7, 6], [4, 7], [26, 7], [5, 9], [50, 9], [8, 11], [9, 24], [12, 25], [27, 29], [11, 35], [10, 38], [16, 42], [14, 47], [48, 60], [18, 61], [36, 61], [49, 61], [42, 71], [15, 86], [13, 88], [20, 96], [34, 108], [19, 110], [23, 119], [31, 132], [41, 142], [32, 144], [38, 144], [17, 151], [29, 158], [47, 162], [21, 171], [30, 173], [22, 176], [25, 192], [51, 195], [24, 196], [40, 196], [39, 271], [45, 288], [28, 300], [44, 303], [43, 306], [35, 318], [33, 326], [37, 390], [46, 397]]\", \"output\": \"0\", \"testtype\": \"functional\"}, {\"input\": \"100\\n[[34,234],[39,330],[37,315],[26,148],[17,73],[41,377],[19,77],[31,191],[15,58],[16,61],[25,130],[14,46],[99,379],[1,1],[18,73],[4,9],[11,40],[5,9],[40,357],[30,191],[9,19],[0,0],[38,323],[32,203],[35,246],[3,6],[36,278],[33,216],[7,15],[10,29],[29,181],[12,45],[8,16]]\", \"output\": \"11398574\", \"testtype\": \"functional\"}, {\"input\": \"2\\n[[1,0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"2\\n[[1,0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"100\\n[[28,167],[30,175],[2,1],[26,138],[1,0],[18,90],[13,45],[25,138],[3,3],[31,179],[21,106],[9,15],[34,216],[12,36],[5,4],[7,8],[4,3],[22,116],[14,58],[23,119],[39,326],[40,356],[10,20],[37,288],[38,305],[29,175],[99,384],[32,184],[17,86],[8,15],[6,6],[19,96]]\", \"output\": \"441189139\", \"testtype\": \"functional\"}, {\"input\": \"300\\n[[0, 400], [1, 399], [2, 398], [3, 397], [4, 396], [5, 395], [6, 394], [7, 393], [8, 392], [9, 391], [10, 390], [11, 389], [12, 388], [13, 387], [14, 386], [15, 385], [16, 384], [17, 383], [18, 382], [19, 381], [20, 380], [21, 379], [22, 378], [23, 377], [24, 376], [25, 375], [26, 374], [27, 373], [28, 372], [29, 371], [30, 370], [31, 369], [32, 368], [33, 367], [34, 366], [35, 365], [36, 364], [37, 363], [38, 362], [39, 361], [40, 360], [41, 359], [42, 358], [43, 357], [44, 356], [45, 355], [46, 354], [47, 353], [48, 352], [49, 351], [50, 350], [51, 349], [52, 348], [53, 347], [54, 346], [55, 345], [56, 344], [57, 343], [58, 342], [59, 341], [60, 340], [61, 339], [62, 338], [63, 337], [64, 336], [65, 335], [66, 334], [67, 333], [68, 332], [69, 331], [70, 330], [71, 329], [72, 328], [73, 327], [74, 326], [75, 325], [76, 324], [77, 323], [78, 322], [79, 321], [80, 320], [81, 319], [82, 318], [83, 317], [84, 316], [85, 315], [86, 314], [87, 313], [88, 312], [89, 311], [90, 310], [91, 309], [92, 308], [93, 307], [94, 306], [95, 305], [96, 304], [97, 303], [98, 302], [99, 301], [100, 300], [101, 299], [102, 298], [103, 297], [104, 296], [105, 295], [106, 294], [107, 293], [108, 292], [109, 291], [110, 290], [111, 289], [112, 288], [113, 287], [114, 286], [115, 285], [116, 284], [117, 283], [118, 282], [119, 281], [120, 280], [121, 279], [122, 278], [123, 277], [124, 276], [125, 275], [126, 274], [127, 273], [128, 272], [129, 271], [130, 270], [131, 269], [132, 268], [133, 267], [134, 266], [135, 265], [136, 264], [137, 263], [138, 262], [139, 261], [140, 260], [141, 259], [142, 258], [143, 257], [144, 256], [145, 255], [146, 254], [147, 253], [148, 252], [149, 251], [150, 250], [151, 249], [152, 248], [153, 247], [154, 246], [155, 245], [156, 244], [157, 243], [158, 242], [159, 241], [160, 240], [161, 239], [162, 238], [163, 237], [164, 236], [165, 235], [166, 234], [167, 233], [168, 232], [169, 231], [170, 230], [171, 229], [172, 228], [173, 227], [174, 226], [175, 225], [176, 224], [177, 223], [178, 222], [179, 221], [180, 220], [181, 219], [182, 218], [183, 217], [184, 216], [185, 215], [186, 214], [187, 213], [188, 212], [189, 211], [190, 210], [191, 209], [192, 208], [193, 207], [194, 206], [195, 205], [196, 204], [197, 203], [198, 202], [199, 201], [200, 200], [201, 199], [202, 198], [203, 197], [204, 196], [205, 195], [206, 194], [207, 193], [208, 192], [209, 191], [210, 190], [211, 189], [212, 188], [213, 187], [214, 186], [215, 185], [216, 184], [217, 183], [218, 182], [219, 181], [220, 180], [221, 179], [222, 178], [223, 177], [224, 176], [225, 175], [226, 174], [227, 173], [228, 172], [229, 171], [230, 170], [231, 169], [232, 168], [233, 167], [234, 166], [235, 165], [236, 164], [237, 163], [238, 162], [239, 161], [240, 160], [241, 159], [242, 158], [243, 157], [244, 156], [245, 155], [246, 154], [247, 153], [248, 152], [249, 151], [250, 150], [251, 149], [252, 148], [253, 147], [254, 146], [255, 145], [256, 144], [257, 143], [258, 142], [259, 141], [260, 140], [261, 139], [262, 138], [263, 137], [264, 136], [265, 135], [266, 134], [267, 133], [268, 132], [269, 131], [270, 130], [271, 129], [272, 128], [273, 127], [274, 126], [275, 125], [276, 124], [277, 123], [278, 122], [279, 121], [280, 120], [281, 119], [282, 118], [283, 117], [284, 116], [285, 115], [286, 114], [287, 113], [288, 112], [289, 111], [290, 110], [291, 109], [292, 108], [293, 107], [294, 106], [295, 105], [296, 104], [297, 103], [298, 102], [299, 101]]\", \"output\": \"0\", \"testtype\": \"functional\"}, {\"input\": \"3\\n[[1,0],[2,1],[0,0]]\", \"output\": \"1\", \"testtype\": \"functional\"}, {\"input\": \"102\\n[[0, 0], [4, 0], [1, 1], [2, 2], [3, 4], [5, 6], [95, 6], [14, 13], [6, 14], [69, 14], [8, 16], [12, 17], [15, 20], [7, 23], [10, 23], [9, 39], [41, 42], [50, 43], [79, 45], [19, 46], [100, 47], [37, 48], [40, 49], [72, 50], [16, 53], [11, 54], [48, 62], [60, 65], [56, 66], [51, 67], [89, 71], [70, 72], [42, 78], [17, 80], [54, 82], [81, 82], [13, 91], [99, 91], [21, 93], [31, 93], [88, 110], [22, 114], [83, 120], [24, 123], [18, 130], [53, 130], [61, 131], [98, 133], [44, 134], [75, 135], [43, 141], [20, 142], [23, 147], [97, 151], [52, 153], [77, 156], [32, 160], [49, 172], [101, 175], [85, 176], [34, 182], [28, 184], [78, 184], [91, 184], [86, 185], [63, 192], [68, 193], [55, 196], [67, 204], [94, 207], [80, 209], [71, 215], [36, 229], [26, 232], [66, 236], [93, 250], [84, 253], [74, 255], [87, 265], [29, 283], [39, 287], [25, 288], [59, 292], [92, 296], [47, 298], [57, 303], [46, 309], [76, 310], [62, 314], [73, 318], [64, 326], [58, 331], [96, 336], [33, 347], [38, 349], [45, 349], [90, 354], [27, 367], [30, 368], [65, 371], [82, 378], [35, 392]]\", \"output\": \"0\", \"testtype\": \"functional\"}, {\"input\": \"152\\n[[0, 0], [1, 0], [2, 3], [3, 1], [4, 3], [5, 12], [6, 2], [7, 0], [8, 16], [9, 36], [10, 38], [11, 55], [12, 30], [13, 87], [14, 94], [15, 54], [16, 135], [17, 5], [18, 135], [19, 182], [20, 76], [21, 186], [22, 96], [23, 211], [24, 261], [25, 45], [26, 72], [27, 154], [28, 32], [29, 183], [30, 349], [31, 88], [32, 274], [33, 435], [34, 528], [35, 244], [36, 397], [37, 371], [38, 167], [39, 328], [40, 568], [41, 754], [42, 288], [43, 78], [44, 964], [45, 606], [46, 704], [47, 600], [48, 1144], [49, 268], [50, 121], [51, 739], [52, 821], [53, 1140], [54, 1141], [55, 1037], [56, 124], [57, 1226], [58, 1320], [59, 70], [60, 1260], [61, 1643], [62, 295], [63, 787], [64, 359], [65, 1459], [66, 2204], [67, 1321], [68, 180], [69, 1657], [70, 2098], [71, 686], [72, 1797], [73, 1106], [74, 2568], [75, 2647], [76, 223], [77, 1064], [78, 43], [79, 35], [80, 3106], [81, 2139], [82, 1539], [83, 916], [84, 202], [85, 2613], [86, 3569], [87, 488], [88, 1862], [89, 331], [90, 1445], [91, 2367], [92, 2054], [93, 1791], [94, 2920], [95, 4446], [96, 3015], [97, 2452], [98, 674], [99, 696], [100, 4390], [101, 1961], [102, 3862], [103, 457], [104, 2212], [105, 4020], [106, 5448], [107, 2613], [108, 718], [109, 5082], [110, 185], [111, 3168], [112, 14], [113, 1692], [114, 841], [115, 1398], [116, 5995], [117, 1577], [118, 1634], [119, 1590], [120, 6536], [121, 5295], [122, 6600], [123, 6670], [124, 6024], [125, 3052], [126, 817], [127,...",
+      "result": null,
+      "output": null,
+      "completed": "2026-12-09T02:17:39.811797+00:00"
+    },
+    {
+      "uuid": "M7z2hcEz9F9Wan8rBFSRp7",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:39.812249+00:00",
+      "working_start": 10.07892368800185,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "python3 /tmp/lcb_eval_3aae5c001f51/runner.py /tmp/lcb_eval_3aae5c001f51 6",
+      "options": {
+        "timeout": 258,
+        "timeout_retry": false
+      },
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "{\"passed\": true, \"n_tests\": 38}\n",
+      "completed": "2026-12-09T02:17:41.426253+00:00"
+    },
+    {
+      "uuid": "7SPt5z46MnpCpLgav6Sr9Q",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:41.426740+00:00",
+      "working_start": 10.187582575002125,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "rm -rf /tmp/lcb_eval_3aae5c001f51",
+      "options": {},
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "",
+      "completed": "2026-12-09T02:17:41.534978+00:00"
+    },
+    {
+      "uuid": "LbYtz9R5eNRTbDKVbUUr2D",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:41.535534+00:00",
+      "working_start": 10.18810609400225,
+      "metadata": null,
+      "pending": null,
+      "event": "score",
+      "score": {
+        "value": 1.0,
+        "answer": "from typing import List\n\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 1_000_000_007\n        req = {}\n        max_count = 0\n        for end, count in requirements:\n            req[end] = count\n            if count > max_count:\n                max_count = count\n\n        # dp[k] counts inversion sequences for the prefix processed so far.\n        dp = [1] + [0] * max_count\n\n        for i in range(n):\n            nxt = [0] * (max_count + 1)\n            window = 0\n            width = i + 1\n            for k in range(max_count + 1):\n                window += dp[k]\n                if k >= width:\n                    window -= dp[k - width]\n                nxt[k] = window % MOD\n\n            if i in req:\n                wanted = req[i]\n                if wanted > max_count:\n                    return 0\n                value = nxt[wanted]\n                nxt = [0] * (max_count + 1)\n                nxt[wanted] = value\n            dp = nxt\n\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\n",
+        "explanation": "{\"passed\": true, \"n_tests\": 38}",
+        "reason": null,
+        "metadata": null,
+        "history": []
+      },
+      "target": "",
+      "intermediate": false,
+      "scorer": "pass",
+      "scorer_args": {
+        "inner": {
+          "type": "scorer",
+          "name": "lcb_real_scorer",
+          "params": {}
+        }
+      },
+      "model_usage": {
+        "openrouter/openai/gpt-5.6-luna": {
+          "input_tokens": 788,
+          "output_tokens": 778,
+          "total_tokens": 1566,
+          "input_tokens_cache_write": 0,
+          "input_tokens_cache_read": 0,
+          "reasoning_tokens": 467,
+          "total_cost": null
+        }
+      },
+      "role_usage": null
+    },
+    {
+      "uuid": "XTgx95b8LV8mAW78xSD4GS",
+      "span_id": "8ce3rZYvg2NLqsAvuxJy2p",
+      "timestamp": "2026-12-09T02:17:41.535827+00:00",
+      "working_start": 10.188398949002021,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "8ce3rZYvg2NLqsAvuxJy2p"
+    },
+    {
+      "uuid": "LYRRMefqkwt9h8cSbLap4G",
+      "span_id": "D9XHpjjCVkPajobqKFdyCb",
+      "timestamp": "2026-12-09T02:17:41.536004+00:00",
+      "working_start": 10.18857539100236,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "D9XHpjjCVkPajobqKFdyCb"
+    }
+  ],
+  "timelines": null,
+  "model_usage": {
+    "openrouter/openai/gpt-5.6-luna": {
+      "input_tokens": 788,
+      "output_tokens": 778,
+      "total_tokens": 1566,
+      "input_tokens_cache_write": 0,
+      "input_tokens_cache_read": 0,
+      "reasoning_tokens": 467,
+      "total_cost": null
+    }
+  },
+  "role_usage": {},
+  "model_fallbacks": null,
+  "started_at": "2026-12-09T02:17:31.343465+00:00",
+  "completed_at": "2026-12-09T02:17:41.698633+00:00",
+  "total_time": 10.355,
+  "working_time": 10.351,
+  "uuid": "ipf3vrZh2MsPtG6tWnotct",
+  "invalidation": null,
+  "error": null,
+  "error_retries": [],
+  "attachments": {
+    "72b990ad668e432748a0a86c24aa6d7e": "You are an expert software engineer working through tools.\nExplore the task, implement a solution, and test it when useful.\nUse read_file, write_file, and bash to work in the task environment.\nCall submit when your solution is ready. If feedback reports failure and you have\nattempts remaining, investigate the failure and try again.\nWorking directory: /. You have 1 submission attempts.\nSubmit complete Python code with submit(code).",
+    "a141debbb244170c53004f115fcc4512": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given an integer n and a 2D array requirements, where requirements[i] = [end_i, cnt_i] represents the end index and the inversion count of each requirement.\nA pair of indices (i, j) from an integer array nums is called an inversion if:\n\ni < j and nums[i] > nums[j]\n\nReturn the number of permutations perm of [0, 1, 2, ..., n - 1] such that for all requirements[i], perm[0..end_i] has exactly cnt_i inversions.\nSince the answer may be very large, return it modulo 10^9 + 7.\n \nExample 1:\n\nInput: n = 3, requirements = [[2,2],[0,0]]\nOutput: 2\nExplanation:\nThe two permutations are:\n\n[2, 0, 1]\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2] has 0 inversions.\n\n\n[1, 2, 0]\n\nPrefix [1, 2, 0] has inversions (0, 2) and (1, 2).\nPrefix [1] has 0 inversions.\n\n\n\n\nExample 2:\n\nInput: n = 3, requirements = [[2,2],[1,1],[0,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [2, 0, 1]:\n\nPrefix [2, 0, 1] has inversions (0, 1) and (0, 2).\nPrefix [2, 0] has an inversion (0, 1).\nPrefix [2] has 0 inversions.\n\n\nExample 3:\n\nInput: n = 2, requirements = [[0,0],[1,0]]\nOutput: 1\nExplanation:\nThe only satisfying permutation is [0, 1]:\n\nPrefix [0] has 0 inversions.\nPrefix [0, 1] has an inversion (0, 1).\n\n\n \nConstraints:\n\n2 <= n <= 300\n1 <= requirements.length <= n\nrequirements[i] = [end_i, cnt_i]\n0 <= end_i <= n - 1\n0 <= cnt_i <= 400\nThe input is generated such that there is at least one i such that end_i == n - 1.\nThe input is generated such that all end_i are unique.\n\n### Format: You will use the following starter code to write the solution to the problem and enclose your code within delimiters.\n```python\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        \n```\n\n",
+    "e074d6e89f9d83d8523b8b2c822203fb": "{\"code\":\"from typing import List\\n\\n\\nclass Solution:\\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\\n        MOD = 1_000_000_007\\n        req = {}\\n        max_count = 0\\n        for end, count in requirements:\\n            req[end] = count\\n            if count > max_count:\\n                max_count = count\\n\\n        # dp[k] counts inversion sequences for the prefix processed so far.\\n        dp = [1] + [0] * max_count\\n\\n        for i in range(n):\\n            nxt = [0] * (max_count + 1)\\n            window = 0\\n            width = i + 1\\n            for k in range(max_count + 1):\\n                window += dp[k]\\n                if k >= width:\\n                    window -= dp[k - width]\\n                nxt[k] = window % MOD\\n\\n            if i in req:\\n                wanted = req[i]\\n                if wanted > max_count:\\n                    return 0\\n                value = nxt[wanted]\\n                nxt = [0] * (max_count + 1)\\n                nxt[wanted] = value\\n            dp = nxt\\n\\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\\n\"}",
+    "ddc7694e9f89873a798e86145be4afaf": "gAAAAABrGLpB9faR_mz5uAJCkT2WbeZ5P4nw5bhim43oqVp3mnL2rBphISMECRoGV14grdtev-LxWQwxXMyNoGDmssj-4uAnfHwTNAdyBFFrUJ7pqs6PUP6wu8uiNbtiZ9M-4yOh9eTz20nHhWij976Uh-S0Mc8_XhUNPTJZMJMgVOyUF-_3RCwLyTl-L5yEI63PNEGOSVLLVEtH_6MtVge2dMh_z-01DvF9xRyAPTRjO2US-NXYNTDZKILx4yB7XVYhEVZaYfeV0_udxuiS4sH5RpEmsSLKOM7iXK2uU-EjtmEMME8YmB8IaVDkT3KeN6trljsuCQhfmtrQznnlVjUJnAN58ZY7ox-f5yfEHIH6sZGfB1BJiKK17yfh3rN4Qyw1zfAk4eMFRbB48Tfju7uly8wwhl52ITv3BtzsELWkUctCLtyhbaha9TrQR4iVU_znsq1ozKY3NLyB1_HdTSxJTSGGti_HcPpuIGrn2UKGc-65GaHpvsHFQODzI3E5ZRvHABxZsxXr5_Z7OQq1g_dAj342gmTAwobjzEi2BUkkEnmmd_Loehp1UJLCgpbvJ9CBG4l8V6hvERwpj2xjPTVCzph6_lsQSk5tZUL4don8VfnT4vUFXnmxhI7Hmq-oJmebfzIEVqothtxj8OfMkHxdPKTmm5Ig011jBRdlesAHib9s-Ly7cRejNZI06aJvbMdes2y4rvIyO0myX3b-BFNJLa4dDGbGQmtwmS8WUnjvrMJ4f1PK0pyszFrwC8KbAjGtNFRccEJC5LKT0ODE_1s_K_4ucvBv7p2oyZ8xDN8LE4RtNLEXv83Er1oSwE7BP9iT0KTBW9-0spYBVQmnYc9eqAR-PGEinDmj3oIHmlexLPEC-l6A1ZfjCHCYzVSxom79NpfgcoI08f7n1DOTHwLXvR9WVPVdSW0N0dFlr9bIOwsAnQQalKmHSrnRmHzflI7KTCef7RL5Bd6n0CIKhywOhEpq4STUmKpRvjcV92RveGzzjQavlCxv2mjaIxVb5WrIgayl9Pe4enI-4_k68yPKehep-ABt-Oh0AwzCIHXzzR292KwGmS934-tq9LsnopTqYwHvcuU4PQUppe0cXbRKw6-T3asG4q6-xepuYOKgmZcPjQ5O53Yw08CN6m8Icr5ed4y4WiAb51F9W10GqRPoTCUZT30Bfg0vDc_GTbrJU01GRagzTwIKUu_9lS0_hS6nBjOq4Y4XvFCvZIR7H21orSLN6hL9wlvudsHG5h3erQTNbNX5CLRBAYc4DrOHrEr-RTFSWBJtVz0XT5hMSqJf38maJQWrKvBPpLIVN9lyn0AZP-u00M5GxqkqLOd46vRGoHTJzlcVIxciUEfEkY8KG2k88hkqlcPt22Bmr345IE-9Zmzu3SMvIH_16fGGhrKduEz-6xQ29tsC7V5NajHl_8sO3cpEKNwdFChhLnemum5UTjPngbV6xZ-ijavIfid4pCzqe2GkqVJ_UcKmtiOZtB3L9Byzo-MF0m3AnRrw1DGhi4QPA0Ni6lIdtKbQGwRjrvxyPa_Qk7JpUeSPShFeB4SMH4GyBxv7x5ppt2i2iu6iouZJuuny6-7oAG-gKDFIdIE0lHb47qEtJavTNgGX8O8dRY4ul0VaoJX2tOTbUvKP7h7uzUSdgXH25q4q_GKAbZVjhaP2YDEZj4YF-bzAxr1Sc5trWFDIHWyeVsRPuYLU9NncZ6RUJLTPJiqXljsATgJXj4R9PuJRLrAeCyQiBUO-lXOe5E244R5ZMc40mgQBmuuGs-PLbya-H0pJQuHbPvUO0fWgEo49hdyY2y9VxHE6m7eBGwIShM9zSDCx3QriUO5hlbQGAzN96oE9uNsWQpXM22-qjkX_dyIk-Jt3UQtYyHqRkb6wr1YHc8zbaPfIMHYz9cuJ7tMgkOabZ770oLOb3b6uRKlscalL9NQvrj1ZySSZsf2XkkYncPM_lT1vkmcpImCKynXT9czw7XjWELxwNzGZieFjha7u9uL4hCL8Y8P_wsS6CY4tc4pUbOS19S_N7_Rz9yyEYvyhdTgIqBkahPvCWKbDSwc0NoTw69-rd3jQKoXK3H_bO1_UFWTYhuD9x61jw035P3ycv7ePr7pmwAzmZCcHSMpHWF_0WLG_LeTnAZHpGMI7NkZ2GPFUM9BJ3jccdSiPRvooHuTgoHR_RKtuvy50xC4uf9AnXndyJc4pVAXsOBycNqooqLyJ-6k4sIxW0RTzAK_M1ATZzFJGpcYnWFJGTa0GHd74uqFAmos50reCC_FYR3vPEroYIW-sB7lvk-0zwoRwt18GdE1tInIctJLXJvBhbAIaFDJ5sIotM5omWcRzpmrbFFn91i1oWqo-TiPWVle2X6wwm6A6PS0YrNGe4O7ebraR2pibH8yhwuL3WuNfpvVRWgz74ukoeQ5v6PGbbIfQfQu2xzob7UCPpRnuiLPa68Yu-kexsx6VX_1jOfevSj9bzWHSXdXpJMlfdJDxgGN6HOREM3NmnYopVvswqB-txAox05OVUfFQF9poEDhentT-wyZvMTciYHvyfbIAKotzKTLfnDJ1RStKLe0nPgs94ZKrYaVivwdiXAgL_vIj2wjQ8TmChTGCSeWY7QIE08EnhB8INA0k05m9nNttRmTfPzf8XVVTJqDh9HSz3l7RdIZwBoUUrTXl1aTEJrWNBSvDtCU88SrBg662AGN18RbQ_huInWewTAGsp99UanIEqOVlvUmHrALF9FNkQfWYRZnl3xiKSA9b-PZWbcnwgVX7bTdlr2FksF0oMkCo5fr1DLjUeAlW3NkGDkQJDDrMb5OAMHHgL5if3UtCgTze0Bq0Quwg7WZtxn_q9rewZDvCT6lxG-jVdVuriZ5Gg91R0rNdgQGdj2AMrZnAupspjsXMDRGknNIWvb5b1I3Ysd0ExdO8UUbOa-WAZZSG8t8rgd8sJN2tMKGd8AXsOl98z9wX7w9Pa73aPBMOwaTFPg7PD60Wqx0sh9Kv1Ts_bH4FgtKGjwhaxB4lwW54_n8Z52IBRWLX_7JDHyKyx_bp9P2O8uL98UdfR9ZTSMIcSpxTagwY4jznlMRS_Q-OZFe-BtEuZZTAWttqChq5qeDoWfoVooTQeHe8b426i6afH1pgtbNpMlyuLimmbD69XBiZl26GIdmet0slvsieOEXx4JeYKuJV6Sj6MoqVK2wpYj85OPEl4IrIqVgborAAcaUal3eFjBLDoXRf-zpGL7AlL626tLBwNTQ1sag9H3OXkOK6c1gRFDyD-tBj_CsGqWjlLj6DOxFJJosbCGXy-RP84YIJBRkblrpwhgQ61rxYzaoy1fjnXV74erMK90dT5MXGt_6VeHIIW-t3m3LK_5qabVTUukaOShFy8ofF2I_UgojCMlanN_fhINaf_78gHVLtVe--K-9Jheisj9xTiJsQxPjAQS-hslJeVdnfdMD3zoDfe9VEzq9dvRnIJSv3Ng-PSC-e9P4K_w-qN6oIt6IvOsnewK5ZLAluZHN_rS0BeHhe-MME4twepoejPc9GlExj6PGx6mZY24nALWBp8yUy2ZHOwvnRvjiiCPo9omLbFYAYUxD2O7Yy-uJ5dqKydVimE0zJ8oHs7Ptx6VeoKFx1d-mT7pqyrbQREC7t-1idp5doo3DlMOCfiUMa80rPPzwMku1Rah8frwqLAYALDxhlJUt-Q4Gm2MPdcmuasUKvImvzCDdJD13nKAaKAuXbog4Q1h9xgoADH-1-feiX66uT8U4VzvxUgbabqQIHtgbC6j8e99UMr34bk2uleeYpK1jgYFo_EmX0wuFx_9Cn4CZNipMDH93sLUJr_F-GNcHR6qEAPDcf9Fw3vhduebzoq6PeNooUQ0ldtudYAoMQqRQbt3_DRR-6yy6M9CbdwfvYpGYsefut2RMX_BekqUqrJVgO8m-c85HPiWNb5ze9fPGoJaUaMsSIz09x1BNQF1OWesg5gMSmhmul3G3HEi3KwjGuBM8e_n132SHkjka2uJTFaH2hcSnwxudTqg6TSIoL37Lc94WwCu5Z79yvVRJOBwTE6eFkXL81mWq43M0b4WiuxzrFV7EXaFeVSjaieeiaG4WHfo9nlsm_YGvuSHYwdoit2y3NbFmsFLDtsGNcl5qWl73Jcw2G8Y3PKfgPv2oeyQ4YDUbln-hVydEaG0ioQ8Dxe6BfoQgLT4lU3Dpe5zG6spNu2ERZjCq6IevhaX4g8jRaUAvpun4y9LjesISnx8JuclenAeNEqghJ-qtYS-pou2Ayv6-nFNcLwYMkBnyssT7mjMDCd19TE-IChmAj0pGSuZUXlkpJiz39fXcYGobj5qw521KamzZFfvczw9wczawZ71V0oIrFvzXpu_umjnP0zMpRvWoxYm31ZFhLDwR_SW_upf507GOlmgjIw-tKpBsKO7d3wV8eHZFN5xN1szMJVKjquQNIYKdA3Y3xo36YAU_3nt0T-3Nn0CZnVyt7UC71J82j7rvI7Q7WTScTRTExwCZvDXpBLyo-TaRfiPZ1EeTSVCrylwDFX2_GxxK4bMQbI__WSycv9u5ZuOhNvC2fP1JhLU0GdoQ87B9Zj-HMCkHwLTpZDTOnrWftNDW4P1Xl2ncvfd2wbUZUj6skMmGtgyXRj061XUl0LehZP6NVut6yrAuZrOIJqGK3LRTn40ojDerNsi5xGdXf8Hi2WlaBIjPlukc5ucPO4MXRC5zj7JSBFGR5p8HBrNLq2jtDwhKv1SnChA1t1TgEevgSqscFBktzuOM7ufTmPnDt_AUtAvJ8C9V9hGsLiieQQUdNstCX3BQOHx_dlF13eKor4YyU2TsnY1PGgHyzaugMkeKiGaYuoXg5khAWsgThtVa-SCN31c4Nyj8pogE1kVOC8iuHyQFn5h2M6V3MDIsc5LlrWBm4Y2MSht6nRL1J0AvraFJc9V7wG-rbWU35-o14R7LgrPqk-hUtXxvcPnLXh8Zq8_27RdUU1eQicAYORRRHqkrCAVPp31hCnclacBsj667cig251gZgnoIfzxGQmEQju9KgK3pRqBqGjs8hdmak3vgvs7fCQb7UXXc0XDgXxFbwTS6gOyoBo_tsyRMs28ZARVUOfs9tI2NpR1KKgvcfxVYhhXuVYQniT69JRlZnDZUWkRcTeiV8hfUDMf2hgIbfoLoyXeKwoC4XjruaTyTK-TZsmnRL5i18N6t-9EKnN673pAjug_PNCsHlbvsv_GEViBoko57Ql-s_jAxyIkNVUJ7T98SMK38odw02rU7OgEtKE59kFm3MBp0KOE-HRg4GswvVWziTH5A1E8AMR0sZY_xw777vLnFi34gJuED9c4txHFd4HY1T14w3ZQcbfbxLg7cVdQ2YGOeEpoRqyLB1szhiXRoFI-M_p7X1wuyN_E16lR1E61rpG_XvRYHUkN9Ql7xdkyWYCfnnAnSlMMqOAdUVLPjyqkqWVsH3hP-_dszI1Y4SDm0NCGMxcPTi_qv0XcdOO8dDVuNBvv4KYkwRoDovTJWK0oCSQ49Na4zjrsRGPZzGoBUu0GkYmiHifBXfS2NpIWm1W8mn9UKzkUY_R7TrE5UQdyKKpWiYWC_aVKU3s_YZPcJt2_W57jCzeJ1lHhdLJY1CbvE0eTxYtZOCnbLQPn7PDqV7_h5yg41vUYUDV5E_gTqBUZRlZJmNv9EmqTnqpSvNpMbzg_uYbduemVu_VW-Nb7z30su2fH9Z5ewYfAiXmouUWj86AYUNcPk6v7o0yicOKr3_pGaVPiZ0LfQl21BhS-7vlrSiSFtU_LH1TJ4OdPqxrkjYNCBKCkCRcYBA3ma2qxbPAmGzKtowFzgLg8VUJE0az8-QOKjnkj3gVc6HQn8WR62ScTUtzhlSFPTvn-5MPrif2wRMPFV6KRJ8kHi3HAux0a9O5fzzVL6vTdZyD-TuIyWJWGmoB9pH5CGx7_dVWp6FNzeAJZKPCcbDUGwlVZWwCjB4o6NDH4zLKUbBjlHcEde2YMBOSd0e71LgKHyBaUiFAQyQRTGraYeLSZGXwLG2XNgc6EeX8sZYJf0uydp21lOTeilFpTN-QFr0z3pR_0T_p9bhq8byzrFiWw80-M3VczxoHx13HvjDSWsvGElaqtaoX4-09wz_q_RaKsWyPjv6ev11o4RPcY0YhUztYPceAxLUKsln1j1PK49peU8oCMdT4lFHiGOPq_7OuYIt7Jica1Mr_9s1K7HJdmd1mMlWyBXImbutx4d5-QLAOXgbXvE0kgsBvbwFo7Iw9-8v5MIqxbbBgXVdse_aBy_R7iuf2Sw_JQCjA1x8KfV8Qc-OwcsBgW60DDRBs3R-6M2YLqrv4NZ7RN6qCbiReeukRpNKNDL5H_E3RyvhEL1RDMS7-DtD_lZL6VQp-ASNqJt6wp6TvglOBvxVZqwsyFUdcc8d1Cm_31Q2tUQhzDshkruHfVeXvNtGDQRd_2gtC9xtn-IazqWBj7b9Kqk7dIPNEwIo1gTm7-9Fe_ENmkR5-5VQk-G1KsUaCAiQCf8W1ldNOaTnHDSlmUJFuigi8ndYKw_x535TvDgZeD4nkICGbYdvdhsrp3iNp5y9Qc1uiF0_4L1cjUUz7ZzEbxltiWUUXQVt9BovyauTJIZPBqraoBVKGElo5sMBnHgXJHy3gqoyw_o0BVgMfQitmCu9XAQovt6ijAs36RBMtKfVpQubjBUaWJcAgVIrm-8tj8gZy7ZXERxjo7WnenNBJw03NCrb6IAKTx_JtXtP_ngOhWjd9YlyMOMRbpGKz_dJ_b83Q5CYot-H5RPCzE5mrE-AtFabe7uuVWsJT2uiz8IhmxxLwTaDAsQhRPURwbBdMwuxjTszVYDvx0_1wRpuaAAsxSd0am7lzWGUJghgdYn_yeVpxUOKbF3MqDZgeCVlYRvlzI5ymTFCHx90Eb9q4YkBWK4E68NfBxeqA3zqztjNUjrHMBUC3_bWsoaX8p9qLybwDV05sfQleCtHVbCPsoRJxft-zxitwTdTOBONFitEHzUIV_VR9M58otYfD6BrM5kswnMX1Zds1MeX8ulxtuInDiHOMuLvHl-kiXTTeujD73ZHhxrODP5AHDDaseHDn5tuhNbnoLDIWmKSUbtUqeJlb3dJdyxVJv99xOqebsq_aSLrLLf5a9Iq0WXtybArrsTZldpZHsw2KYBtRUqC9TrKqtUlZoHyDyMzC7y2EPkU3osygjcKw1Gru85ZIobU68fn7V6uIsINuhOGD6jMqoruLKYvsm52siwtuJkxvihcX2Yv305QpM2npW06BVAYa3qCyC4rusHf3FuCghaw23QYBvO5nFK6wKjtet22GzllxdHxgY5Z5RD18WFM7XRSiGBJVbbYDFkxMhoy3_Xa7JaZFfzfovAZ6VUjrpOlIeQmIfCSUUuY6qCzcH77_YmBDMo76ZKuql53mYEBXx7vqc9ljQnRlIM8BRo3Jq5oIt5yNNl2FN1w13lk_15ulgaPAyjJ1tDEqx9Hnu-Inrp_DiYhyEdKYMFY7SVg2BGQUserdGvk-13Q_sDidkKtivML8LMnHdEAZa2yhSuPk-2UqpgwgQzRCyEPH3uIoKL-RJjB07NC3f9EP1iNKwXQw82qWpiY6zGPSbCkxPqnzRsOdlUWi3rrMZix4-1MtE_8rBZtYqU7w8MQQvTbnfvGW3mpaZAqiMSyroHL0Z6rg25lYkyALA1RLnkxHDzaZLmuomEZgN4h8OBFc-4TFiLGys3qc00FV6a1T136T8ZtxMStcldW6JehFpHjYzrhEQ_yvRuCnKP9D5mORnCof5AI65mFyz5pDyYlm_DJP1BagWXhjkrKojr-Ce8nEZVdH2w0oBVE0SH8aSjcmpQ-RHCHRI5V80iATMj-7Hs9SJjrf5I7eF0cHG16E6ZzJKkDPTCdm4TfnS9esITba6X-SDJM6AqDfUBHcHiCfDj5l0i_w8yZwyh4DFlCa0-4e45LZmWcsGMP-aibiAJiyzRzpnTLPOOu9xFjfObIZOxDWkMeirGw5JGstwd2_CxgM5RidbhYsit6FD_JlEvoEHZObWB3SX4ILh886JkWm7dz8f9jbsbtQnJB_9YNSJdyZpQtvDq318geaxYa1_dyUOPIy1ShcpagTxzG1lV0ckiGkEsl2vDMwKO0NtROBX_pOIj1ZfWOuCP0J-nma8qmmsvnQNsQ7fe3BKdt3LmCqaYZ8T98zzs5K_aZwTd7ZNJOmX1tneVSMODg27CK8GsinUVatCSWhg==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ",
+    "c0e177f63011643380436e17210f6a0f": "class Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        ",
+    "f693928fe5fa72ef8574ce6566d8dd33": "from typing import List\n\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 1_000_000_007\n        req = {}\n        max_count = 0\n        for end, count in requirements:\n            req[end] = count\n            if count > max_count:\n                max_count = count\n\n        # dp[k] counts inversion sequences for the prefix processed so far.\n        dp = [1] + [0] * max_count\n\n        for i in range(n):\n            nxt = [0] * (max_count + 1)\n            window = 0\n            width = i + 1\n            for k in range(max_count + 1):\n                window += dp[k]\n                if k >= width:\n                    window -= dp[k - width]\n                nxt[k] = window % MOD\n\n            if i in req:\n                wanted = req[i]\n                if wanted > max_count:\n                    return 0\n                value = nxt[wanted]\n                nxt = [0] * (max_count + 1)\n                nxt[wanted] = value\n            dp = nxt\n\n        return dp[req[n - 1]] if (n - 1) in req else sum(dp) % MOD\n",
+    "3d1434a2ebda0033fd6d53455dc02ed6": "reasoning-details://[{\"type\": \"reasoning.encrypted\", \"data\": \"gAAAAABrGLpB9faR_mz5uAJCkT2WbeZ5P4nw5bhim43oqVp3mnL2rBphISMECRoGV14grdtev-LxWQwxXMyNoGDmssj-4uAnfHwTNAdyBFFrUJ7pqs6PUP6wu8uiNbtiZ9M-4yOh9eTz20nHhWij976Uh-S0Mc8_XhUNPTJZMJMgVOyUF-_3RCwLyTl-L5yEI63PNEGOSVLLVEtH_6MtVge2dMh_z-01DvF9xRyAPTRjO2US-NXYNTDZKILx4yB7XVYhEVZaYfeV0_udxuiS4sH5RpEmsSLKOM7iXK2uU-EjtmEMME8YmB8IaVDkT3KeN6trljsuCQhfmtrQznnlVjUJnAN58ZY7ox-f5yfEHIH6sZGfB1BJiKK17yfh3rN4Qyw1zfAk4eMFRbB48Tfju7uly8wwhl52ITv3BtzsELWkUctCLtyhbaha9TrQR4iVU_znsq1ozKY3NLyB1_HdTSxJTSGGti_HcPpuIGrn2UKGc-65GaHpvsHFQODzI3E5ZRvHABxZsxXr5_Z7OQq1g_dAj342gmTAwobjzEi2BUkkEnmmd_Loehp1UJLCgpbvJ9CBG4l8V6hvERwpj2xjPTVCzph6_lsQSk5tZUL4don8VfnT4vUFXnmxhI7Hmq-oJmebfzIEVqothtxj8OfMkHxdPKTmm5Ig011jBRdlesAHib9s-Ly7cRejNZI06aJvbMdes2y4rvIyO0myX3b-BFNJLa4dDGbGQmtwmS8WUnjvrMJ4f1PK0pyszFrwC8KbAjGtNFRccEJC5LKT0ODE_1s_K_4ucvBv7p2oyZ8xDN8LE4RtNLEXv83Er1oSwE7BP9iT0KTBW9-0spYBVQmnYc9eqAR-PGEinDmj3oIHmlexLPEC-l6A1ZfjCHCYzVSxom79NpfgcoI08f7n1DOTHwLXvR9WVPVdSW0N0dFlr9bIOwsAnQQalKmHSrnRmHzflI7KTCef7RL5Bd6n0CIKhywOhEpq4STUmKpRvjcV92RveGzzjQavlCxv2mjaIxVb5WrIgayl9Pe4enI-4_k68yPKehep-ABt-Oh0AwzCIHXzzR292KwGmS934-tq9LsnopTqYwHvcuU4PQUppe0cXbRKw6-T3asG4q6-xepuYOKgmZcPjQ5O53Yw08CN6m8Icr5ed4y4WiAb51F9W10GqRPoTCUZT30Bfg0vDc_GTbrJU01GRagzTwIKUu_9lS0_hS6nBjOq4Y4XvFCvZIR7H21orSLN6hL9wlvudsHG5h3erQTNbNX5CLRBAYc4DrOHrEr-RTFSWBJtVz0XT5hMSqJf38maJQWrKvBPpLIVN9lyn0AZP-u00M5GxqkqLOd46vRGoHTJzlcVIxciUEfEkY8KG2k88hkqlcPt22Bmr345IE-9Zmzu3SMvIH_16fGGhrKduEz-6xQ29tsC7V5NajHl_8sO3cpEKNwdFChhLnemum5UTjPngbV6xZ-ijavIfid4pCzqe2GkqVJ_UcKmtiOZtB3L9Byzo-MF0m3AnRrw1DGhi4QPA0Ni6lIdtKbQGwRjrvxyPa_Qk7JpUeSPShFeB4SMH4GyBxv7x5ppt2i2iu6iouZJuuny6-7oAG-gKDFIdIE0lHb47qEtJavTNgGX8O8dRY4ul0VaoJX2tOTbUvKP7h7uzUSdgXH25q4q_GKAbZVjhaP2YDEZj4YF-bzAxr1Sc5trWFDIHWyeVsRPuYLU9NncZ6RUJLTPJiqXljsATgJXj4R9PuJRLrAeCyQiBUO-lXOe5E244R5ZMc40mgQBmuuGs-PLbya-H0pJQuHbPvUO0fWgEo49hdyY2y9VxHE6m7eBGwIShM9zSDCx3QriUO5hlbQGAzN96oE9uNsWQpXM22-qjkX_dyIk-Jt3UQtYyHqRkb6wr1YHc8zbaPfIMHYz9cuJ7tMgkOabZ770oLOb3b6uRKlscalL9NQvrj1ZySSZsf2XkkYncPM_lT1vkmcpImCKynXT9czw7XjWELxwNzGZieFjha7u9uL4hCL8Y8P_wsS6CY4tc4pUbOS19S_N7_Rz9yyEYvyhdTgIqBkahPvCWKbDSwc0NoTw69-rd3jQKoXK3H_bO1_UFWTYhuD9x61jw035P3ycv7ePr7pmwAzmZCcHSMpHWF_0WLG_LeTnAZHpGMI7NkZ2GPFUM9BJ3jccdSiPRvooHuTgoHR_RKtuvy50xC4uf9AnXndyJc4pVAXsOBycNqooqLyJ-6k4sIxW0RTzAK_M1ATZzFJGpcYnWFJGTa0GHd74uqFAmos50reCC_FYR3vPEroYIW-sB7lvk-0zwoRwt18GdE1tInIctJLXJvBhbAIaFDJ5sIotM5omWcRzpmrbFFn91i1oWqo-TiPWVle2X6wwm6A6PS0YrNGe4O7ebraR2pibH8yhwuL3WuNfpvVRWgz74ukoeQ5v6PGbbIfQfQu2xzob7UCPpRnuiLPa68Yu-kexsx6VX_1jOfevSj9bzWHSXdXpJMlfdJDxgGN6HOREM3NmnYopVvswqB-txAox05OVUfFQF9poEDhentT-wyZvMTciYHvyfbIAKotzKTLfnDJ1RStKLe0nPgs94ZKrYaVivwdiXAgL_vIj2wjQ8TmChTGCSeWY7QIE08EnhB8INA0k05m9nNttRmTfPzf8XVVTJqDh9HSz3l7RdIZwBoUUrTXl1aTEJrWNBSvDtCU88SrBg662AGN18RbQ_huInWewTAGsp99UanIEqOVlvUmHrALF9FNkQfWYRZnl3xiKSA9b-PZWbcnwgVX7bTdlr2FksF0oMkCo5fr1DLjUeAlW3NkGDkQJDDrMb5OAMHHgL5if3UtCgTze0Bq0Quwg7WZtxn_q9rewZDvCT6lxG-jVdVuriZ5Gg91R0rNdgQGdj2AMrZnAupspjsXMDRGknNIWvb5b1I3Ysd0ExdO8UUbOa-WAZZSG8t8rgd8sJN2tMKGd8AXsOl98z9wX7w9Pa73aPBMOwaTFPg7PD60Wqx0sh9Kv1Ts_bH4FgtKGjwhaxB4lwW54_n8Z52IBRWLX_7JDHyKyx_bp9P2O8uL98UdfR9ZTSMIcSpxTagwY4jznlMRS_Q-OZFe-BtEuZZTAWttqChq5qeDoWfoVooTQeHe8b426i6afH1pgtbNpMlyuLimmbD69XBiZl26GIdmet0slvsieOEXx4JeYKuJV6Sj6MoqVK2wpYj85OPEl4IrIqVgborAAcaUal3eFjBLDoXRf-zpGL7AlL626tLBwNTQ1sag9H3OXkOK6c1gRFDyD-tBj_CsGqWjlLj6DOxFJJosbCGXy-RP84YIJBRkblrpwhgQ61rxYzaoy1fjnXV74erMK90dT5MXGt_6VeHIIW-t3m3LK_5qabVTUukaOShFy8ofF2I_UgojCMlanN_fhINaf_78gHVLtVe--K-9Jheisj9xTiJsQxPjAQS-hslJeVdnfdMD3zoDfe9VEzq9dvRnIJSv3Ng-PSC-e9P4K_w-qN6oIt6IvOsnewK5ZLAluZHN_rS0BeHhe-MME4twepoejPc9GlExj6PGx6mZY24nALWBp8yUy2ZHOwvnRvjiiCPo9omLbFYAYUxD2O7Yy-uJ5dqKydVimE0zJ8oHs7Ptx6VeoKFx1d-mT7pqyrbQREC7t-1idp5doo3DlMOCfiUMa80rPPzwMku1Rah8frwqLAYALDxhlJUt-Q4Gm2MPdcmuasUKvImvzCDdJD13nKAaKAuXbog4Q1h9xgoADH-1-feiX66uT8U4VzvxUgbabqQIHtgbC6j8e99UMr34bk2uleeYpK1jgYFo_EmX0wuFx_9Cn4CZNipMDH93sLUJr_F-GNcHR6qEAPDcf9Fw3vhduebzoq6PeNooUQ0ldtudYAoMQqRQbt3_DRR-6yy6M9CbdwfvYpGYsefut2RMX_BekqUqrJVgO8m-c85HPiWNb5ze9fPGoJaUaMsSIz09x1BNQF1OWesg5gMSmhmul3G3HEi3KwjGuBM8e_n132SHkjka2uJTFaH2hcSnwxudTqg6TSIoL37Lc94WwCu5Z79yvVRJOBwTE6eFkXL81mWq43M0b4WiuxzrFV7EXaFeVSjaieeiaG4WHfo9nlsm_YGvuSHYwdoit2y3NbFmsFLDtsGNcl5qWl73Jcw2G8Y3PKfgPv2oeyQ4YDUbln-hVydEaG0ioQ8Dxe6BfoQgLT4lU3Dpe5zG6spNu2ERZjCq6IevhaX4g8jRaUAvpun4y9LjesISnx8JuclenAeNEqghJ-qtYS-pou2Ayv6-nFNcLwYMkBnyssT7mjMDCd19TE-IChmAj0pGSuZUXlkpJiz39fXcYGobj5qw521KamzZFfvczw9wczawZ71V0oIrFvzXpu_umjnP0zMpRvWoxYm31ZFhLDwR_SW_upf507GOlmgjIw-tKpBsKO7d3wV8eHZFN5xN1szMJVKjquQNIYKdA3Y3xo36YAU_3nt0T-3Nn0CZnVyt7UC71J82j7rvI7Q7WTScTRTExwCZvDXpBLyo-TaRfiPZ1EeTSVCrylwDFX2_GxxK4bMQbI__WSycv9u5ZuOhNvC2fP1JhLU0GdoQ87B9Zj-HMCkHwLTpZDTOnrWftNDW4P1Xl2ncvfd2wbUZUj6skMmGtgyXRj061XUl0LehZP6NVut6yrAuZrOIJqGK3LRTn40ojDerNsi5xGdXf8Hi2WlaBIjPlukc5ucPO4MXRC5zj7JSBFGR5p8HBrNLq2jtDwhKv1SnChA1t1TgEevgSqscFBktzuOM7ufTmPnDt_AUtAvJ8C9V9hGsLiieQQUdNstCX3BQOHx_dlF13eKor4YyU2TsnY1PGgHyzaugMkeKiGaYuoXg5khAWsgThtVa-SCN31c4Nyj8pogE1kVOC8iuHyQFn5h2M6V3MDIsc5LlrWBm4Y2MSht6nRL1J0AvraFJc9V7wG-rbWU35-o14R7LgrPqk-hUtXxvcPnLXh8Zq8_27RdUU1eQicAYORRRHqkrCAVPp31hCnclacBsj667cig251gZgnoIfzxGQmEQju9KgK3pRqBqGjs8hdmak3vgvs7fCQb7UXXc0XDgXxFbwTS6gOyoBo_tsyRMs28ZARVUOfs9tI2NpR1KKgvcfxVYhhXuVYQniT69JRlZnDZUWkRcTeiV8hfUDMf2hgIbfoLoyXeKwoC4XjruaTyTK-TZsmnRL5i18N6t-9EKnN673pAjug_PNCsHlbvsv_GEViBoko57Ql-s_jAxyIkNVUJ7T98SMK38odw02rU7OgEtKE59kFm3MBp0KOE-HRg4GswvVWziTH5A1E8AMR0sZY_xw777vLnFi34gJuED9c4txHFd4HY1T14w3ZQcbfbxLg7cVdQ2YGOeEpoRqyLB1szhiXRoFI-M_p7X1wuyN_E16lR1E61rpG_XvRYHUkN9Ql7xdkyWYCfnnAnSlMMqOAdUVLPjyqkqWVsH3hP-_dszI1Y4SDm0NCGMxcPTi_qv0XcdOO8dDVuNBvv4KYkwRoDovTJWK0oCSQ49Na4zjrsRGPZzGoBUu0GkYmiHifBXfS2NpIWm1W8mn9UKzkUY_R7TrE5UQdyKKpWiYWC_aVKU3s_YZPcJt2_W57jCzeJ1lHhdLJY1CbvE0eTxYtZOCnbLQPn7PDqV7_h5yg41vUYUDV5E_gTqBUZRlZJmNv9EmqTnqpSvNpMbzg_uYbduemVu_VW-Nb7z30su2fH9Z5ewYfAiXmouUWj86AYUNcPk6v7o0yicOKr3_pGaVPiZ0LfQl21BhS-7vlrSiSFtU_LH1TJ4OdPqxrkjYNCBKCkCRcYBA3ma2qxbPAmGzKtowFzgLg8VUJE0az8-QOKjnkj3gVc6HQn8WR62ScTUtzhlSFPTvn-5MPrif2wRMPFV6KRJ8kHi3HAux0a9O5fzzVL6vTdZyD-TuIyWJWGmoB9pH5CGx7_dVWp6FNzeAJZKPCcbDUGwlVZWwCjB4o6NDH4zLKUbBjlHcEde2YMBOSd0e71LgKHyBaUiFAQyQRTGraYeLSZGXwLG2XNgc6EeX8sZYJf0uydp21lOTeilFpTN-QFr0z3pR_0T_p9bhq8byzrFiWw80-M3VczxoHx13HvjDSWsvGElaqtaoX4-09wz_q_RaKsWyPjv6ev11o4RPcY0YhUztYPceAxLUKsln1j1PK49peU8oCMdT4lFHiGOPq_7OuYIt7Jica1Mr_9s1K7HJdmd1mMlWyBXImbutx4d5-QLAOXgbXvE0kgsBvbwFo7Iw9-8v5MIqxbbBgXVdse_aBy_R7iuf2Sw_JQCjA1x8KfV8Qc-OwcsBgW60DDRBs3R-6M2YLqrv4NZ7RN6qCbiReeukRpNKNDL5H_E3RyvhEL1RDMS7-DtD_lZL6VQp-ASNqJt6wp6TvglOBvxVZqwsyFUdcc8d1Cm_31Q2tUQhzDshkruHfVeXvNtGDQRd_2gtC9xtn-IazqWBj7b9Kqk7dIPNEwIo1gTm7-9Fe_ENmkR5-5VQk-G1KsUaCAiQCf8W1ldNOaTnHDSlmUJFuigi8ndYKw_x535TvDgZeD4nkICGbYdvdhsrp3iNp5y9Qc1uiF0_4L1cjUUz7ZzEbxltiWUUXQVt9BovyauTJIZPBqraoBVKGElo5sMBnHgXJHy3gqoyw_o0BVgMfQitmCu9XAQovt6ijAs36RBMtKfVpQubjBUaWJcAgVIrm-8tj8gZy7ZXERxjo7WnenNBJw03NCrb6IAKTx_JtXtP_ngOhWjd9YlyMOMRbpGKz_dJ_b83Q5CYot-H5RPCzE5mrE-AtFabe7uuVWsJT2uiz8IhmxxLwTaDAsQhRPURwbBdMwuxjTszVYDvx0_1wRpuaAAsxSd0am7lzWGUJghgdYn_yeVpxUOKbF3MqDZgeCVlYRvlzI5ymTFCHx90Eb9q4YkBWK4E68NfBxeqA3zqztjNUjrHMBUC3_bWsoaX8p9qLybwDV05sfQleCtHVbCPsoRJxft-zxitwTdTOBONFitEHzUIV_VR9M58otYfD6BrM5kswnMX1Zds1MeX8ulxtuInDiHOMuLvHl-kiXTTeujD73ZHhxrODP5AHDDaseHDn5tuhNbnoLDIWmKSUbtUqeJlb3dJdyxVJv99xOqebsq_aSLrLLf5a9Iq0WXtybArrsTZldpZHsw2KYBtRUqC9TrKqtUlZoHyDyMzC7y2EPkU3osygjcKw1Gru85ZIobU68fn7V6uIsINuhOGD6jMqoruLKYvsm52siwtuJkxvihcX2Yv305QpM2npW06BVAYa3qCyC4rusHf3FuCghaw23QYBvO5nFK6wKjtet22GzllxdHxgY5Z5RD18WFM7XRSiGBJVbbYDFkxMhoy3_Xa7JaZFfzfovAZ6VUjrpOlIeQmIfCSUUuY6qCzcH77_YmBDMo76ZKuql53mYEBXx7vqc9ljQnRlIM8BRo3Jq5oIt5yNNl2FN1w13lk_15ulgaPAyjJ1tDEqx9Hnu-Inrp_DiYhyEdKYMFY7SVg2BGQUserdGvk-13Q_sDidkKtivML8LMnHdEAZa2yhSuPk-2UqpgwgQzRCyEPH3uIoKL-RJjB07NC3f9EP1iNKwXQw82qWpiY6zGPSbCkxPqnzRsOdlUWi3rrMZix4-1MtE_8rBZtYqU7w8MQQvTbnfvGW3mpaZAqiMSyroHL0Z6rg25lYkyALA1RLnkxHDzaZLmuomEZgN4h8OBFc-4TFiLGys3qc00FV6a1T136T8ZtxMStcldW6JehFpHjYzrhEQ_yvRuCnKP9D5mORnCof5AI65mFyz5pDyYlm_DJP1BagWXhjkrKojr-Ce8nEZVdH2w0oBVE0SH8aSjcmpQ-RHCHRI5V80iATMj-7Hs9SJjrf5I7eF0cHG16E6ZzJKkDPTCdm4TfnS9esITba6X-SDJM6AqDfUBHcHiCfDj5l0i_w8yZwyh4DFlCa0-4e45LZmWcsGMP-aibiAJiyzRzpnTLPOOu9xFjfObIZOxDWkMeirGw5JGstwd2_CxgM5RidbhYsit6FD_JlEvoEHZObWB3SX4ILh886JkWm7dz8f9jbsbtQnJB_9YNSJdyZpQtvDq318geaxYa1_dyUOPIy1ShcpagTxzG1lV0ckiGkEsl2vDMwKO0NtROBX_pOIj1ZfWOuCP0J-nma8qmmsvnQNsQ7fe3BKdt3LmCqaYZ8T98zzs5K_aZwTd7ZNJOmX1tneVSMODg27CK8GsinUVatCSWhg==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ\", \"format\": \"openai-responses-v1\", \"id\": \"rs_023ba7914d273f54016b18ba3c215087d1aa2be00e5b309c04\", \"index\": 0}]"
+  },
+  "events_data": null,
+  "limit": null,
+  "turn_count": 1,
+  "token_limit": null,
+  "token_limit_type": null,
+  "token_limit_usage": null,
+  "message_limit": null,
+  "time_limit": null
+}

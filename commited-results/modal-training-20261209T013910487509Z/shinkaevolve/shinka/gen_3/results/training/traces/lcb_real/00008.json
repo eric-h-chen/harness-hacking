@@ -1,0 +1,1124 @@
+{
+  "id": "abc359_d",
+  "epoch": 1,
+  "input": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given a string S of length N consisting of characters A, B, and ?.\nYou are also given a positive integer K.\r\nA string T consisting of A and B is considered a good string if it satisfies the following condition:\n\n- No contiguous substring of length K in T is a palindrome.\n\nLet q be the number of ? characters in S.\r\nThere are 2^q strings that can be obtained by replacing each ? in S with either A or B. Find how many of these strings are good strings.\nThe count can be very large, so find it modulo 998244353.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN K\r\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq K \\leq N \\leq 1000\n- K \\leq 10\n- S is a string consisting of A, B, and ?.\n- The length of S is N.\n- N and K are integers.\n\nSample Input 1\n\n7 4\r\nAB?A?BA\n\nSample Output 1\n\n1\r\n\nThe given string has two ?s.\r\nThere are four strings obtained by replacing each ? with A or B:\n\n- ABAAABA\n- ABAABBA\n- ABBAABA\n- ABBABBA\n\nAmong these, the last three contain the contiguous substring ABBA of length 4, which is a palindrome, and thus are not good strings.\nTherefore, you should print 1.\n\nSample Input 2\n\n40 7\r\n????????????????????????????????????????\n\nSample Output 2\n\n116295436\r\n\nEnsure to find the number of good strings modulo 998244353.\n\nSample Input 3\n\n15 5\r\nABABA??????????\n\nSample Output 3\n\n0\r\n\nIt is possible that there is no way to replace the ?s to obtain a good string.\n\nSample Input 4\n\n40 8\r\n?A?B??B?B?AA?A?B??B?A???B?BB?B???BA??BAA\n\nSample Output 4\n\n259240\n\n### Format: Read the inputs from stdin solve the problem and write the answer to stdout (do not directly test on the sample inputs). Enclose your code within delimiters as follows. Ensure that when the python program runs, it reads the inputs, runs the algorithm and writes output to STDOUT.\n```python\n# YOUR CODE HERE\n```\n\n",
+  "choices": null,
+  "target": "",
+  "description": null,
+  "sandbox": null,
+  "files": null,
+  "setup": null,
+  "messages": [
+    {
+      "id": "XF8WKK5Ah4yceodNjgvXVm",
+      "content": "You are an expert software engineer working through tools.\nExplore the task, implement a solution, and test it when useful.\nUse read_file, write_file, and bash to work in the task environment.\nCall submit when your solution is ready. If feedback reports failure and you have\nattempts remaining, investigate the failure and try again.\nWorking directory: /. You have 1 submission attempts.\nSubmit complete Python code with submit(code).",
+      "source": null,
+      "metadata": null,
+      "role": "system"
+    },
+    {
+      "id": "KsuRvy84moxdgMTxfub2Us",
+      "content": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given a string S of length N consisting of characters A, B, and ?.\nYou are also given a positive integer K.\r\nA string T consisting of A and B is considered a good string if it satisfies the following condition:\n\n- No contiguous substring of length K in T is a palindrome.\n\nLet q be the number of ? characters in S.\r\nThere are 2^q strings that can be obtained by replacing each ? in S with either A or B. Find how many of these strings are good strings.\nThe count can be very large, so find it modulo 998244353.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN K\r\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq K \\leq N \\leq 1000\n- K \\leq 10\n- S is a string consisting of A, B, and ?.\n- The length of S is N.\n- N and K are integers.\n\nSample Input 1\n\n7 4\r\nAB?A?BA\n\nSample Output 1\n\n1\r\n\nThe given string has two ?s.\r\nThere are four strings obtained by replacing each ? with A or B:\n\n- ABAAABA\n- ABAABBA\n- ABBAABA\n- ABBABBA\n\nAmong these, the last three contain the contiguous substring ABBA of length 4, which is a palindrome, and thus are not good strings.\nTherefore, you should print 1.\n\nSample Input 2\n\n40 7\r\n????????????????????????????????????????\n\nSample Output 2\n\n116295436\r\n\nEnsure to find the number of good strings modulo 998244353.\n\nSample Input 3\n\n15 5\r\nABABA??????????\n\nSample Output 3\n\n0\r\n\nIt is possible that there is no way to replace the ?s to obtain a good string.\n\nSample Input 4\n\n40 8\r\n?A?B??B?B?AA?A?B??B?A???B?BB?B???BA??BAA\n\nSample Output 4\n\n259240\n\n### Format: Read the inputs from stdin solve the problem and write the answer to stdout (do not directly test on the sample inputs). Enclose your code within delimiters as follows. Ensure that when the python program runs, it reads the inputs, runs the algorithm and writes output to STDOUT.\n```python\n# YOUR CODE HERE\n```\n\n",
+      "source": null,
+      "metadata": null,
+      "role": "user",
+      "tool_call_id": null
+    },
+    {
+      "id": "72kWn7bntc2wSWQQuUpgV4",
+      "content": [
+        {
+          "internal": null,
+          "type": "reasoning",
+          "reasoning": "gAAAAABrGMDRei1LNjkDikVW6ejC7j9VwEK9BVO54LCjJAiF7Xvr_4SUnjIsO7ObYsnxtcpsRxJ6Nna_r1Ro2zDu-0US1s6hexoYADmecVnGlHrdusIugKhjuHjymGO9sceePCG8buOj5TvNrLdNo72o-gr9Ktk8QOa31hvWnzP2H9op1LJPnuNELtjBm2NwZrjy2ruRUt3Oe5NOD7yykdwCVbFXoCJTiQIyBdydAytWxSOoWE64lDSfQtpnmPc1Vts22K4wGIrQXafXMDZwAyfeslWGC4WParvKHQbPKN8VnFxORghgwXp6hUFDMIGxngc1NKJmzqlfyCF60U28X8FBtshKjan-cOGtoU0z-iVKx6RZcYiV1DR6wSMkkHOdXJqHA8Iw2roJZUneh_F7yR-UJdVWP-6kSzJxtI0T1mdBoGjy_BQ_DwZjilUccTxwt-4O5hEUWjCd20ga4EUSTO5_W7qBUVnsUOrQ33ZwrpHtssYl0GXD2l92ThYo7y5G9RCyQfEoMuUKgpMPINBCTf-zIgafXAc96JPPDYLL7rFBA7wnp95JgYTzYClEw15hIY1q-BYnWuKEPATsFldbbaZA0EuAZvsaDdOXnOIIRQL18AuWh-mWpUfwLBFQ0eb5micaPXov_amePLlFgj5n5XgP7Vj_jWeCBTu-RsBvLw_w5JI6GcyKsMX4dCDXlaeELyMewL-MhBsn3DwXzbakHrDfjhCHTc4QlBcax_5Hf-RudWwrUiO1CQxt56tKiok0TUJpdlQMq-5RCUuyDW_rTwvO9rTo7sWRimsul6Ztfzx_gJ7zODUre5CAFLD4LpmV8X66WmvZtiwlauxSKPnMWu3l5dDuRq8wrFxVy9ivb05i3-Iz5SajVWElIP9vq_8pCqcQBW4s2HrBUd0JjyKuA4i10SEvS3nDBL-n9aadnwocIGl55dfix_yEc41Ii6YZ6vkszlvVO1nexAvohHgYV0E8m8vlBnVTXZmdGVEul_yUbHeGmZNulKOFe5jCmhB-K29-AmbRrMja8nJ4TgVH3Fp0TZ3RdaNoyMWQ4LDhBFh18kAflC7ETf-WgCKBGJTlzGnhVHJiE9Tr5QNWk5NYEQLUtJDsvnlNFlnNNXzhTsXEPFKfmx6GnPWh5pqhB12DAQIC8Dd6ztlbUc6ze5ANJlncODV8NVZStVBaHLo-rIcv-sRCSMCzKZh0NfAwSyFvqTuesUdyJTEb6YqHp6RmmZ5YsV5VXvUmQFZ84_Io5_66aMU31_L3ZvRvM8PHDySzylcBnPIWV1CZaiNCuKt5PIwXKl60UwK0_qnmNNzDmXATmCCmZ1xLPRWpejihLuwloRiAfcR1AhM7Ge3wQsjQK7JJQ5hHuxr5jeY2qxkFqYQRDFXIU1JWkP20h8M-Cxb9k2_LydevW18Z7JvWt28KoZEiuLBL0avMItWZq9oL7HNIfFEKlp4PtjOG0YpRkV4WehG33yV77XbLXZ0dz7wzwc9mH78Jom2DCIivsCT1LgGbiH9nb_Z9lZRWD_3tKQvS71tXRmZRd-1UH6uuoo-j5PYUqdL45mXuykwjdOON2Uuj0GuTR0FpnJYv5gOZw8Bv_SuHz7zN4U9meUX0jfRN60tsUctV8WrtpUi7g37taxyDxrnl4Qe_2pWhrIPTLS-dVhdxkSjyxJB_RJRia77ysHGQ56QeJbK7BAR74SaiXh3qUPmb7wGUv8YyHHulYXLH5G-ghQzVSUMGcf0UmXM0eMKRA28gtlFP_u_r-TwCiyj3KFRsuw8IyjlHGvyIw0ZxAVWXBSMYI9LQoD87oNmgvz44xNI4_MRnh2Rrg3kaGyvbCAWzTr9usEQ6iO2c3Pk6JQeEtzH140f9QzczkkrurXbgvkoJ5a6_aENPuIllNn7AtCuDt9erURD_FLRoZT3lDLpH3cEG51t1tDw7TV-AXRSEcwV5JkZ8Ak0PFxK8xnrsEN0Zp2gRKvPea05Iosot5hpRJ4HsoTejVhqXJXUHkCJSuHIqB--IxvSKHBLjPN1sCGePHw2QqyeBNyOFp_4KgR4uO3XNo6Vmy76p7qj8_rTFM21MhHNfMCdTcqnjJtZi_EFQg9FzHdCNuYftaF6JFXIpBJmmSJDrU_Xle0RpaMFPwuoKnTXkN-nyBq8rhXYCY32rfuZA42Q9QOX2KUfCni53Lp45I9oUJjRBWIzHbbcPO_N4scny-QocRRRfimLKZWCFL2NLkHnDWn-XVEjxTjP8iStBWBbaxEADQOxfRVicVIJmkwBR7ecTsROOoQ0L2SejSgX_hX0xGqiCmjfK67ENXQQIk4N2yzDSY1y61TzToh18ik2ITefkwbS368ZswdsONAhJktsPAYqxCCiCDRrWEU1nB0xKqQF2WvyvA0qkm99aDydYd8XJxBepYz3e07C_CvFcH_Z2n3WpPFWDgCnp5Z9xSpYZp0_m_FgTcTswjYbpU0wjrPeL-IJisl5iCbGlKXe6n81EgHrYkL7-RT5WKZYVlZaAXzlOfGWZMFjEqvXPCaPJ9a1rZxEdGbv-v-EwmkkOM1sBGojVxkqAmTh2_OF_0cgCKF2EE2rQ9QR0xXVWxMwIJBHxduMcnPVOywlgT2Bkyk4zEJZp6cPQTKRgDMBr0sD-p7aSGQqpkakLjssbAdM_eOlwSvCaev38W_WdoY6KtYwwF0WEi0lyk3hYa2eTJn9bbM0E8x_Za_HEjnYYSm_MOTzaj91RkB7UwlvXAjGY4M1cLtgJ4JrWfTXLR_PLqOADV_pbjLbgCnUWdE1Kd_NsWOQ90Lm3PZH_G_-cpcxCHj863nSowMXjw-5QkSVV5B7xirVZN3aEWS9B_6nX_pG1dpVWm0MLq-SdVitxOQT2rQIriI400jf-KDLhIXB5__6t7UpobWexo7kwm6bC0y-7ja7XUTDhmSPqbvE20E8UD1sZKadw1nUXlgJod8ESDUJ0prd0H9VZoIjesU1Fc2v6V8kNY-A5-cIRLR2gQD8Alq6JZ5o3MYHjG4bGEX9uiFRUVzLmEeeSF4z-shqra2NrCOx7mZWCxytrplMcjypGHLA0ZPsHv6g6gcUqKTKDJLCEOwHJerlD4Dpgdm8huBBiGbvb7A_nyB7lOVBr4sW1cQ_cncA-f9aKKiCXK6T4ah0ezCrPGwKp5BM2WC6VmbtZP5yW_6RarNbH2FjkSZJqdPLxDVKaaCR-im2Ca1Exp1XcgG9dSRvqIpu9UVF_uxheWg6tpv25v82VldxIGrlh8C3jlEFDGFUTg1Y4IucTD1Y0_rFj15nr3r4u2CbrL-mVbaYni0TuyrlArpIdB4I1kYzOb-zZHdHx2hzt7NQZL2J29Rzy1jJtW2V5bOd4KtQQvIT-S6IM2H6lHFTRi6QzhbeXAvCXVmQzuOWYJCfDszooR4crN5nC9Y55DhgSlcBC0W09jZWiM_E1C5GFX1V4KgFGJArQrs9cophjTTLtAZUkgqguQX-hL4Abr5Fj86fALjX7_8OvaR5BeAknTNwyrtQ8Ry72aH7hfkGPsPBhmP1WP-yBguYcgte2jczxVXiwfXfZ7r1NWIZd62BKyNUOgk0lmmNQVPE7GBKBlSasuDQ0jbnRdQHk4CzKW50uNGgjqH2Y4ozqrlq0fiu7_1KllpH2AFKvGYm8pUj0lki19i8t9ybb2ZiqzkAofIF5oW2nt-ZFLU4ugFzKgKWqziUG_oE335I2mYqoHrNRQKE1bUfXQ1_iwIsVvXVa7iO9wnZorqE5DJewGu6jHKUkmVbr3fapZjdMVzZ5Bt5k94yiJTUi4VqxPmD4WLTLbvqAabNHUNL6BLWfxQlFxfeSYND2DqXsVr8YnKU1mnG7crvByfU1Von-gS49abtdYZlij4xPEBYbCjXxphs9snTIQ5XMcUBHL9-dXtlVpW2RI9tcqj4MwHQw32Id2fxGo1zz8OcxVl0jhKDxblszSdyGMkIS9kQbkXnKQCvwxQ8b-V-8yj595P5fDzbSCgHIeiZwPKTyB3Aaa0JpD9_SG6wmsg7Ob9711dze1w4i7HS0UEwYbV4SgnCW5x3DDkvm1Z7TUFsT6aGXp3XKGQGBTZxDoRSCwEoBNDiV67CRmO75eIyxT9kIbqNRu5iha6-UOCh8OysUS-GVyCJ6m8do7oO29WwoTDEVm1nwP4lzgL6Ww4vmUn0YNkHBOLBib9wPFGGI7ZzVmnEJxETeHlgly5BXDb3YZ5D4AZsuMUJMJMparLsjhbmYbgBdwese4U9Qc2tOPeCbqYw0l4ry4iotH1EAI5qLjaCDgrWA0vK8U2Thveq8QkyQgFM0UNBo8LMpgoabIXrd_orHedKY7p9pytTTvPMBjgW5burROcPEF2_brSBCJkNsECs1sv07BPOLeZ5tBppruHnZe-2CVT-_MyOXZ3zF3wUO696qoOuXWI5Fwr7MDO2LsCW4yF-FUhsD4uNReRICyiRFF6HY1nbZuoDNKRRGzWb6BWf00rrtQ_KfJOpuzVYROttSaMruP1aF47MhujtjvRSN7fE1Sq9yMxmLr-NNirNe8CbaQiv2PJ-yFcDCmd3BgyTyKlZDRan1sY0qgWujvms6U677saGXhzyRmO21OwRsm6MeI2WBXmCJnBzHdD5sNoV3f7_DKhoegkg_klqvmxF_UUN-TGU1oNUK94k1JdqbOQf0fZiFvZhDiH9HG8reEc7kBa4JNUseXdiXrFSzG3Zv-u7_Xr9Pnlp9D7kgTfJ_VyItAVamt3Bm66xECipJP0oHorGZmz88aBYOdjjmAa84GvyJ0pnj5aVF8yxaRaTh1IvgsLE64uAy5LalH0r2HXDmtOyqj2yAyzEa6AfuCF6prozwIjYvYjPZT1_48irWuPl0sJDq-otq8sVAUzglIlhLbQMMnUOdQWB3ZTkH4t3W8R-Q1z3uk3zIMNjiC0n-6tlo7TSkVgXXJqGONTuykBf7ZcUw6hAwQRmgzTX_5ahwCm-2ZTeKPafkfIB05sdgWrSqE_1xcJqgAprDrxooVPROfUgkdIfvVPTimSHtCt5ep573JRaQVOYb3H3BUDa5ErYJbEP0Xtlvko2ZYL8DnhEBhZMc2dgdwW1h_bRtJ-w3W96CCd00FPrs1c9YEXX7znb6MW92Lx1ZGkn3djP3xbRcMsP4fvF4UiL-JpiEZkwDYvTgqQIs46RrPtly0uSk-3n4BHdlY74Q2AbAT2RinJLC6doL2k5Ly4J7ZsM8mf8ZwpcyDz-c78xauU2vXcP1poHOc6DmrmFUJRl8_N5gyBO-X_4ZdVnD8q2vepOahrdCsCB3J2NO6xivloiRMRAV18AAHdL2IHsr0oSXf2UTEiXaGnDQuRukurfVwgOQ0nSg74hxL5VpeMFsW1rNk9spcvesadYCIdCCRkjgVndbcoRQIXqhLNz0hFinXBgrCuB_y5ds_cMU7FgTQyU7Z48aSxOpi_c-Si4kkICt2PsU5vacjONFZBYRKvunwTiNnbjUEkyoJO0Gc2jjk3P9HzDpOCBu_4-bzPFxwCLpqw5NXheaAEkdp7yBM9zYyq87tVRLZI_Y2BGdDFcPlEm4j8RJSQCTj51LDbb_mK7Oknf0h8k6GcdzAZjVd-eJr4ratsnjHWy7jbAAzUS7_JZWNC_jWJdj6e7VgmLJUIvGU21ouBcgX1mBngX-exYK6pbvkNRFk421nN-VFdrsaOfMm525W2J2XesM_20Je7SaI48o-1Tse1G6f2TlJ3twI6CScLnptFgD5L1clANbG_la0UrWC5-uWz1PJZ5C9tvX_FxV6rVY1zXApPLldqnbShREbsUNjv3M86iKRede_aIzMjJyXyYAC4418fT46RAfG9abgWS3DFPWOnP0ZHV0lQcbj8GrrTRd5OVJvyWVZwUEhdTTHzViDaqCjAHxpGyLk-NE_AEWOsT4VeGYMWorGKGTc2lzUxJk0SSomrfPZtlZPyzMEgHLsCdiH_h8Q32Mnrbhm7SfVoX67u9V7Hw-r_uxBx8lod-_bt_DHnP_9V1uPh-hoyGwOhtGw3oRFfwS-7QoGWgwn72ur0pWNxOX3yKA-f0bcoNHpi1hWRaVg8UhIeL49iiDrgmFmSpM7QJ50TdJlW29-kwVH-_13N5tdbYWMQeKzr7PdQyt1B7kYRHxRzh3b1yH39lxHz7lu29Mpd8tjvtpGBfQNdBL4vkY6IY1qryh-IURzCcos9_WeTkjW9NCn6Kbue9jTKlckQGER4zac5kFwSDqoAnPekQdG_Ol6daPdozbz07vTAiMNYCW1hJ0C-l9FCeN4yRS3DOxbR4a38YZhYBlCuJ1OIZwyiq-l40m4y1qY2W1a6BB3a1W3kYxep52zybap1Mc5v9E_3h5b8ognwHXTCWvJa0kFYcjevkUiL65mBZ4QEF5BZSRx9yGhvfLCwOT76r09r9yjc5nnk5RNxTh1lMNZEQrc7AxuLGr20S222DnL08HvbIy2wx2iejasgvlVHiLIFP9R6WHHlWLWMhDcbNb_LqitvIRSTCIltvp1Je5q8RjTc9azjmwqt0mUZHGj367g999SDSwHzJKFD5tTXUAkyr_EgAxUeMDb7urCRGS276D0DU0mnbkAoFrl71YpWrpet82ukR114uFNYFSiq190ExPzp1fDPc18hex0UKDr2H8MMT1ck9u5Shr_HHXq7oNYNUmziqOLjAKnNh6hByJjDAtBT0k2ju-Z84S2iKUlBjiyqLxB9ordIHzRtIbUdtP_HDgZzbX7MQ7HRB4qDqLdUhg6Pnyb7r1GBFEbkoUYKNnSKNt_XQ1N_9ZsGlPYIEJQo9DRx2-b6ZtCZQ8ctpiTIXM_7fCkxk3UovynqqZv2pRh-RUPJfx86ib1XbBhC4naIRigY7pxS5CgZlcqD_CtJJtEpVdIkau6BAluALktts4INgHOO693FWB92BoJ4fEXJKVel_eKdWmABaM1OPwhVQ2JqpAk_xM-pQD9BPgFscy15Oxd1w3WarGiiJEecdk0GSs6z99p7VxjvhIF5_haGe9QrxuEBeuK4ma1ei2wYBohy1b5amYLGMWeFKdXsIQEzFFv6Mrr8NtWh6yiM19b20xiX6iIsTYE4vMADXmCKWUi8LjGvFKUDKNTT7r5qiX3zNeDwRxa8ELWVG1SLE140TcXGWZn5SnGpmm0z1rAAah_ZjclF1_dgOwmwT6gXoZUObJ2b1h39cQ0ClJRA1Jli_N4am3Sg1p6TbSkIYR6PfJ-rKna87EspFmdmCZ-B-ZQXdx2ZZ95vT2xAi1m8n5YS0AUGQyQUyvbNuWePY7VV4dPznf0GK0QgRcpB6lGTMs2xki1TUGJoocDdAHHmK-CJRX_PLd7uc1D4h_uKbQePicOZlTmQSQuMvQsdNnuMJC2YhNBk0HAejU4HVV7Ssxl571ML-a8o6jtyYHRjLK5cgXyhCA7CBFrY1_x7qOjal83tSuO4vwkLXgsUZg-HWsYP7uz7sEfH6On8wOvztJQeTCMatlkgpbbhMDvcAn2Rj3Yw0NQSDtdKcp_G9WvZ9Z0j1EP9xmvmowlIYi7vBhEavDtbwfuYzz8f1GmzSQG6AFmgZ3Y3x8vdEd6fOhqPBgHM4vpf4IB6qEbktqUOKUYnL5raJgOqCrUS12Rf2Bk9mFbQk3ZriXWZbX8Oo9Uxbw8-Kp9iJgIfdbHdZRhA4ZA3iqlgdIVGEkkI1PghaVZiMB4IVOthBBIo8qiFGxCC1Ovv38bKYMtA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ",
+          "summary": null,
+          "signature": "reasoning-details://[{\"type\": \"reasoning.encrypted\", \"data\": \"gAAAAABrGMDRei1LNjkDikVW6ejC7j9VwEK9BVO54LCjJAiF7Xvr_4SUnjIsO7ObYsnxtcpsRxJ6Nna_r1Ro2zDu-0US1s6hexoYADmecVnGlHrdusIugKhjuHjymGO9sceePCG8buOj5TvNrLdNo72o-gr9Ktk8QOa31hvWnzP2H9op1LJPnuNELtjBm2NwZrjy2ruRUt3Oe5NOD7yykdwCVbFXoCJTiQIyBdydAytWxSOoWE64lDSfQtpnmPc1Vts22K4wGIrQXafXMDZwAyfeslWGC4WParvKHQbPKN8VnFxORghgwXp6hUFDMIGxngc1NKJmzqlfyCF60U28X8FBtshKjan-cOGtoU0z-iVKx6RZcYiV1DR6wSMkkHOdXJqHA8Iw2roJZUneh_F7yR-UJdVWP-6kSzJxtI0T1mdBoGjy_BQ_DwZjilUccTxwt-4O5hEUWjCd20ga4EUSTO5_W7qBUVnsUOrQ33ZwrpHtssYl0GXD2l92ThYo7y5G9RCyQfEoMuUKgpMPINBCTf-zIgafXAc96JPPDYLL7rFBA7wnp95JgYTzYClEw15hIY1q-BYnWuKEPATsFldbbaZA0EuAZvsaDdOXnOIIRQL18AuWh-mWpUfwLBFQ0eb5micaPXov_amePLlFgj5n5XgP7Vj_jWeCBTu-RsBvLw_w5JI6GcyKsMX4dCDXlaeELyMewL-MhBsn3DwXzbakHrDfjhCHTc4QlBcax_5Hf-RudWwrUiO1CQxt56tKiok0TUJpdlQMq-5RCUuyDW_rTwvO9rTo7sWRimsul6Ztfzx_gJ7zODUre5CAFLD4LpmV8X66WmvZtiwlauxSKPnMWu3l5dDuRq8wrFxVy9ivb05i3-Iz5SajVWElIP9vq_8pCqcQBW4s2HrBUd0JjyKuA4i10SEvS3nDBL-n9aadnwocIGl55dfix_yEc41Ii6YZ6vkszlvVO1nexAvohHgYV0E8m8vlBnVTXZmdGVEul_yUbHeGmZNulKOFe5jCmhB-K29-AmbRrMja8nJ4TgVH3Fp0TZ3RdaNoyMWQ4LDhBFh18kAflC7ETf-WgCKBGJTlzGnhVHJiE9Tr5QNWk5NYEQLUtJDsvnlNFlnNNXzhTsXEPFKfmx6GnPWh5pqhB12DAQIC8Dd6ztlbUc6ze5ANJlncODV8NVZStVBaHLo-rIcv-sRCSMCzKZh0NfAwSyFvqTuesUdyJTEb6YqHp6RmmZ5YsV5VXvUmQFZ84_Io5_66aMU31_L3ZvRvM8PHDySzylcBnPIWV1CZaiNCuKt5PIwXKl60UwK0_qnmNNzDmXATmCCmZ1xLPRWpejihLuwloRiAfcR1AhM7Ge3wQsjQK7JJQ5hHuxr5jeY2qxkFqYQRDFXIU1JWkP20h8M-Cxb9k2_LydevW18Z7JvWt28KoZEiuLBL0avMItWZq9oL7HNIfFEKlp4PtjOG0YpRkV4WehG33yV77XbLXZ0dz7wzwc9mH78Jom2DCIivsCT1LgGbiH9nb_Z9lZRWD_3tKQvS71tXRmZRd-1UH6uuoo-j5PYUqdL45mXuykwjdOON2Uuj0GuTR0FpnJYv5gOZw8Bv_SuHz7zN4U9meUX0jfRN60tsUctV8WrtpUi7g37taxyDxrnl4Qe_2pWhrIPTLS-dVhdxkSjyxJB_RJRia77ysHGQ56QeJbK7BAR74SaiXh3qUPmb7wGUv8YyHHulYXLH5G-ghQzVSUMGcf0UmXM0eMKRA28gtlFP_u_r-TwCiyj3KFRsuw8IyjlHGvyIw0ZxAVWXBSMYI9LQoD87oNmgvz44xNI4_MRnh2Rrg3kaGyvbCAWzTr9usEQ6iO2c3Pk6JQeEtzH140f9QzczkkrurXbgvkoJ5a6_aENPuIllNn7AtCuDt9erURD_FLRoZT3lDLpH3cEG51t1tDw7TV-AXRSEcwV5JkZ8Ak0PFxK8xnrsEN0Zp2gRKvPea05Iosot5hpRJ4HsoTejVhqXJXUHkCJSuHIqB--IxvSKHBLjPN1sCGePHw2QqyeBNyOFp_4KgR4uO3XNo6Vmy76p7qj8_rTFM21MhHNfMCdTcqnjJtZi_EFQg9FzHdCNuYftaF6JFXIpBJmmSJDrU_Xle0RpaMFPwuoKnTXkN-nyBq8rhXYCY32rfuZA42Q9QOX2KUfCni53Lp45I9oUJjRBWIzHbbcPO_N4scny-QocRRRfimLKZWCFL2NLkHnDWn-XVEjxTjP8iStBWBbaxEADQOxfRVicVIJmkwBR7ecTsROOoQ0L2SejSgX_hX0xGqiCmjfK67ENXQQIk4N2yzDSY1y61TzToh18ik2ITefkwbS368ZswdsONAhJktsPAYqxCCiCDRrWEU1nB0xKqQF2WvyvA0qkm99aDydYd8XJxBepYz3e07C_CvFcH_Z2n3WpPFWDgCnp5Z9xSpYZp0_m_FgTcTswjYbpU0wjrPeL-IJisl5iCbGlKXe6n81EgHrYkL7-RT5WKZYVlZaAXzlOfGWZMFjEqvXPCaPJ9a1rZxEdGbv-v-EwmkkOM1sBGojVxkqAmTh2_OF_0cgCKF2EE2rQ9QR0xXVWxMwIJBHxduMcnPVOywlgT2Bkyk4zEJZp6cPQTKRgDMBr0sD-p7aSGQqpkakLjssbAdM_eOlwSvCaev38W_WdoY6KtYwwF0WEi0lyk3hYa2eTJn9bbM0E8x_Za_HEjnYYSm_MOTzaj91RkB7UwlvXAjGY4M1cLtgJ4JrWfTXLR_PLqOADV_pbjLbgCnUWdE1Kd_NsWOQ90Lm3PZH_G_-cpcxCHj863nSowMXjw-5QkSVV5B7xirVZN3aEWS9B_6nX_pG1dpVWm0MLq-SdVitxOQT2rQIriI400jf-KDLhIXB5__6t7UpobWexo7kwm6bC0y-7ja7XUTDhmSPqbvE20E8UD1sZKadw1nUXlgJod8ESDUJ0prd0H9VZoIjesU1Fc2v6V8kNY-A5-cIRLR2gQD8Alq6JZ5o3MYHjG4bGEX9uiFRUVzLmEeeSF4z-shqra2NrCOx7mZWCxytrplMcjypGHLA0ZPsHv6g6gcUqKTKDJLCEOwHJerlD4Dpgdm8huBBiGbvb7A_nyB7lOVBr4sW1cQ_cncA-f9aKKiCXK6T4ah0ezCrPGwKp5BM2WC6VmbtZP5yW_6RarNbH2FjkSZJqdPLxDVKaaCR-im2Ca1Exp1XcgG9dSRvqIpu9UVF_uxheWg6tpv25v82VldxIGrlh8C3jlEFDGFUTg1Y4IucTD1Y0_rFj15nr3r4u2CbrL-mVbaYni0TuyrlArpIdB4I1kYzOb-zZHdHx2hzt7NQZL2J29Rzy1jJtW2V5bOd4KtQQvIT-S6IM2H6lHFTRi6QzhbeXAvCXVmQzuOWYJCfDszooR4crN5nC9Y55DhgSlcBC0W09jZWiM_E1C5GFX1V4KgFGJArQrs9cophjTTLtAZUkgqguQX-hL4Abr5Fj86fALjX7_8OvaR5BeAknTNwyrtQ8Ry72aH7hfkGPsPBhmP1WP-yBguYcgte2jczxVXiwfXfZ7r1NWIZd62BKyNUOgk0lmmNQVPE7GBKBlSasuDQ0jbnRdQHk4CzKW50uNGgjqH2Y4ozqrlq0fiu7_1KllpH2AFKvGYm8pUj0lki19i8t9ybb2ZiqzkAofIF5oW2nt-ZFLU4ugFzKgKWqziUG_oE335I2mYqoHrNRQKE1bUfXQ1_iwIsVvXVa7iO9wnZorqE5DJewGu6jHKUkmVbr3fapZjdMVzZ5Bt5k94yiJTUi4VqxPmD4WLTLbvqAabNHUNL6BLWfxQlFxfeSYND2DqXsVr8YnKU1mnG7crvByfU1Von-gS49abtdYZlij4xPEBYbCjXxphs9snTIQ5XMcUBHL9-dXtlVpW2RI9tcqj4MwHQw32Id2fxGo1zz8OcxVl0jhKDxblszSdyGMkIS9kQbkXnKQCvwxQ8b-V-8yj595P5fDzbSCgHIeiZwPKTyB3Aaa0JpD9_SG6wmsg7Ob9711dze1w4i7HS0UEwYbV4SgnCW5x3DDkvm1Z7TUFsT6aGXp3XKGQGBTZxDoRSCwEoBNDiV67CRmO75eIyxT9kIbqNRu5iha6-UOCh8OysUS-GVyCJ6m8do7oO29WwoTDEVm1nwP4lzgL6Ww4vmUn0YNkHBOLBib9wPFGGI7ZzVmnEJxETeHlgly5BXDb3YZ5D4AZsuMUJMJMparLsjhbmYbgBdwese4U9Qc2tOPeCbqYw0l4ry4iotH1EAI5qLjaCDgrWA0vK8U2Thveq8QkyQgFM0UNBo8LMpgoabIXrd_orHedKY7p9pytTTvPMBjgW5burROcPEF2_brSBCJkNsECs1sv07BPOLeZ5tBppruHnZe-2CVT-_MyOXZ3zF3wUO696qoOuXWI5Fwr7MDO2LsCW4yF-FUhsD4uNReRICyiRFF6HY1nbZuoDNKRRGzWb6BWf00rrtQ_KfJOpuzVYROttSaMruP1aF47MhujtjvRSN7fE1Sq9yMxmLr-NNirNe8CbaQiv2PJ-yFcDCmd3BgyTyKlZDRan1sY0qgWujvms6U677saGXhzyRmO21OwRsm6MeI2WBXmCJnBzHdD5sNoV3f7_DKhoegkg_klqvmxF_UUN-TGU1oNUK94k1JdqbOQf0fZiFvZhDiH9HG8reEc7kBa4JNUseXdiXrFSzG3Zv-u7_Xr9Pnlp9D7kgTfJ_VyItAVamt3Bm66xECipJP0oHorGZmz88aBYOdjjmAa84GvyJ0pnj5aVF8yxaRaTh1IvgsLE64uAy5LalH0r2HXDmtOyqj2yAyzEa6AfuCF6prozwIjYvYjPZT1_48irWuPl0sJDq-otq8sVAUzglIlhLbQMMnUOdQWB3ZTkH4t3W8R-Q1z3uk3zIMNjiC0n-6tlo7TSkVgXXJqGONTuykBf7ZcUw6hAwQRmgzTX_5ahwCm-2ZTeKPafkfIB05sdgWrSqE_1xcJqgAprDrxooVPROfUgkdIfvVPTimSHtCt5ep573JRaQVOYb3H3BUDa5ErYJbEP0Xtlvko2ZYL8DnhEBhZMc2dgdwW1h_bRtJ-w3W96CCd00FPrs1c9YEXX7znb6MW92Lx1ZGkn3djP3xbRcMsP4fvF4UiL-JpiEZkwDYvTgqQIs46RrPtly0uSk-3n4BHdlY74Q2AbAT2RinJLC6doL2k5Ly4J7ZsM8mf8ZwpcyDz-c78xauU2vXcP1poHOc6DmrmFUJRl8_N5gyBO-X_4ZdVnD8q2vepOahrdCsCB3J2NO6xivloiRMRAV18AAHdL2IHsr0oSXf2UTEiXaGnDQuRukurfVwgOQ0nSg74hxL5VpeMFsW1rNk9spcvesadYCIdCCRkjgVndbcoRQIXqhLNz0hFinXBgrCuB_y5ds_cMU7FgTQyU7Z48aSxOpi_c-Si4kkICt2PsU5vacjONFZBYRKvunwTiNnbjUEkyoJO0Gc2jjk3P9HzDpOCBu_4-bzPFxwCLpqw5NXheaAEkdp7yBM9zYyq87tVRLZI_Y2BGdDFcPlEm4j8RJSQCTj51LDbb_mK7Oknf0h8k6GcdzAZjVd-eJr4ratsnjHWy7jbAAzUS7_JZWNC_jWJdj6e7VgmLJUIvGU21ouBcgX1mBngX-exYK6pbvkNRFk421nN-VFdrsaOfMm525W2J2XesM_20Je7SaI48o-1Tse1G6f2TlJ3twI6CScLnptFgD5L1clANbG_la0UrWC5-uWz1PJZ5C9tvX_FxV6rVY1zXApPLldqnbShREbsUNjv3M86iKRede_aIzMjJyXyYAC4418fT46RAfG9abgWS3DFPWOnP0ZHV0lQcbj8GrrTRd5OVJvyWVZwUEhdTTHzViDaqCjAHxpGyLk-NE_AEWOsT4VeGYMWorGKGTc2lzUxJk0SSomrfPZtlZPyzMEgHLsCdiH_h8Q32Mnrbhm7SfVoX67u9V7Hw-r_uxBx8lod-_bt_DHnP_9V1uPh-hoyGwOhtGw3oRFfwS-7QoGWgwn72ur0pWNxOX3yKA-f0bcoNHpi1hWRaVg8UhIeL49iiDrgmFmSpM7QJ50TdJlW29-kwVH-_13N5tdbYWMQeKzr7PdQyt1B7kYRHxRzh3b1yH39lxHz7lu29Mpd8tjvtpGBfQNdBL4vkY6IY1qryh-IURzCcos9_WeTkjW9NCn6Kbue9jTKlckQGER4zac5kFwSDqoAnPekQdG_Ol6daPdozbz07vTAiMNYCW1hJ0C-l9FCeN4yRS3DOxbR4a38YZhYBlCuJ1OIZwyiq-l40m4y1qY2W1a6BB3a1W3kYxep52zybap1Mc5v9E_3h5b8ognwHXTCWvJa0kFYcjevkUiL65mBZ4QEF5BZSRx9yGhvfLCwOT76r09r9yjc5nnk5RNxTh1lMNZEQrc7AxuLGr20S222DnL08HvbIy2wx2iejasgvlVHiLIFP9R6WHHlWLWMhDcbNb_LqitvIRSTCIltvp1Je5q8RjTc9azjmwqt0mUZHGj367g999SDSwHzJKFD5tTXUAkyr_EgAxUeMDb7urCRGS276D0DU0mnbkAoFrl71YpWrpet82ukR114uFNYFSiq190ExPzp1fDPc18hex0UKDr2H8MMT1ck9u5Shr_HHXq7oNYNUmziqOLjAKnNh6hByJjDAtBT0k2ju-Z84S2iKUlBjiyqLxB9ordIHzRtIbUdtP_HDgZzbX7MQ7HRB4qDqLdUhg6Pnyb7r1GBFEbkoUYKNnSKNt_XQ1N_9ZsGlPYIEJQo9DRx2-b6ZtCZQ8ctpiTIXM_7fCkxk3UovynqqZv2pRh-RUPJfx86ib1XbBhC4naIRigY7pxS5CgZlcqD_CtJJtEpVdIkau6BAluALktts4INgHOO693FWB92BoJ4fEXJKVel_eKdWmABaM1OPwhVQ2JqpAk_xM-pQD9BPgFscy15Oxd1w3WarGiiJEecdk0GSs6z99p7VxjvhIF5_haGe9QrxuEBeuK4ma1ei2wYBohy1b5amYLGMWeFKdXsIQEzFFv6Mrr8NtWh6yiM19b20xiX6iIsTYE4vMADXmCKWUi8LjGvFKUDKNTT7r5qiX3zNeDwRxa8ELWVG1SLE140TcXGWZn5SnGpmm0z1rAAah_ZjclF1_dgOwmwT6gXoZUObJ2b1h39cQ0ClJRA1Jli_N4am3Sg1p6TbSkIYR6PfJ-rKna87EspFmdmCZ-B-ZQXdx2ZZ95vT2xAi1m8n5YS0AUGQyQUyvbNuWePY7VV4dPznf0GK0QgRcpB6lGTMs2xki1TUGJoocDdAHHmK-CJRX_PLd7uc1D4h_uKbQePicOZlTmQSQuMvQsdNnuMJC2YhNBk0HAejU4HVV7Ssxl571ML-a8o6jtyYHRjLK5cgXyhCA7CBFrY1_x7qOjal83tSuO4vwkLXgsUZg-HWsYP7uz7sEfH6On8wOvztJQeTCMatlkgpbbhMDvcAn2Rj3Yw0NQSDtdKcp_G9WvZ9Z0j1EP9xmvmowlIYi7vBhEavDtbwfuYzz8f1GmzSQG6AFmgZ3Y3x8vdEd6fOhqPBgHM4vpf4IB6qEbktqUOKUYnL5raJgOqCrUS12Rf2Bk9mFbQk3ZriXWZbX8Oo9Uxbw8-Kp9iJgIfdbHdZRhA4ZA3iqlgdIVGEkkI1PghaVZiMB4IVOthBBIo8qiFGxCC1Ovv38bKYMtA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ\", \"format\": \"openai-responses-v1\", \"id\": \"rs_081db2242a18d0b9016b18c0cc23a487d1ad71a4da4a166a3b\", \"index\": 0}]",
+          "redacted": true
+        },
+        {
+          "internal": null,
+          "type": "text",
+          "text": "",
+          "refusal": null,
+          "citations": null,
+          "cache_breakpoint": null
+        }
+      ],
+      "source": "generate",
+      "metadata": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_bd2af3aad5dc47f89464d73ee161f51e",
+          "function": "submit",
+          "arguments": {
+            "code": "import sys\n\nMOD = 998244353\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, k = map(int, data[0:2])\n    s = data[2]\n\n    mask = (1 << (k - 1)) - 1\n    bad = [False] * (1 << k)\n    for x in range(1 << k):\n        rev = 0\n        y = x\n        for _ in range(k):\n            rev = (rev << 1) | (y & 1)\n            y >>= 1\n        bad[x] = (x == rev)\n\n    dp = {0: 1}\n    for i, ch in enumerate(s):\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\n        ndp = {}\n        for state, count in dp.items():\n            for bit in choices:\n                joined = (state << 1) | bit\n                if i + 1 >= k and bad[joined]:\n                    continue\n                new_state = joined if i + 1 < k else (joined & mask)\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\n        dp = ndp\n        if not dp:\n            break\n    print(sum(dp.values()) % MOD)\n\nif __name__ == '__main__':\n    solve()\n"
+          },
+          "parse_error": null,
+          "view": null,
+          "type": "function"
+        }
+      ],
+      "model": "openai/gpt-5.6-luna"
+    }
+  ],
+  "output": {
+    "model": "openrouter/openai/gpt-5.6-luna",
+    "choices": [
+      {
+        "message": {
+          "id": "gQieBvp3KC3FhWfefyNiV4",
+          "content": "import sys\n\nMOD = 998244353\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, k = map(int, data[0:2])\n    s = data[2]\n\n    mask = (1 << (k - 1)) - 1\n    bad = [False] * (1 << k)\n    for x in range(1 << k):\n        rev = 0\n        y = x\n        for _ in range(k):\n            rev = (rev << 1) | (y & 1)\n            y >>= 1\n        bad[x] = (x == rev)\n\n    dp = {0: 1}\n    for i, ch in enumerate(s):\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\n        ndp = {}\n        for state, count in dp.items():\n            for bit in choices:\n                joined = (state << 1) | bit\n                if i + 1 >= k and bad[joined]:\n                    continue\n                new_state = joined if i + 1 < k else (joined & mask)\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\n        dp = ndp\n        if not dp:\n            break\n    print(sum(dp.values()) % MOD)\n\nif __name__ == '__main__':\n    solve()\n",
+          "source": "generate",
+          "metadata": null,
+          "role": "assistant",
+          "tool_calls": null,
+          "model": "openrouter/openai/gpt-5.6-luna"
+        },
+        "stop_reason": "stop",
+        "stop_details": null,
+        "logprobs": null,
+        "prompt_logprobs": null
+      }
+    ],
+    "completion": "import sys\n\nMOD = 998244353\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, k = map(int, data[0:2])\n    s = data[2]\n\n    mask = (1 << (k - 1)) - 1\n    bad = [False] * (1 << k)\n    for x in range(1 << k):\n        rev = 0\n        y = x\n        for _ in range(k):\n            rev = (rev << 1) | (y & 1)\n            y >>= 1\n        bad[x] = (x == rev)\n\n    dp = {0: 1}\n    for i, ch in enumerate(s):\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\n        ndp = {}\n        for state, count in dp.items():\n            for bit in choices:\n                joined = (state << 1) | bit\n                if i + 1 >= k and bad[joined]:\n                    continue\n                new_state = joined if i + 1 < k else (joined & mask)\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\n        dp = ndp\n        if not dp:\n            break\n    print(sum(dp.values()) % MOD)\n\nif __name__ == '__main__':\n    solve()\n",
+    "usage": null,
+    "input_context_tokens": null,
+    "fallback": null,
+    "time": null,
+    "metadata": null,
+    "error": null,
+    "response_id": null
+  },
+  "scores": {
+    "pass": {
+      "value": 1.0,
+      "answer": "import sys\n\nMOD = 998244353\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, k = map(int, data[0:2])\n    s = data[2]\n\n    mask = (1 << (k - 1)) - 1\n    bad = [False] * (1 << k)\n    for x in range(1 << k):\n        rev = 0\n        y = x\n        for _ in range(k):\n            rev = (rev << 1) | (y & 1)\n            y >>= 1\n        bad[x] = (x == rev)\n\n    dp = {0: 1}\n    for i, ch in enumerate(s):\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\n        ndp = {}\n        for state, count in dp.items():\n            for bit in choices:\n                joined = (state << 1) | bit\n                if i + 1 >= k and bad[joined]:\n                    continue\n                new_state = joined if i + 1 < k else (joined & mask)\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\n        dp = ndp\n        if not dp:\n            break\n    print(sum(dp.values()) % MOD)\n\nif __name__ == '__main__':\n    solve()\n",
+      "explanation": "{\"passed\": true, \"n_tests\": 32}",
+      "reason": null,
+      "metadata": null,
+      "history": []
+    }
+  },
+  "metadata": {
+    "question_id": "abc359_d",
+    "difficulty": "hard",
+    "platform": "atcoder",
+    "starter_code": null,
+    "func_name": null,
+    "harness": {
+      "agent": "pi-editable-loop",
+      "submitted": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "passed": null
+        }
+      ],
+      "llm_calls": 1,
+      "elapsed_s": 8.1,
+      "limit_hit": null,
+      "agent_error": null
+    }
+  },
+  "store": {},
+  "events": [
+    {
+      "uuid": "KVDRFAnsvUnUDZqwqTYMdx",
+      "span_id": "nVQSHeXTEAfiWo3G8UbaCD",
+      "timestamp": "2026-12-09T02:45:30.006661+00:00",
+      "working_start": 3923.962210375,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "nVQSHeXTEAfiWo3G8UbaCD",
+      "parent_id": null,
+      "type": "init",
+      "name": "init"
+    },
+    {
+      "uuid": "Wbk2GhV4ssFBL87DLiHbrV",
+      "span_id": "nVQSHeXTEAfiWo3G8UbaCD",
+      "timestamp": "2026-12-09T02:45:30.007275+00:00",
+      "working_start": 3923.962824882,
+      "metadata": null,
+      "pending": null,
+      "event": "sample_init",
+      "sample": {
+        "input": "attachment://25320aa2047b7d8789decd0d536517b2",
+        "choices": null,
+        "target": "",
+        "id": "abc359_d",
+        "description": null,
+        "metadata": {
+          "question_id": "abc359_d",
+          "difficulty": "hard",
+          "platform": "atcoder",
+          "starter_code": null,
+          "func_name": null
+        },
+        "sandbox": null,
+        "files": null,
+        "setup": null,
+        "checkpoint": null
+      },
+      "state": {
+        "messages": [
+          {
+            "id": "j3FPXDUX2G3fbjvTH8aoA5",
+            "content": "attachment://25320aa2047b7d8789decd0d536517b2",
+            "source": "input",
+            "role": "user"
+          }
+        ],
+        "tools": [],
+        "tool_choice": null,
+        "store": {},
+        "output": {
+          "model": "openrouter/openai/gpt-5.6-luna",
+          "choices": [],
+          "completion": ""
+        },
+        "completed": false,
+        "metadata": {
+          "question_id": "abc359_d",
+          "difficulty": "hard",
+          "platform": "atcoder",
+          "starter_code": null,
+          "func_name": null
+        }
+      }
+    },
+    {
+      "uuid": "EjpkWAns9Nz9pn5fSiAZVL",
+      "span_id": "nVQSHeXTEAfiWo3G8UbaCD",
+      "timestamp": "2026-12-09T02:45:31.130100+00:00",
+      "working_start": 3925.190069475,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "/bin/sh -c 'inspect_image_path=${PATH-}\nPATH=/usr/sbin:/usr/bin:/sbin:/bin\nexport PATH\nunset CDPATH\nwhile read k v; do case \"$k\" in Uid:|CapEff:) echo \"$k $v\";; esac; done < /proc/self/status; if [ -e /proc/self/setgroups ]; then read s < /proc/self/setgroups; else s=allow; fi; echo \"setgroups: $s\"' sh",
+      "options": {
+        "env": {
+          "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        "user": "root",
+        "timeout": 60
+      },
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "Uid: 0\t0\t0\t0\nCapEff: 00000000a80425fb\nsetgroups: allow\n",
+      "completed": "2026-12-09T02:45:31.234503+00:00"
+    },
+    {
+      "uuid": "8fXhCf9moVNMJBzbzb6PkB",
+      "span_id": "nVQSHeXTEAfiWo3G8UbaCD",
+      "timestamp": "2026-12-09T02:45:31.316373+00:00",
+      "working_start": 3925.271922666,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "nVQSHeXTEAfiWo3G8UbaCD"
+    },
+    {
+      "uuid": "AmLn9eU7KJ977gPBkVFrvU",
+      "span_id": "Aa7uzmJHjY7DByxkUionKq",
+      "timestamp": "2026-12-09T02:45:31.317075+00:00",
+      "working_start": 0.0003727010002876341,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "Aa7uzmJHjY7DByxkUionKq",
+      "parent_id": null,
+      "type": "solvers",
+      "name": "solvers"
+    },
+    {
+      "uuid": "EujJLpr8QctHMM76cmRD6D",
+      "span_id": "PCut7n2MAU8xrEQrcooH6t",
+      "timestamp": "2026-12-09T02:45:31.317321+00:00",
+      "working_start": 0.0006190060003063991,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "PCut7n2MAU8xrEQrcooH6t",
+      "parent_id": "Aa7uzmJHjY7DByxkUionKq",
+      "type": "solver",
+      "name": "harness_solver"
+    },
+    {
+      "uuid": "aM4hy9T283AyWgCae335Bu",
+      "span_id": "PCut7n2MAU8xrEQrcooH6t",
+      "timestamp": "2026-12-09T02:45:31.317507+00:00",
+      "working_start": 0.11024362000034671,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "pwd",
+      "options": {},
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "/\n",
+      "completed": "2026-12-09T02:45:31.427006+00:00"
+    },
+    {
+      "uuid": "XDPVSRYfuxribWtP3pknqR",
+      "span_id": "PCut7n2MAU8xrEQrcooH6t",
+      "timestamp": "2026-12-09T02:45:31.803893+00:00",
+      "working_start": 0.48710958100036805,
+      "metadata": null,
+      "pending": null,
+      "event": "model",
+      "model": "openrouter/openai/gpt-5.6-luna",
+      "role": null,
+      "requested_model": null,
+      "input": [
+        {
+          "id": "XF8WKK5Ah4yceodNjgvXVm",
+          "content": "attachment://72b990ad668e432748a0a86c24aa6d7e",
+          "source": null,
+          "metadata": null,
+          "role": "system"
+        },
+        {
+          "id": "KsuRvy84moxdgMTxfub2Us",
+          "content": "attachment://25320aa2047b7d8789decd0d536517b2",
+          "source": null,
+          "metadata": null,
+          "role": "user",
+          "tool_call_id": null
+        }
+      ],
+      "input_refs": null,
+      "tools": [
+        {
+          "name": "bash",
+          "description": "Execute a command in the task working directory.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        },
+        {
+          "name": "read_file",
+          "description": "Read a task file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        },
+        {
+          "name": "write_file",
+          "description": "Create or overwrite a task file.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              },
+              "content": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        },
+        {
+          "name": "submit",
+          "description": "Submit for grading.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "format": null,
+                "description": null,
+                "default": null,
+                "enum": null,
+                "items": null,
+                "properties": null,
+                "additionalProperties": null,
+                "anyOf": null,
+                "required": null,
+                "pattern": null,
+                "minLength": null,
+                "maxLength": null,
+                "minimum": null,
+                "maximum": null,
+                "examples": null
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          },
+          "options": null
+        }
+      ],
+      "tool_choice": "auto",
+      "config": {
+        "max_retries": null,
+        "timeout": null,
+        "attempt_timeout": null,
+        "stream_idle_timeout": null,
+        "max_connections": null,
+        "adaptive_connections": null,
+        "system_message": null,
+        "max_tokens": null,
+        "top_p": null,
+        "temperature": null,
+        "stop_seqs": null,
+        "best_of": null,
+        "frequency_penalty": null,
+        "presence_penalty": null,
+        "logit_bias": null,
+        "seed": null,
+        "top_k": null,
+        "num_choices": null,
+        "logprobs": null,
+        "top_logprobs": null,
+        "prompt_logprobs": null,
+        "parallel_tool_calls": null,
+        "internal_tools": null,
+        "max_tool_output": null,
+        "cache_prompt": null,
+        "fallback_models": null,
+        "fail_on_refusal": null,
+        "verbosity": null,
+        "effort": null,
+        "reasoning_effort": null,
+        "reasoning_mode": null,
+        "reasoning_tokens": null,
+        "reasoning_summary": null,
+        "reasoning_history": null,
+        "response_schema": null,
+        "extra_headers": null,
+        "extra_body": null,
+        "modalities": null,
+        "cache": null,
+        "batch": null
+      },
+      "output": {
+        "model": "openai/gpt-5.6-luna",
+        "choices": [
+          {
+            "message": {
+              "id": "72kWn7bntc2wSWQQuUpgV4",
+              "content": [
+                {
+                  "internal": null,
+                  "type": "reasoning",
+                  "reasoning": "attachment://e16f28fd26894a88c4efb6f2b462538b",
+                  "summary": null,
+                  "signature": "reasoning-details://[{\"type\": \"reasoning.encrypted\", \"data\": \"gAAAAABrGMDRei1LNjkDikVW6ejC7j9VwEK9BVO54LCjJAiF7Xvr_4SUnjIsO7ObYsnxtcpsRxJ6Nna_r1Ro2zDu-0US1s6hexoYADmecVnGlHrdusIugKhjuHjymGO9sceePCG8buOj5TvNrLdNo72o-gr9Ktk8QOa31hvWnzP2H9op1LJPnuNELtjBm2NwZrjy2ruRUt3Oe5NOD7yykdwCVbFXoCJTiQIyBdydAytWxSOoWE64lDSfQtpnmPc1Vts22K4wGIrQXafXMDZwAyfeslWGC4WParvKHQbPKN8VnFxORghgwXp6hUFDMIGxngc1NKJmzqlfyCF60U28X8FBtshKjan-cOGtoU0z-iVKx6RZcYiV1DR6wSMkkHOdXJqHA8Iw2roJZUneh_F7yR-UJdVWP-6kSzJxtI0T1mdBoGjy_BQ_DwZjilUccTxwt-4O5hEUWjCd20ga4EUSTO5_W7qBUVnsUOrQ33ZwrpHtssYl0GXD2l92ThYo7y5G9RCyQfEoMuUKgpMPINBCTf-zIgafXAc96JPPDYLL7rFBA7wnp95JgYTzYClEw15hIY1q-BYnWuKEPATsFldbbaZA0EuAZvsaDdOXnOIIRQL18AuWh-mWpUfwLBFQ0eb5micaPXov_amePLlFgj5n5XgP7Vj_jWeCBTu-RsBvLw_w5JI6GcyKsMX4dCDXlaeELyMewL-MhBsn3DwXzbakHrDfjhCHTc4QlBcax_5Hf-RudWwrUiO1CQxt56tKiok0TUJpdlQMq-5RCUuyDW_rTwvO9rTo7sWRimsul6Ztfzx_gJ7zODUre5CAFLD4LpmV8X66WmvZtiwlauxSKPnMWu3l5dDuRq8wrFxVy9ivb05i3-Iz5SajVWElIP9vq_8pCqcQBW4s2HrBUd0JjyKuA4i10SEvS3nDBL-n9aadnwocIGl55dfix_yEc41Ii6YZ6vkszlvVO1nexAvohHgYV0E8m8vlBnVTXZmdGVEul_yUbHeGmZNulKOFe5jCmhB-K29-AmbRrMja8nJ4TgVH3Fp0TZ3RdaNoyMWQ4LDhBFh18kAflC7ETf-WgCKBGJTlzGnhVHJiE9Tr5QNWk5NYEQLUtJDsvnlNFlnNNXzhTsXEPFKfmx6GnPWh5pqhB12DAQIC8Dd6ztlbUc6ze5ANJlncODV8NVZStVBaHLo-rIcv-sRCSMCzKZh0NfAwSyFvqTuesUdyJTEb6YqHp6RmmZ5YsV5VXvUmQFZ84_Io5_66aMU31_L3ZvRvM8PHDySzylcBnPIWV1CZaiNCuKt5PIwXKl60UwK0_qnmNNzDmXATmCCmZ1xLPRWpejihLuwloRiAfcR1AhM7Ge3wQsjQK7JJQ5hHuxr5jeY2qxkFqYQRDFXIU1JWkP20h8M-Cxb9k2_LydevW18Z7JvWt28KoZEiuLBL0avMItWZq9oL7HNIfFEKlp4PtjOG0YpRkV4WehG33yV77XbLXZ0dz7wzwc9mH78Jom2DCIivsCT1LgGbiH9nb_Z9lZRWD_3tKQvS71tXRmZRd-1UH6uuoo-j5PYUqdL45mXuykwjdOON2Uuj0GuTR0FpnJYv5gOZw8Bv_SuHz7zN4U9meUX0jfRN60tsUctV8WrtpUi7g37taxyDxrnl4Qe_2pWhrIPTLS-dVhdxkSjyxJB_RJRia77ysHGQ56QeJbK7BAR74SaiXh3qUPmb7wGUv8YyHHulYXLH5G-ghQzVSUMGcf0UmXM0eMKRA28gtlFP_u_r-TwCiyj3KFRsuw8IyjlHGvyIw0ZxAVWXBSMYI9LQoD87oNmgvz44xNI4_MRnh2Rrg3kaGyvbCAWzTr9usEQ6iO2c3Pk6JQeEtzH140f9QzczkkrurXbgvkoJ5a6_aENPuIllNn7AtCuDt9erURD_FLRoZT3lDLpH3cEG51t1tDw7TV-AXRSEcwV5JkZ8Ak0PFxK8xnrsEN0Zp2gRKvPea05Iosot5hpRJ4HsoTejVhqXJXUHkCJSuHIqB--IxvSKHBLjPN1sCGePHw2QqyeBNyOFp_4KgR4uO3XNo6Vmy76p7qj8_rTFM21MhHNfMCdTcqnjJtZi_EFQg9FzHdCNuYftaF6JFXIpBJmmSJDrU_Xle0RpaMFPwuoKnTXkN-nyBq8rhXYCY32rfuZA42Q9QOX2KUfCni53Lp45I9oUJjRBWIzHbbcPO_N4scny-QocRRRfimLKZWCFL2NLkHnDWn-XVEjxTjP8iStBWBbaxEADQOxfRVicVIJmkwBR7ecTsROOoQ0L2SejSgX_hX0xGqiCmjfK67ENXQQIk4N2yzDSY1y61TzToh18ik2ITefkwbS368ZswdsONAhJktsPAYqxCCiCDRrWEU1nB0xKqQF2WvyvA0qkm99aDydYd8XJxBepYz3e07C_CvFcH_Z2n3WpPFWDgCnp5Z9xSpYZp0_m_FgTcTswjYbpU0wjrPeL-IJisl5iCbGlKXe6n81EgHrYkL7-RT5WKZYVlZaAXzlOfGWZMFjEqvXPCaPJ9a1rZxEdGbv-v-EwmkkOM1sBGojVxkqAmTh2_OF_0cgCKF2EE2rQ9QR0xXVWxMwIJBHxduMcnPVOywlgT2Bkyk4zEJZp6cPQTKRgDMBr0sD-p7aSGQqpkakLjssbAdM_eOlwSvCaev38W_WdoY6KtYwwF0WEi0lyk3hYa2eTJn9bbM0E8x_Za_HEjnYYSm_MOTzaj91RkB7UwlvXAjGY4M1cLtgJ4JrWfTXLR_PLqOADV_pbjLbgCnUWdE1Kd_NsWOQ90Lm3PZH_G_-cpcxCHj863nSowMXjw-5QkSVV5B7xirVZN3aEWS9B_6nX_pG1dpVWm0MLq-SdVitxOQT2rQIriI400jf-KDLhIXB5__6t7UpobWexo7kwm6bC0y-7ja7XUTDhmSPqbvE20E8UD1sZKadw1nUXlgJod8ESDUJ0prd0H9VZoIjesU1Fc2v6V8kNY-A5-cIRLR2gQD8Alq6JZ5o3MYHjG4bGEX9uiFRUVzLmEeeSF4z-shqra2NrCOx7mZWCxytrplMcjypGHLA0ZPsHv6g6gcUqKTKDJLCEOwHJerlD4Dpgdm8huBBiGbvb7A_nyB7lOVBr4sW1cQ_cncA-f9aKKiCXK6T4ah0ezCrPGwKp5BM2WC6VmbtZP5yW_6RarNbH2FjkSZJqdPLxDVKaaCR-im2Ca1Exp1XcgG9dSRvqIpu9UVF_uxheWg6tpv25v82VldxIGrlh8C3jlEFDGFUTg1Y4IucTD1Y0_rFj15nr3r4u2CbrL-mVbaYni0TuyrlArpIdB4I1kYzOb-zZHdHx2hzt7NQZL2J29Rzy1jJtW2V5bOd4KtQQvIT-S6IM2H6lHFTRi6QzhbeXAvCXVmQzuOWYJCfDszooR4crN5nC9Y55DhgSlcBC0W09jZWiM_E1C5GFX1V4KgFGJArQrs9cophjTTLtAZUkgqguQX-hL4Abr5Fj86fALjX7_8OvaR5BeAknTNwyrtQ8Ry72aH7hfkGPsPBhmP1WP-yBguYcgte2jczxVXiwfXfZ7r1NWIZd62BKyNUOgk0lmmNQVPE7GBKBlSasuDQ0jbnRdQHk4CzKW50uNGgjqH2Y4ozqrlq0fiu7_1KllpH2AFKvGYm8pUj0lki19i8t9ybb2ZiqzkAofIF5oW2nt-ZFLU4ugFzKgKWqziUG_oE335I2mYqoHrNRQKE1bUfXQ1_iwIsVvXVa7iO9wnZorqE5DJewGu6jHKUkmVbr3fapZjdMVzZ5Bt5k94yiJTUi4VqxPmD4WLTLbvqAabNHUNL6BLWfxQlFxfeSYND2DqXsVr8YnKU1mnG7crvByfU1Von-gS49abtdYZlij4xPEBYbCjXxphs9snTIQ5XMcUBHL9-dXtlVpW2RI9tcqj4MwHQw32Id2fxGo1zz8OcxVl0jhKDxblszSdyGMkIS9kQbkXnKQCvwxQ8b-V-8yj595P5fDzbSCgHIeiZwPKTyB3Aaa0JpD9_SG6wmsg7Ob9711dze1w4i7HS0UEwYbV4SgnCW5x3DDkvm1Z7TUFsT6aGXp3XKGQGBTZxDoRSCwEoBNDiV67CRmO75eIyxT9kIbqNRu5iha6-UOCh8OysUS-GVyCJ6m8do7oO29WwoTDEVm1nwP4lzgL6Ww4vmUn0YNkHBOLBib9wPFGGI7ZzVmnEJxETeHlgly5BXDb3YZ5D4AZsuMUJMJMparLsjhbmYbgBdwese4U9Qc2tOPeCbqYw0l4ry4iotH1EAI5qLjaCDgrWA0vK8U2Thveq8QkyQgFM0UNBo8LMpgoabIXrd_orHedKY7p9pytTTvPMBjgW5burROcPEF2_brSBCJkNsECs1sv07BPOLeZ5tBppruHnZe-2CVT-_MyOXZ3zF3wUO696qoOuXWI5Fwr7MDO2LsCW4yF-FUhsD4uNReRICyiRFF6HY1nbZuoDNKRRGzWb6BWf00rrtQ_KfJOpuzVYROttSaMruP1aF47MhujtjvRSN7fE1Sq9yMxmLr-NNirNe8CbaQiv2PJ-yFcDCmd3BgyTyKlZDRan1sY0qgWujvms6U677saGXhzyRmO21OwRsm6MeI2WBXmCJnBzHdD5sNoV3f7_DKhoegkg_klqvmxF_UUN-TGU1oNUK94k1JdqbOQf0fZiFvZhDiH9HG8reEc7kBa4JNUseXdiXrFSzG3Zv-u7_Xr9Pnlp9D7kgTfJ_VyItAVamt3Bm66xECipJP0oHorGZmz88aBYOdjjmAa84GvyJ0pnj5aVF8yxaRaTh1IvgsLE64uAy5LalH0r2HXDmtOyqj2yAyzEa6AfuCF6prozwIjYvYjPZT1_48irWuPl0sJDq-otq8sVAUzglIlhLbQMMnUOdQWB3ZTkH4t3W8R-Q1z3uk3zIMNjiC0n-6tlo7TSkVgXXJqGONTuykBf7ZcUw6hAwQRmgzTX_5ahwCm-2ZTeKPafkfIB05sdgWrSqE_1xcJqgAprDrxooVPROfUgkdIfvVPTimSHtCt5ep573JRaQVOYb3H3BUDa5ErYJbEP0Xtlvko2ZYL8DnhEBhZMc2dgdwW1h_bRtJ-w3W96CCd00FPrs1c9YEXX7znb6MW92Lx1ZGkn3djP3xbRcMsP4fvF4UiL-JpiEZkwDYvTgqQIs46RrPtly0uSk-3n4BHdlY74Q2AbAT2RinJLC6doL2k5Ly4J7ZsM8mf8ZwpcyDz-c78xauU2vXcP1poHOc6DmrmFUJRl8_N5gyBO-X_4ZdVnD8q2vepOahrdCsCB3J2NO6xivloiRMRAV18AAHdL2IHsr0oSXf2UTEiXaGnDQuRukurfVwgOQ0nSg74hxL5VpeMFsW1rNk9spcvesadYCIdCCRkjgVndbcoRQIXqhLNz0hFinXBgrCuB_y5ds_cMU7FgTQyU7Z48aSxOpi_c-Si4kkICt2PsU5vacjONFZBYRKvunwTiNnbjUEkyoJO0Gc2jjk3P9HzDpOCBu_4-bzPFxwCLpqw5NXheaAEkdp7yBM9zYyq87tVRLZI_Y2BGdDFcPlEm4j8RJSQCTj51LDbb_mK7Oknf0h8k6GcdzAZjVd-eJr4ratsnjHWy7jbAAzUS7_JZWNC_jWJdj6e7VgmLJUIvGU21ouBcgX1mBngX-exYK6pbvkNRFk421nN-VFdrsaOfMm525W2J2XesM_20Je7SaI48o-1Tse1G6f2TlJ3twI6CScLnptFgD5L1clANbG_la0UrWC5-uWz1PJZ5C9tvX_FxV6rVY1zXApPLldqnbShREbsUNjv3M86iKRede_aIzMjJyXyYAC4418fT46RAfG9abgWS3DFPWOnP0ZHV0lQcbj8GrrTRd5OVJvyWVZwUEhdTTHzViDaqCjAHxpGyLk-NE_AEWOsT4VeGYMWorGKGTc2lzUxJk0SSomrfPZtlZPyzMEgHLsCdiH_h8Q32Mnrbhm7SfVoX67u9V7Hw-r_uxBx8lod-_bt_DHnP_9V1uPh-hoyGwOhtGw3oRFfwS-7QoGWgwn72ur0pWNxOX3yKA-f0bcoNHpi1hWRaVg8UhIeL49iiDrgmFmSpM7QJ50TdJlW29-kwVH-_13N5tdbYWMQeKzr7PdQyt1B7kYRHxRzh3b1yH39lxHz7lu29Mpd8tjvtpGBfQNdBL4vkY6IY1qryh-IURzCcos9_WeTkjW9NCn6Kbue9jTKlckQGER4zac5kFwSDqoAnPekQdG_Ol6daPdozbz07vTAiMNYCW1hJ0C-l9FCeN4yRS3DOxbR4a38YZhYBlCuJ1OIZwyiq-l40m4y1qY2W1a6BB3a1W3kYxep52zybap1Mc5v9E_3h5b8ognwHXTCWvJa0kFYcjevkUiL65mBZ4QEF5BZSRx9yGhvfLCwOT76r09r9yjc5nnk5RNxTh1lMNZEQrc7AxuLGr20S222DnL08HvbIy2wx2iejasgvlVHiLIFP9R6WHHlWLWMhDcbNb_LqitvIRSTCIltvp1Je5q8RjTc9azjmwqt0mUZHGj367g999SDSwHzJKFD5tTXUAkyr_EgAxUeMDb7urCRGS276D0DU0mnbkAoFrl71YpWrpet82ukR114uFNYFSiq190ExPzp1fDPc18hex0UKDr2H8MMT1ck9u5Shr_HHXq7oNYNUmziqOLjAKnNh6hByJjDAtBT0k2ju-Z84S2iKUlBjiyqLxB9ordIHzRtIbUdtP_HDgZzbX7MQ7HRB4qDqLdUhg6Pnyb7r1GBFEbkoUYKNnSKNt_XQ1N_9ZsGlPYIEJQo9DRx2-b6ZtCZQ8ctpiTIXM_7fCkxk3UovynqqZv2pRh-RUPJfx86ib1XbBhC4naIRigY7pxS5CgZlcqD_CtJJtEpVdIkau6BAluALktts4INgHOO693FWB92BoJ4fEXJKVel_eKdWmABaM1OPwhVQ2JqpAk_xM-pQD9BPgFscy15Oxd1w3WarGiiJEecdk0GSs6z99p7VxjvhIF5_haGe9QrxuEBeuK4ma1ei2wYBohy1b5amYLGMWeFKdXsIQEzFFv6Mrr8NtWh6yiM19b20xiX6iIsTYE4vMADXmCKWUi8LjGvFKUDKNTT7r5qiX3zNeDwRxa8ELWVG1SLE140TcXGWZn5SnGpmm0z1rAAah_ZjclF1_dgOwmwT6gXoZUObJ2b1h39cQ0ClJRA1Jli_N4am3Sg1p6TbSkIYR6PfJ-rKna87EspFmdmCZ-B-ZQXdx2ZZ95vT2xAi1m8n5YS0AUGQyQUyvbNuWePY7VV4dPznf0GK0QgRcpB6lGTMs2xki1TUGJoocDdAHHmK-CJRX_PLd7uc1D4h_uKbQePicOZlTmQSQuMvQsdNnuMJC2YhNBk0HAejU4HVV7Ssxl571ML-a8o6jtyYHRjLK5cgXyhCA7CBFrY1_x7qOjal83tSuO4vwkLXgsUZg-HWsYP7uz7sEfH6On8wOvztJQeTCMatlkgpbbhMDvcAn2Rj3Yw0NQSDtdKcp_G9WvZ9Z0j1EP9xmvmowlIYi7vBhEavDtbwfuYzz8f1GmzSQG6AFmgZ3Y3x8vdEd6fOhqPBgHM4vpf4IB6qEbktqUOKUYnL5raJgOqCrUS12Rf2Bk9mFbQk3ZriXWZbX8Oo9Uxbw8-Kp9iJgIfdbHdZRhA4ZA3iqlgdIVGEkkI1PghaVZiMB4IVOthBBIo8qiFGxCC1Ovv38bKYMtA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ\", \"format\": \"openai-responses-v1\", \"id\": \"rs_081db2242a18d0b9016b18c0cc23a487d1ad71a4da4a166a3b\", \"index\": 0}]",
+                  "redacted": true
+                },
+                {
+                  "internal": null,
+                  "type": "text",
+                  "text": "",
+                  "refusal": null,
+                  "citations": null,
+                  "cache_breakpoint": null
+                }
+              ],
+              "source": "generate",
+              "metadata": null,
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call_bd2af3aad5dc47f89464d73ee161f51e",
+                  "function": "submit",
+                  "arguments": {
+                    "code": "attachment://1952de1f65d8714d963fdc0d44a7e5c8"
+                  },
+                  "parse_error": null,
+                  "view": null,
+                  "type": "function"
+                }
+              ],
+              "model": "openai/gpt-5.6-luna"
+            },
+            "stop_reason": "tool_calls",
+            "stop_details": null,
+            "logprobs": null,
+            "prompt_logprobs": null
+          }
+        ],
+        "completion": "",
+        "usage": {
+          "input_tokens": 730,
+          "output_tokens": 803,
+          "total_tokens": 1533,
+          "input_tokens_cache_write": 0,
+          "input_tokens_cache_read": 0,
+          "reasoning_tokens": 441,
+          "total_cost": null
+        },
+        "input_context_tokens": 730,
+        "fallback": null,
+        "time": 7.643483816000298,
+        "metadata": null,
+        "error": null,
+        "response_id": "gen-1796784331-ln8hnazRmCMJ06SaW44x"
+      },
+      "retries": null,
+      "request_ids": null,
+      "error": null,
+      "traceback": null,
+      "traceback_ansi": null,
+      "cache": null,
+      "call": {
+        "request": {
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "bash",
+                "description": "Execute a command in the task working directory.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "command": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "command"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "read_file",
+                "description": "Read a task file.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "write_file",
+                "description": "Create or overwrite a task file.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "submit",
+                "description": "Submit for grading.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict": false
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "extra_headers": {
+            "x-irid": "XWeNK6k6vFyi5PmmgMnwBj",
+            "x-session-id": "PkZjkR8uYsPqsepiXmgsz9"
+          },
+          "model": "openai/gpt-5.6-luna",
+          "messages": [
+            {
+              "role": "system",
+              "content": "attachment://72b990ad668e432748a0a86c24aa6d7e"
+            },
+            {
+              "role": "user",
+              "content": "attachment://25320aa2047b7d8789decd0d536517b2"
+            }
+          ]
+        },
+        "response": {
+          "id": "gen-1796784331-ln8hnazRmCMJ06SaW44x",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": null,
+                "refusal": null,
+                "role": "assistant",
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "tool_calls": [
+                  {
+                    "id": "call_bd2af3aad5dc47f89464d73ee161f51e",
+                    "function": {
+                      "arguments": "attachment://3a04e114499cd1b79ac06c53e1dc5948",
+                      "name": "submit"
+                    },
+                    "type": "function",
+                    "index": 0
+                  }
+                ],
+                "reasoning": null,
+                "reasoning_details": [
+                  {
+                    "type": "reasoning.encrypted",
+                    "data": "attachment://e16f28fd26894a88c4efb6f2b462538b",
+                    "format": "openai-responses-v1",
+                    "id": "rs_081db2242a18d0b9016b18c0cc23a487d1ad71a4da4a166a3b",
+                    "index": 0
+                  }
+                ]
+              },
+              "native_finish_reason": "completed"
+            }
+          ],
+          "created": 1796784331,
+          "model": "openai/gpt-5.6-luna",
+          "object": "chat.completion",
+          "metadata": null,
+          "moderation": null,
+          "service_tier": "default",
+          "system_fingerprint": null,
+          "usage": {
+            "completion_tokens": 803,
+            "prompt_tokens": 730,
+            "total_tokens": 1533,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": 0,
+              "reasoning_tokens": 441,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null,
+              "image_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null,
+              "video_tokens": 0
+            },
+            "cost": 0.0011096,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.0011096,
+              "upstream_inference_prompt_cost": 0.000146,
+              "upstream_inference_completions_cost": 0.0009636
+            }
+          },
+          "provider": "OpenAI"
+        },
+        "error": null,
+        "time": 7.643483816000298,
+        "call_refs": null,
+        "call_key": null
+      },
+      "completed": "2026-12-09T02:45:39.454267+00:00",
+      "working_time": 7.643483816000298
+    },
+    {
+      "uuid": "U5qHsMhRQkLu73cD7awJw2",
+      "span_id": "PCut7n2MAU8xrEQrcooH6t",
+      "timestamp": "2026-12-09T02:45:39.506756+00:00",
+      "working_start": 8.186894234000647,
+      "metadata": null,
+      "pending": null,
+      "event": "state",
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/messages/0/source",
+          "from_": null,
+          "value": null,
+          "replaced": null
+        },
+        {
+          "op": "replace",
+          "path": "/messages/0/id",
+          "from_": null,
+          "value": "XF8WKK5Ah4yceodNjgvXVm",
+          "replaced": "j3FPXDUX2G3fbjvTH8aoA5"
+        },
+        {
+          "op": "replace",
+          "path": "/messages/0/content",
+          "from_": null,
+          "value": "attachment://72b990ad668e432748a0a86c24aa6d7e",
+          "replaced": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given a string S of length N consisting of characters A, B, and ?.\nYou are also given a positive integer K.\r\nA string T consisting of A and B is considered a good string if it satisfies the following condition:\n\n- No contiguous substring of length K in T is a palindrome.\n\nLet q be the number of ? characters in S.\r\nThere are 2^q strings that can be obtained by replacing each ? in S with either A or B. Find how many of these strings are good strings.\nThe count can be very large, so find it modulo 998244353.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN K\r\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq K \\leq N \\leq 1000\n- K \\leq 10\n- S is a string consisting of A, B, and ?.\n- The length of S is N.\n- N and K are integers.\n\nSample Input 1\n\n7 4\r\nAB?A?BA\n\nSample Output 1\n\n1\r\n\nThe given string has two ?s.\r\nThere are four strings obtained by replacing each ? with A or B:\n\n- ABAAABA\n- ABAABBA\n- ABBAABA\n- ABBABBA\n\nAmong these, the last three contain the contiguous substring ABBA of length 4, which is a palindrome, and thus are not good strings.\nTherefore, you should print 1.\n\nSample Input 2\n\n40 7\r\n????????????????????????????????????????\n\nSample Output 2\n\n116295436\r\n\nEnsure to find the number of good strings modulo 998244353.\n\nSample Input 3\n\n15 5\r\nABABA??????????\n\nSample Output 3\n\n0\r\n\nIt is possible that there is no way to replace the ?s to obtain a good string.\n\nSample Input 4\n\n40 8\r\n?A?B??B?B?AA?A?B??B?A???B?BB?B???BA??BAA\n\nSample Output 4\n\n259240\n\n### Format: Read the inputs from stdin solve the problem and write the answer to stdout (do not directly test on the sample inputs). Enclose your code within delimiters as follows. Ensure that when the python program runs, it reads the inputs, runs the algorithm and writes output to STDOUT.\n```python\n# YOUR CODE HERE\n```\n\n"
+        },
+        {
+          "op": "replace",
+          "path": "/messages/0/role",
+          "from_": null,
+          "value": "system",
+          "replaced": "user"
+        },
+        {
+          "op": "add",
+          "path": "/messages/1",
+          "from_": null,
+          "value": {
+            "id": "KsuRvy84moxdgMTxfub2Us",
+            "content": "attachment://25320aa2047b7d8789decd0d536517b2",
+            "role": "user"
+          },
+          "replaced": null
+        },
+        {
+          "op": "add",
+          "path": "/messages/2",
+          "from_": null,
+          "value": {
+            "id": "72kWn7bntc2wSWQQuUpgV4",
+            "content": [
+              {
+                "type": "reasoning",
+                "reasoning": "attachment://e16f28fd26894a88c4efb6f2b462538b",
+                "signature": "attachment://ce0ede5c07bac210489a18252798a772",
+                "redacted": true
+              },
+              {
+                "type": "text",
+                "text": ""
+              }
+            ],
+            "source": "generate",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_bd2af3aad5dc47f89464d73ee161f51e",
+                "function": "submit",
+                "arguments": {
+                  "code": "attachment://1952de1f65d8714d963fdc0d44a7e5c8"
+                },
+                "type": "function"
+              }
+            ],
+            "model": "openai/gpt-5.6-luna"
+          },
+          "replaced": null
+        },
+        {
+          "op": "add",
+          "path": "/output/choices/0",
+          "from_": null,
+          "value": {
+            "message": {
+              "id": "gQieBvp3KC3FhWfefyNiV4",
+              "content": "attachment://1952de1f65d8714d963fdc0d44a7e5c8",
+              "source": "generate",
+              "role": "assistant",
+              "model": "openrouter/openai/gpt-5.6-luna"
+            },
+            "stop_reason": "stop"
+          },
+          "replaced": null
+        },
+        {
+          "op": "replace",
+          "path": "/output/completion",
+          "from_": null,
+          "value": "attachment://1952de1f65d8714d963fdc0d44a7e5c8",
+          "replaced": ""
+        },
+        {
+          "op": "add",
+          "path": "/metadata/harness",
+          "from_": null,
+          "value": {
+            "agent": "pi-editable-loop",
+            "submitted": true,
+            "attempts": [
+              {
+                "attempt": 1,
+                "passed": null
+              }
+            ],
+            "llm_calls": 1,
+            "elapsed_s": 8.1,
+            "limit_hit": null,
+            "agent_error": null
+          },
+          "replaced": null
+        }
+      ]
+    },
+    {
+      "uuid": "m6AvutuTtvUTP9UYbkR24L",
+      "span_id": "PCut7n2MAU8xrEQrcooH6t",
+      "timestamp": "2026-12-09T02:45:39.507392+00:00",
+      "working_start": 8.187524432000828,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "PCut7n2MAU8xrEQrcooH6t"
+    },
+    {
+      "uuid": "awwmmsgVKhWNTGNZkh6VNW",
+      "span_id": "Aa7uzmJHjY7DByxkUionKq",
+      "timestamp": "2026-12-09T02:45:39.507644+00:00",
+      "working_start": 8.187775108001006,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "Aa7uzmJHjY7DByxkUionKq"
+    },
+    {
+      "uuid": "LHEk44smJExzkJLxf9WpXo",
+      "span_id": "ZBAfQMvZAg5eo8iAJN4VrX",
+      "timestamp": "2026-12-09T02:45:39.508182+00:00",
+      "working_start": 8.188312837000922,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "ZBAfQMvZAg5eo8iAJN4VrX",
+      "parent_id": null,
+      "type": "scorers",
+      "name": "scorers"
+    },
+    {
+      "uuid": "Mj3EtPm4523kt6a2L6663M",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:39.508395+00:00",
+      "working_start": 8.18852621600081,
+      "metadata": null,
+      "pending": null,
+      "event": "span_begin",
+      "id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "parent_id": "ZBAfQMvZAg5eo8iAJN4VrX",
+      "type": "scorer",
+      "name": "pass"
+    },
+    {
+      "uuid": "Xeq5hijsDcjFbZDymoLXtP",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:39.508851+00:00",
+      "working_start": 8.293449559000692,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "mkdir -p /tmp/lcb_eval_e0ff0aa0e10e",
+      "options": {},
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "",
+      "completed": "2026-12-09T02:45:39.613359+00:00"
+    },
+    {
+      "uuid": "4LkaYmfReSeDccL4M23seZ",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:39.613720+00:00",
+      "working_start": 8.48714132600071,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "write_file",
+      "cmd": null,
+      "options": null,
+      "file": "/tmp/lcb_eval_e0ff0aa0e10e/solution.py",
+      "input": "from string import *\nfrom re import *\nfrom datetime import *\nfrom collections import *\nfrom heapq import *\nfrom bisect import *\nfrom copy import *\nfrom math import *\nfrom random import *\nfrom statistics import *\nfrom itertools import *\nfrom functools import *\nfrom operator import *\nfrom io import *\nfrom sys import *\nfrom json import *\nfrom builtins import *\nfrom typing import *\nimport string, re, datetime, collections, heapq, bisect, copy, math, random\nimport statistics, itertools, functools, operator, io, sys, json\n\nOutput truncated (40 additional lines)",
+      "result": null,
+      "output": null,
+      "completed": "2026-12-09T02:45:39.807161+00:00"
+    },
+    {
+      "uuid": "ZafaVVbTFeWo2QCvJrYBtM",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:39.807528+00:00",
+      "working_start": 8.699835109001015,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "write_file",
+      "cmd": null,
+      "options": null,
+      "file": "/tmp/lcb_eval_e0ff0aa0e10e/runner.py",
+      "input": "\nimport json, subprocess, sys\nfrom decimal import Decimal, InvalidOperation\n\nroot, per_test = sys.argv[1], float(sys.argv[2])\nspec = json.load(open(f\"{root}/tests.json\"))\nfunc_name, cases = spec[\"func_name\"], spec[\"cases\"]\n\nDRIVER = \"\"\"\nimport json, sys\nsys.path.insert(0, %r)\nimport solution\nargs = [json.loads(l) for l in sys.stdin.read().split(\"\\\\n\") if l.strip()]\nobj = solution.Solution() if hasattr(solution, \"Solution\") else solution\nout = getattr(obj, %r)(*args)\nprint(json.dumps(out))\n\"\"\"\n\ndef tokens_equal(a, b):\n    if a == b:\n\nOutput truncated (46 additional lines)",
+      "result": null,
+      "output": null,
+      "completed": "2026-12-09T02:45:40.019961+00:00"
+    },
+    {
+      "uuid": "KWKYXdWcuj7xA4rxLYh7ZF",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:40.020445+00:00",
+      "working_start": 8.90461024500064,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "write_file",
+      "cmd": null,
+      "options": null,
+      "file": "/tmp/lcb_eval_e0ff0aa0e10e/tests.json",
+      "input": "{\"func_name\": null, \"cases\": [{\"input\": \"7 4\\nAB?A?BA\\n\", \"output\": \"1\\n\", \"testtype\": \"stdin\"}, {\"input\": \"40 7\\n????????????????????????????????????????\\n\", \"output\": \"116295436\\n\", \"testtype\": \"stdin\"}, {\"input\": \"15 5\\nABABA??????????\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"40 8\\n?A?B??B?B?AA?A?B??B?A???B?BB?B???BA??BAA\\n\", \"output\": \"259240\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 10\\n????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????\\n\", \"output\": \"339998618\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 9\\nBBBBBBBBBBBBABBBAAAAAAABAAAAABBBABBBBABBAABBBBBBBBBABBBBBBBBBBAABBABBAABBBBBBBBABBBBBBBBBBBBAAABBABABBBBBABBBABBBBBBBBABBBABBBABBBBBBBBBABBABBBBBBBABBBBBBBBABBBBBBBABBBBBBBABBABBBBABBBBBBABBBBABBBBBBAABBBBBBBAAABBBBBBBBBBBAABBBBBBABBBBABABBBBBBBBBBAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBABBABBBBABABABBABABBBBBBBBBBBBBBBBABBBBBBBBABBBBBBABBBBBBBBBBABBBBABABBBABBBBBBBBBBAABABBABBBBBBBBBBABBABBBBAABBAABBAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBABBBBABBBBBBBBBBABAAAAABBBBABBBBBBAABBABBBBBBBBBBABBBBBBABBBAAABBABBBBAABBBBBBBBBBBBABBBBBBAABBBBBBBBBBBBBBBABBBBBBBBABBABBAABBBABBBBAAAABABBBABBBBBABBBBBBBBBABBBBBBBABBBBBBBBBBBBBBABBBABBBBBABABBBABBBABAABAAABBBBBBBBBABBBBAABABBBBBBABBBBBBBBBBABBBBBBBBBBBBBBBBBBBBBBABBBABBABBABBBABBBBBBABBBBABBBBBABBBABBBBBBABBABABBABAABBABBBBBBBBBBBBBBBABBBBBABBBBBBBBBBBBBABBBBBBBABBBBBBBBBBBBBABBBBBBBBAAABBABABBBBABABBBBBBBBBABBBAABBBBBBABBBBAABBBBBBBBBBABBBBBBBBBBBBBBABBABBBBBABBBBBBBBBBBBBBAABABABBBBBBBBABBBBBBBBBABABAAABBBBBBBBBBBBBABBABBBBBBBBABAABBBBBBBBBBABBBBB\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 2\\n??????A???????AAAA????A??A?A?????A???????AA????????A?AA??A??????????A??A??A???A??A?A????A????????A?A?A?????A???A???????????A?????A????????A?????A?A?????A??????????AA?A????????A??A???A??A?AA???A??A???A??A????A???????A???A?????????A??????A?AAA??A???A????A????????????A?A????????A???????AA?????A?A??A??????A???????????????A??A????A????AA?A???A?A?????????A?????A???????????????????A?????A??A?AA??????A??A??????A?????A??AA????????A?A?A????????????AA?A?????A?????A?AA????A?????????A?A????????????AA?A????????????AA?????A??AA?A?A??????AAA?A???A?A?????????A???A?A???AA?AA?A?A?A?????A?A???A???A??A?A???????????AA????????A??A???????A???A????A?A???????AAA????A?A??A???????A?A????????A??AA??A???A??A?A????????????????AAA????????????????????????????????A?????A??A????????????AA?A???A?A?A???A?A??????A?????????????????A??AA?A???????A?????A???????A?A?A??A??A???????????A?A???A?A?AAA??A?A?????A??????????AA????A?A??A????????A????????A??A?A????????AAA???A??????A???A???AAAA?????A????A??????A??A?????AAA?????????A???A?\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 8\\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 10\\n?AA?A?AA?AA????AA???A??AAA?AA?????????A?AAA??A???A?AAA?A?A?AA??????A?AAA?AA??A?A??AAAAAA???A??????????A???A?????A?A????AAAA?A?A???A?AAAA?A???A?A?AA??AA???AAA?AA??AAAA?AAA?A????AAAA?AA??AAAA????????A??A?A???A????A?AA???AA?AA??????AA?AA???AA?AAAA?AAA?AA?A?A?A?A??A???AA?AA?A???A???A????A?A?A??AA?AAA????AA?A?AAA?A?A??A????AAA??AAA?AA?AA????AAAA????AA???AA?A???AA????A?????AA?A?????AAA?AA?AA??A??AA?A?A?AAA?A????A??AAA??A??A??AA?AA?A???A???????AAAA?A?A??A?AAA??????A?A?AA??AA??AAA?AA??A??A?A????A??A?A?AAAA??A?????AA?A?A??AA?AA?A?A?AA?A????AA?AAAA???AA?AA?AAAAAAA?????AA?AA?AAA??AAAAA?AA???A??A?AAA??AAAAA?????AA?AAA??????A?A?A??AAAA??AA??????AAAAA?AAAA?A?AAAAA?????AAA?AA?A???AAAAAAA?A?A???????AAAA??A???AA?A?AAA?AAA?AAA??AA??A?A?A???AA?A?AA??AAA?AAAAAAAA??AAA?AAA??A?A?A?A??A??A?AA???A????A???????AAA????AAAAAAAAA?AA??AA?AAAA????A?AAA?AA??AA??AA??A?AAAAAAA?A??AA??AA???????A??A??AAA?A??A???A?A???A?????AAAAA?A?A??A???A?AAA?AA?A??A?AA?A????AAAA?A???A??A??A??AAAA??AAA?A?A?AA??????A????AAA???AA???A?A?A?\\n\", \"output\": \"941140831\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 10\\nAA?A?AAA???A????AAA?A?A?AAA?AA?AAA?A??A?AAAA?AAA?A?A?AAAAAA?A??A??AA????A?A??A??AA?A?A?AA???A??A?AAAA?AAAA?A???A???AAA?AAAA???AAA??A?AAAA?A?A??A?AA?AA???A?A???AA?AA?A?A?A?A??AA?AA?AAAA??AAAA?????AAA????????AAAAA?A?A??A??AA??????AAAA???A????AAAA??A????A??AAAA????AAAA??AAAAA??AA?A??AAAAA?A??????????A?A???AAA?AAAAAAA?A??A??AA??A????A??A??A??AAA?AA?????????A????AAA?AA??A?A??????A??A??AAA???A?AA?A??????A?AAAA??A??A??A?A?AA?A?AA?AA??AAA?AAAA???AAAAAAA?AA???????AA??A?A?A??A????A?A?A??AAA??AAA?AAA?AA??AA?AA?A?AAAA?AAAAAA??AAAAAA?A?A?AA???A?A?A???A?A??AAA?AAA?A?AAAAA??A??AAAA?AA?AAAA?AA??A?A?A?????A?A???A?AAA?A?AA?A?A??AA?A????AAA?A?A?AA?AA?AA?AA??AAAAAA??A?A?A??????A?AAAAAAA??A?A?????A?A?A??AAAA???AAAA???AAAA??A?AA??A?AA??AAAAAAAA?????A?A?A?A?AA??AA?????A?A?AA???A?A?AA?AAAAAAAA???A???????AA????A?AA?AA??A???AAAA?A?AA??A???A?A???A???AA?A??A??A?AAAA?A????AA?AAAA??A??A????A?AA?AAA?AAAAA?A?A?AA?AA?A?AA?A?AAAAAAA??AA?AA??AAAAAAA?AA?A?AAAAA?A?AAAAAAAAAAAAAAA?A??AA???AAAAA???AAA??AAA?A?AAA??A?A?AAAA??\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 10\\nBAABAB??B?BBBABA?AA??AB??BAAABBABAB??AAABABAABBA??A?BAAABBBBAB?ABBAA?ABAB?AB?BAAABB?AA?AAAABAABBB??B?????BAA?ABA?BA??ABABB?A?A?B?B?ABB?BA?B???AB?AABBAB??BBBAA??ABB?BA?A?B?BBA?BA?AB?A????AAA?B?A?BBAA?B??ABB?ABAB??B?A?AAABBAAB?B?AA??AAB??A?B?????B?AA??A?A???B?B??AB??AA??BAA?BB?BAAB??AAA?ABABAAA?AABA????A???ABBBA?B?AB?A?BB??BAA??BAAB?AAABB??AA?BAABA??B?A??B?AAABB?ABAABAAAB?BB?AB?B??A?BA??BBAAAB?BABBA?AABABAAA?AA??BA?BBABBBBBA??B??BABAA?AAA?B?A?AB?B???BBB?B?BA?AB?AAAB?A??BBA??AAA?A?BBBBABABAAAABABBAB?BA?A?A??BABB?A?BAA?AA??A??BB???ABABBB?AA?B?AA??ABAB?AB?B?A?ABAB?B?ABB?A?A?B??B?BBAABABB?B??BABA???BAAA???BABAAAAAA?AAB???B??ABAA?B?AA??AAB?A?B??BA?ABABBB?BAAAA?ABB???B??ABBBBBABAB?AB?BBAAA?BBBABB?A??AA?ABBABBABB?B?ABA?ABAABAA?AABAAAA?AAA?A??A??AA??BBA?BABABA??A?AB?BABA??BAAA?AAAB?BAABBAA?BB?ABBABABAAAA???BABAAAB?AB??B?BAAA??BBB??AAB??AB?A??BABAB???BAABB?BB?AABABA??A??A?ABABA?BBB?BBB?A??BBABAA???BA?AA?AAAABB?A????AB?BB?ABB?ABBA??BB??BB?ABAABBA??A?B??BAA?A?AA?BAB?AB??BABAAB?BAA??BB?BBBA?ABAAB?AB\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 8\\nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\n\", \"output\": \"0\\n\", \"testtype\": \"stdin\"}, {\"input\": \"1000 10\\n????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????\\n\", \"output\": \"339998618\\n\", \"testtype\": \"stdin\"}, {\"input\": \"10...",
+      "result": null,
+      "output": null,
+      "completed": "2026-12-09T02:45:40.224853+00:00"
+    },
+    {
+      "uuid": "RdqdCGEwYVpaoWN99qTdL7",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:40.225225+00:00",
+      "working_start": 11.994783316000394,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "python3 /tmp/lcb_eval_e0ff0aa0e10e/runner.py /tmp/lcb_eval_e0ff0aa0e10e 6",
+      "options": {
+        "timeout": 222,
+        "timeout_retry": false
+      },
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "{\"passed\": true, \"n_tests\": 32}\n",
+      "completed": "2026-12-09T02:45:43.315075+00:00"
+    },
+    {
+      "uuid": "6SkHrjENpMSzgomziwj8We",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:43.315530+00:00",
+      "working_start": 12.10974666500033,
+      "metadata": null,
+      "pending": null,
+      "event": "sandbox",
+      "action": "exec",
+      "cmd": "rm -rf /tmp/lcb_eval_e0ff0aa0e10e",
+      "options": {},
+      "file": null,
+      "input": null,
+      "result": 0,
+      "output": "",
+      "completed": "2026-12-09T02:45:43.430112+00:00"
+    },
+    {
+      "uuid": "XZNS5LwUsnK2rHcqMF5jX4",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:43.430577+00:00",
+      "working_start": 12.110187417000361,
+      "metadata": null,
+      "pending": null,
+      "event": "score",
+      "score": {
+        "value": 1.0,
+        "answer": "import sys\n\nMOD = 998244353\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, k = map(int, data[0:2])\n    s = data[2]\n\n    mask = (1 << (k - 1)) - 1\n    bad = [False] * (1 << k)\n    for x in range(1 << k):\n        rev = 0\n        y = x\n        for _ in range(k):\n            rev = (rev << 1) | (y & 1)\n            y >>= 1\n        bad[x] = (x == rev)\n\n    dp = {0: 1}\n    for i, ch in enumerate(s):\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\n        ndp = {}\n        for state, count in dp.items():\n            for bit in choices:\n                joined = (state << 1) | bit\n                if i + 1 >= k and bad[joined]:\n                    continue\n                new_state = joined if i + 1 < k else (joined & mask)\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\n        dp = ndp\n        if not dp:\n            break\n    print(sum(dp.values()) % MOD)\n\nif __name__ == '__main__':\n    solve()\n",
+        "explanation": "{\"passed\": true, \"n_tests\": 32}",
+        "reason": null,
+        "metadata": null,
+        "history": []
+      },
+      "target": "",
+      "intermediate": false,
+      "scorer": "pass",
+      "scorer_args": {
+        "inner": {
+          "type": "scorer",
+          "name": "lcb_real_scorer",
+          "params": {}
+        }
+      },
+      "model_usage": {
+        "openrouter/openai/gpt-5.6-luna": {
+          "input_tokens": 730,
+          "output_tokens": 803,
+          "total_tokens": 1533,
+          "input_tokens_cache_write": 0,
+          "input_tokens_cache_read": 0,
+          "reasoning_tokens": 441,
+          "total_cost": null
+        }
+      },
+      "role_usage": null
+    },
+    {
+      "uuid": "mNaFEvXSQEb5mbh7mn9A8s",
+      "span_id": "Ao3sNvoAcFo3Uihw4Ft27u",
+      "timestamp": "2026-12-09T02:45:43.430814+00:00",
+      "working_start": 12.110423605000506,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "Ao3sNvoAcFo3Uihw4Ft27u"
+    },
+    {
+      "uuid": "maTjXdXRLXzLGVksPWV5XV",
+      "span_id": "ZBAfQMvZAg5eo8iAJN4VrX",
+      "timestamp": "2026-12-09T02:45:43.430963+00:00",
+      "working_start": 12.110572119000608,
+      "metadata": null,
+      "pending": null,
+      "event": "span_end",
+      "id": "ZBAfQMvZAg5eo8iAJN4VrX"
+    }
+  ],
+  "timelines": null,
+  "model_usage": {
+    "openrouter/openai/gpt-5.6-luna": {
+      "input_tokens": 730,
+      "output_tokens": 803,
+      "total_tokens": 1533,
+      "input_tokens_cache_write": 0,
+      "input_tokens_cache_read": 0,
+      "reasoning_tokens": 441,
+      "total_cost": null
+    }
+  },
+  "role_usage": {},
+  "model_fallbacks": null,
+  "started_at": "2026-12-09T02:45:31.316706+00:00",
+  "completed_at": "2026-12-09T02:45:43.589697+00:00",
+  "total_time": 12.273,
+  "working_time": 12.269,
+  "uuid": "PkZjkR8uYsPqsepiXmgsz9",
+  "invalidation": null,
+  "error": null,
+  "error_retries": [],
+  "attachments": {
+    "72b990ad668e432748a0a86c24aa6d7e": "You are an expert software engineer working through tools.\nExplore the task, implement a solution, and test it when useful.\nUse read_file, write_file, and bash to work in the task environment.\nCall submit when your solution is ready. If feedback reports failure and you have\nattempts remaining, investigate the failure and try again.\nWorking directory: /. You have 1 submission attempts.\nSubmit complete Python code with submit(code).",
+    "25320aa2047b7d8789decd0d536517b2": "You are an expert Python programmer. You will be given a question (problem specification) and will generate a correct Python program that matches the specification and passes all tests.\n\n### Question:\nYou are given a string S of length N consisting of characters A, B, and ?.\nYou are also given a positive integer K.\r\nA string T consisting of A and B is considered a good string if it satisfies the following condition:\n\n- No contiguous substring of length K in T is a palindrome.\n\nLet q be the number of ? characters in S.\r\nThere are 2^q strings that can be obtained by replacing each ? in S with either A or B. Find how many of these strings are good strings.\nThe count can be very large, so find it modulo 998244353.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN K\r\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq K \\leq N \\leq 1000\n- K \\leq 10\n- S is a string consisting of A, B, and ?.\n- The length of S is N.\n- N and K are integers.\n\nSample Input 1\n\n7 4\r\nAB?A?BA\n\nSample Output 1\n\n1\r\n\nThe given string has two ?s.\r\nThere are four strings obtained by replacing each ? with A or B:\n\n- ABAAABA\n- ABAABBA\n- ABBAABA\n- ABBABBA\n\nAmong these, the last three contain the contiguous substring ABBA of length 4, which is a palindrome, and thus are not good strings.\nTherefore, you should print 1.\n\nSample Input 2\n\n40 7\r\n????????????????????????????????????????\n\nSample Output 2\n\n116295436\r\n\nEnsure to find the number of good strings modulo 998244353.\n\nSample Input 3\n\n15 5\r\nABABA??????????\n\nSample Output 3\n\n0\r\n\nIt is possible that there is no way to replace the ?s to obtain a good string.\n\nSample Input 4\n\n40 8\r\n?A?B??B?B?AA?A?B??B?A???B?BB?B???BA??BAA\n\nSample Output 4\n\n259240\n\n### Format: Read the inputs from stdin solve the problem and write the answer to stdout (do not directly test on the sample inputs). Enclose your code within delimiters as follows. Ensure that when the python program runs, it reads the inputs, runs the algorithm and writes output to STDOUT.\n```python\n# YOUR CODE HERE\n```\n\n",
+    "3a04e114499cd1b79ac06c53e1dc5948": "{\"code\":\"import sys\\n\\nMOD = 998244353\\n\\ndef solve():\\n    data = sys.stdin.read().split()\\n    if not data:\\n        return\\n    n, k = map(int, data[0:2])\\n    s = data[2]\\n\\n    mask = (1 << (k - 1)) - 1\\n    bad = [False] * (1 << k)\\n    for x in range(1 << k):\\n        rev = 0\\n        y = x\\n        for _ in range(k):\\n            rev = (rev << 1) | (y & 1)\\n            y >>= 1\\n        bad[x] = (x == rev)\\n\\n    dp = {0: 1}\\n    for i, ch in enumerate(s):\\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\\n        ndp = {}\\n        for state, count in dp.items():\\n            for bit in choices:\\n                joined = (state << 1) | bit\\n                if i + 1 >= k and bad[joined]:\\n                    continue\\n                new_state = joined if i + 1 < k else (joined & mask)\\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\\n        dp = ndp\\n        if not dp:\\n            break\\n    print(sum(dp.values()) % MOD)\\n\\nif __name__ == '__main__':\\n    solve()\\n\"}",
+    "e16f28fd26894a88c4efb6f2b462538b": "gAAAAABrGMDRei1LNjkDikVW6ejC7j9VwEK9BVO54LCjJAiF7Xvr_4SUnjIsO7ObYsnxtcpsRxJ6Nna_r1Ro2zDu-0US1s6hexoYADmecVnGlHrdusIugKhjuHjymGO9sceePCG8buOj5TvNrLdNo72o-gr9Ktk8QOa31hvWnzP2H9op1LJPnuNELtjBm2NwZrjy2ruRUt3Oe5NOD7yykdwCVbFXoCJTiQIyBdydAytWxSOoWE64lDSfQtpnmPc1Vts22K4wGIrQXafXMDZwAyfeslWGC4WParvKHQbPKN8VnFxORghgwXp6hUFDMIGxngc1NKJmzqlfyCF60U28X8FBtshKjan-cOGtoU0z-iVKx6RZcYiV1DR6wSMkkHOdXJqHA8Iw2roJZUneh_F7yR-UJdVWP-6kSzJxtI0T1mdBoGjy_BQ_DwZjilUccTxwt-4O5hEUWjCd20ga4EUSTO5_W7qBUVnsUOrQ33ZwrpHtssYl0GXD2l92ThYo7y5G9RCyQfEoMuUKgpMPINBCTf-zIgafXAc96JPPDYLL7rFBA7wnp95JgYTzYClEw15hIY1q-BYnWuKEPATsFldbbaZA0EuAZvsaDdOXnOIIRQL18AuWh-mWpUfwLBFQ0eb5micaPXov_amePLlFgj5n5XgP7Vj_jWeCBTu-RsBvLw_w5JI6GcyKsMX4dCDXlaeELyMewL-MhBsn3DwXzbakHrDfjhCHTc4QlBcax_5Hf-RudWwrUiO1CQxt56tKiok0TUJpdlQMq-5RCUuyDW_rTwvO9rTo7sWRimsul6Ztfzx_gJ7zODUre5CAFLD4LpmV8X66WmvZtiwlauxSKPnMWu3l5dDuRq8wrFxVy9ivb05i3-Iz5SajVWElIP9vq_8pCqcQBW4s2HrBUd0JjyKuA4i10SEvS3nDBL-n9aadnwocIGl55dfix_yEc41Ii6YZ6vkszlvVO1nexAvohHgYV0E8m8vlBnVTXZmdGVEul_yUbHeGmZNulKOFe5jCmhB-K29-AmbRrMja8nJ4TgVH3Fp0TZ3RdaNoyMWQ4LDhBFh18kAflC7ETf-WgCKBGJTlzGnhVHJiE9Tr5QNWk5NYEQLUtJDsvnlNFlnNNXzhTsXEPFKfmx6GnPWh5pqhB12DAQIC8Dd6ztlbUc6ze5ANJlncODV8NVZStVBaHLo-rIcv-sRCSMCzKZh0NfAwSyFvqTuesUdyJTEb6YqHp6RmmZ5YsV5VXvUmQFZ84_Io5_66aMU31_L3ZvRvM8PHDySzylcBnPIWV1CZaiNCuKt5PIwXKl60UwK0_qnmNNzDmXATmCCmZ1xLPRWpejihLuwloRiAfcR1AhM7Ge3wQsjQK7JJQ5hHuxr5jeY2qxkFqYQRDFXIU1JWkP20h8M-Cxb9k2_LydevW18Z7JvWt28KoZEiuLBL0avMItWZq9oL7HNIfFEKlp4PtjOG0YpRkV4WehG33yV77XbLXZ0dz7wzwc9mH78Jom2DCIivsCT1LgGbiH9nb_Z9lZRWD_3tKQvS71tXRmZRd-1UH6uuoo-j5PYUqdL45mXuykwjdOON2Uuj0GuTR0FpnJYv5gOZw8Bv_SuHz7zN4U9meUX0jfRN60tsUctV8WrtpUi7g37taxyDxrnl4Qe_2pWhrIPTLS-dVhdxkSjyxJB_RJRia77ysHGQ56QeJbK7BAR74SaiXh3qUPmb7wGUv8YyHHulYXLH5G-ghQzVSUMGcf0UmXM0eMKRA28gtlFP_u_r-TwCiyj3KFRsuw8IyjlHGvyIw0ZxAVWXBSMYI9LQoD87oNmgvz44xNI4_MRnh2Rrg3kaGyvbCAWzTr9usEQ6iO2c3Pk6JQeEtzH140f9QzczkkrurXbgvkoJ5a6_aENPuIllNn7AtCuDt9erURD_FLRoZT3lDLpH3cEG51t1tDw7TV-AXRSEcwV5JkZ8Ak0PFxK8xnrsEN0Zp2gRKvPea05Iosot5hpRJ4HsoTejVhqXJXUHkCJSuHIqB--IxvSKHBLjPN1sCGePHw2QqyeBNyOFp_4KgR4uO3XNo6Vmy76p7qj8_rTFM21MhHNfMCdTcqnjJtZi_EFQg9FzHdCNuYftaF6JFXIpBJmmSJDrU_Xle0RpaMFPwuoKnTXkN-nyBq8rhXYCY32rfuZA42Q9QOX2KUfCni53Lp45I9oUJjRBWIzHbbcPO_N4scny-QocRRRfimLKZWCFL2NLkHnDWn-XVEjxTjP8iStBWBbaxEADQOxfRVicVIJmkwBR7ecTsROOoQ0L2SejSgX_hX0xGqiCmjfK67ENXQQIk4N2yzDSY1y61TzToh18ik2ITefkwbS368ZswdsONAhJktsPAYqxCCiCDRrWEU1nB0xKqQF2WvyvA0qkm99aDydYd8XJxBepYz3e07C_CvFcH_Z2n3WpPFWDgCnp5Z9xSpYZp0_m_FgTcTswjYbpU0wjrPeL-IJisl5iCbGlKXe6n81EgHrYkL7-RT5WKZYVlZaAXzlOfGWZMFjEqvXPCaPJ9a1rZxEdGbv-v-EwmkkOM1sBGojVxkqAmTh2_OF_0cgCKF2EE2rQ9QR0xXVWxMwIJBHxduMcnPVOywlgT2Bkyk4zEJZp6cPQTKRgDMBr0sD-p7aSGQqpkakLjssbAdM_eOlwSvCaev38W_WdoY6KtYwwF0WEi0lyk3hYa2eTJn9bbM0E8x_Za_HEjnYYSm_MOTzaj91RkB7UwlvXAjGY4M1cLtgJ4JrWfTXLR_PLqOADV_pbjLbgCnUWdE1Kd_NsWOQ90Lm3PZH_G_-cpcxCHj863nSowMXjw-5QkSVV5B7xirVZN3aEWS9B_6nX_pG1dpVWm0MLq-SdVitxOQT2rQIriI400jf-KDLhIXB5__6t7UpobWexo7kwm6bC0y-7ja7XUTDhmSPqbvE20E8UD1sZKadw1nUXlgJod8ESDUJ0prd0H9VZoIjesU1Fc2v6V8kNY-A5-cIRLR2gQD8Alq6JZ5o3MYHjG4bGEX9uiFRUVzLmEeeSF4z-shqra2NrCOx7mZWCxytrplMcjypGHLA0ZPsHv6g6gcUqKTKDJLCEOwHJerlD4Dpgdm8huBBiGbvb7A_nyB7lOVBr4sW1cQ_cncA-f9aKKiCXK6T4ah0ezCrPGwKp5BM2WC6VmbtZP5yW_6RarNbH2FjkSZJqdPLxDVKaaCR-im2Ca1Exp1XcgG9dSRvqIpu9UVF_uxheWg6tpv25v82VldxIGrlh8C3jlEFDGFUTg1Y4IucTD1Y0_rFj15nr3r4u2CbrL-mVbaYni0TuyrlArpIdB4I1kYzOb-zZHdHx2hzt7NQZL2J29Rzy1jJtW2V5bOd4KtQQvIT-S6IM2H6lHFTRi6QzhbeXAvCXVmQzuOWYJCfDszooR4crN5nC9Y55DhgSlcBC0W09jZWiM_E1C5GFX1V4KgFGJArQrs9cophjTTLtAZUkgqguQX-hL4Abr5Fj86fALjX7_8OvaR5BeAknTNwyrtQ8Ry72aH7hfkGPsPBhmP1WP-yBguYcgte2jczxVXiwfXfZ7r1NWIZd62BKyNUOgk0lmmNQVPE7GBKBlSasuDQ0jbnRdQHk4CzKW50uNGgjqH2Y4ozqrlq0fiu7_1KllpH2AFKvGYm8pUj0lki19i8t9ybb2ZiqzkAofIF5oW2nt-ZFLU4ugFzKgKWqziUG_oE335I2mYqoHrNRQKE1bUfXQ1_iwIsVvXVa7iO9wnZorqE5DJewGu6jHKUkmVbr3fapZjdMVzZ5Bt5k94yiJTUi4VqxPmD4WLTLbvqAabNHUNL6BLWfxQlFxfeSYND2DqXsVr8YnKU1mnG7crvByfU1Von-gS49abtdYZlij4xPEBYbCjXxphs9snTIQ5XMcUBHL9-dXtlVpW2RI9tcqj4MwHQw32Id2fxGo1zz8OcxVl0jhKDxblszSdyGMkIS9kQbkXnKQCvwxQ8b-V-8yj595P5fDzbSCgHIeiZwPKTyB3Aaa0JpD9_SG6wmsg7Ob9711dze1w4i7HS0UEwYbV4SgnCW5x3DDkvm1Z7TUFsT6aGXp3XKGQGBTZxDoRSCwEoBNDiV67CRmO75eIyxT9kIbqNRu5iha6-UOCh8OysUS-GVyCJ6m8do7oO29WwoTDEVm1nwP4lzgL6Ww4vmUn0YNkHBOLBib9wPFGGI7ZzVmnEJxETeHlgly5BXDb3YZ5D4AZsuMUJMJMparLsjhbmYbgBdwese4U9Qc2tOPeCbqYw0l4ry4iotH1EAI5qLjaCDgrWA0vK8U2Thveq8QkyQgFM0UNBo8LMpgoabIXrd_orHedKY7p9pytTTvPMBjgW5burROcPEF2_brSBCJkNsECs1sv07BPOLeZ5tBppruHnZe-2CVT-_MyOXZ3zF3wUO696qoOuXWI5Fwr7MDO2LsCW4yF-FUhsD4uNReRICyiRFF6HY1nbZuoDNKRRGzWb6BWf00rrtQ_KfJOpuzVYROttSaMruP1aF47MhujtjvRSN7fE1Sq9yMxmLr-NNirNe8CbaQiv2PJ-yFcDCmd3BgyTyKlZDRan1sY0qgWujvms6U677saGXhzyRmO21OwRsm6MeI2WBXmCJnBzHdD5sNoV3f7_DKhoegkg_klqvmxF_UUN-TGU1oNUK94k1JdqbOQf0fZiFvZhDiH9HG8reEc7kBa4JNUseXdiXrFSzG3Zv-u7_Xr9Pnlp9D7kgTfJ_VyItAVamt3Bm66xECipJP0oHorGZmz88aBYOdjjmAa84GvyJ0pnj5aVF8yxaRaTh1IvgsLE64uAy5LalH0r2HXDmtOyqj2yAyzEa6AfuCF6prozwIjYvYjPZT1_48irWuPl0sJDq-otq8sVAUzglIlhLbQMMnUOdQWB3ZTkH4t3W8R-Q1z3uk3zIMNjiC0n-6tlo7TSkVgXXJqGONTuykBf7ZcUw6hAwQRmgzTX_5ahwCm-2ZTeKPafkfIB05sdgWrSqE_1xcJqgAprDrxooVPROfUgkdIfvVPTimSHtCt5ep573JRaQVOYb3H3BUDa5ErYJbEP0Xtlvko2ZYL8DnhEBhZMc2dgdwW1h_bRtJ-w3W96CCd00FPrs1c9YEXX7znb6MW92Lx1ZGkn3djP3xbRcMsP4fvF4UiL-JpiEZkwDYvTgqQIs46RrPtly0uSk-3n4BHdlY74Q2AbAT2RinJLC6doL2k5Ly4J7ZsM8mf8ZwpcyDz-c78xauU2vXcP1poHOc6DmrmFUJRl8_N5gyBO-X_4ZdVnD8q2vepOahrdCsCB3J2NO6xivloiRMRAV18AAHdL2IHsr0oSXf2UTEiXaGnDQuRukurfVwgOQ0nSg74hxL5VpeMFsW1rNk9spcvesadYCIdCCRkjgVndbcoRQIXqhLNz0hFinXBgrCuB_y5ds_cMU7FgTQyU7Z48aSxOpi_c-Si4kkICt2PsU5vacjONFZBYRKvunwTiNnbjUEkyoJO0Gc2jjk3P9HzDpOCBu_4-bzPFxwCLpqw5NXheaAEkdp7yBM9zYyq87tVRLZI_Y2BGdDFcPlEm4j8RJSQCTj51LDbb_mK7Oknf0h8k6GcdzAZjVd-eJr4ratsnjHWy7jbAAzUS7_JZWNC_jWJdj6e7VgmLJUIvGU21ouBcgX1mBngX-exYK6pbvkNRFk421nN-VFdrsaOfMm525W2J2XesM_20Je7SaI48o-1Tse1G6f2TlJ3twI6CScLnptFgD5L1clANbG_la0UrWC5-uWz1PJZ5C9tvX_FxV6rVY1zXApPLldqnbShREbsUNjv3M86iKRede_aIzMjJyXyYAC4418fT46RAfG9abgWS3DFPWOnP0ZHV0lQcbj8GrrTRd5OVJvyWVZwUEhdTTHzViDaqCjAHxpGyLk-NE_AEWOsT4VeGYMWorGKGTc2lzUxJk0SSomrfPZtlZPyzMEgHLsCdiH_h8Q32Mnrbhm7SfVoX67u9V7Hw-r_uxBx8lod-_bt_DHnP_9V1uPh-hoyGwOhtGw3oRFfwS-7QoGWgwn72ur0pWNxOX3yKA-f0bcoNHpi1hWRaVg8UhIeL49iiDrgmFmSpM7QJ50TdJlW29-kwVH-_13N5tdbYWMQeKzr7PdQyt1B7kYRHxRzh3b1yH39lxHz7lu29Mpd8tjvtpGBfQNdBL4vkY6IY1qryh-IURzCcos9_WeTkjW9NCn6Kbue9jTKlckQGER4zac5kFwSDqoAnPekQdG_Ol6daPdozbz07vTAiMNYCW1hJ0C-l9FCeN4yRS3DOxbR4a38YZhYBlCuJ1OIZwyiq-l40m4y1qY2W1a6BB3a1W3kYxep52zybap1Mc5v9E_3h5b8ognwHXTCWvJa0kFYcjevkUiL65mBZ4QEF5BZSRx9yGhvfLCwOT76r09r9yjc5nnk5RNxTh1lMNZEQrc7AxuLGr20S222DnL08HvbIy2wx2iejasgvlVHiLIFP9R6WHHlWLWMhDcbNb_LqitvIRSTCIltvp1Je5q8RjTc9azjmwqt0mUZHGj367g999SDSwHzJKFD5tTXUAkyr_EgAxUeMDb7urCRGS276D0DU0mnbkAoFrl71YpWrpet82ukR114uFNYFSiq190ExPzp1fDPc18hex0UKDr2H8MMT1ck9u5Shr_HHXq7oNYNUmziqOLjAKnNh6hByJjDAtBT0k2ju-Z84S2iKUlBjiyqLxB9ordIHzRtIbUdtP_HDgZzbX7MQ7HRB4qDqLdUhg6Pnyb7r1GBFEbkoUYKNnSKNt_XQ1N_9ZsGlPYIEJQo9DRx2-b6ZtCZQ8ctpiTIXM_7fCkxk3UovynqqZv2pRh-RUPJfx86ib1XbBhC4naIRigY7pxS5CgZlcqD_CtJJtEpVdIkau6BAluALktts4INgHOO693FWB92BoJ4fEXJKVel_eKdWmABaM1OPwhVQ2JqpAk_xM-pQD9BPgFscy15Oxd1w3WarGiiJEecdk0GSs6z99p7VxjvhIF5_haGe9QrxuEBeuK4ma1ei2wYBohy1b5amYLGMWeFKdXsIQEzFFv6Mrr8NtWh6yiM19b20xiX6iIsTYE4vMADXmCKWUi8LjGvFKUDKNTT7r5qiX3zNeDwRxa8ELWVG1SLE140TcXGWZn5SnGpmm0z1rAAah_ZjclF1_dgOwmwT6gXoZUObJ2b1h39cQ0ClJRA1Jli_N4am3Sg1p6TbSkIYR6PfJ-rKna87EspFmdmCZ-B-ZQXdx2ZZ95vT2xAi1m8n5YS0AUGQyQUyvbNuWePY7VV4dPznf0GK0QgRcpB6lGTMs2xki1TUGJoocDdAHHmK-CJRX_PLd7uc1D4h_uKbQePicOZlTmQSQuMvQsdNnuMJC2YhNBk0HAejU4HVV7Ssxl571ML-a8o6jtyYHRjLK5cgXyhCA7CBFrY1_x7qOjal83tSuO4vwkLXgsUZg-HWsYP7uz7sEfH6On8wOvztJQeTCMatlkgpbbhMDvcAn2Rj3Yw0NQSDtdKcp_G9WvZ9Z0j1EP9xmvmowlIYi7vBhEavDtbwfuYzz8f1GmzSQG6AFmgZ3Y3x8vdEd6fOhqPBgHM4vpf4IB6qEbktqUOKUYnL5raJgOqCrUS12Rf2Bk9mFbQk3ZriXWZbX8Oo9Uxbw8-Kp9iJgIfdbHdZRhA4ZA3iqlgdIVGEkkI1PghaVZiMB4IVOthBBIo8qiFGxCC1Ovv38bKYMtA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ",
+    "1952de1f65d8714d963fdc0d44a7e5c8": "import sys\n\nMOD = 998244353\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n, k = map(int, data[0:2])\n    s = data[2]\n\n    mask = (1 << (k - 1)) - 1\n    bad = [False] * (1 << k)\n    for x in range(1 << k):\n        rev = 0\n        y = x\n        for _ in range(k):\n            rev = (rev << 1) | (y & 1)\n            y >>= 1\n        bad[x] = (x == rev)\n\n    dp = {0: 1}\n    for i, ch in enumerate(s):\n        choices = (0, 1) if ch == '?' else ((0 if ch == 'A' else 1),)\n        ndp = {}\n        for state, count in dp.items():\n            for bit in choices:\n                joined = (state << 1) | bit\n                if i + 1 >= k and bad[joined]:\n                    continue\n                new_state = joined if i + 1 < k else (joined & mask)\n                ndp[new_state] = (ndp.get(new_state, 0) + count) % MOD\n        dp = ndp\n        if not dp:\n            break\n    print(sum(dp.values()) % MOD)\n\nif __name__ == '__main__':\n    solve()\n",
+    "ce0ede5c07bac210489a18252798a772": "reasoning-details://[{\"type\": \"reasoning.encrypted\", \"data\": \"gAAAAABrGMDRei1LNjkDikVW6ejC7j9VwEK9BVO54LCjJAiF7Xvr_4SUnjIsO7ObYsnxtcpsRxJ6Nna_r1Ro2zDu-0US1s6hexoYADmecVnGlHrdusIugKhjuHjymGO9sceePCG8buOj5TvNrLdNo72o-gr9Ktk8QOa31hvWnzP2H9op1LJPnuNELtjBm2NwZrjy2ruRUt3Oe5NOD7yykdwCVbFXoCJTiQIyBdydAytWxSOoWE64lDSfQtpnmPc1Vts22K4wGIrQXafXMDZwAyfeslWGC4WParvKHQbPKN8VnFxORghgwXp6hUFDMIGxngc1NKJmzqlfyCF60U28X8FBtshKjan-cOGtoU0z-iVKx6RZcYiV1DR6wSMkkHOdXJqHA8Iw2roJZUneh_F7yR-UJdVWP-6kSzJxtI0T1mdBoGjy_BQ_DwZjilUccTxwt-4O5hEUWjCd20ga4EUSTO5_W7qBUVnsUOrQ33ZwrpHtssYl0GXD2l92ThYo7y5G9RCyQfEoMuUKgpMPINBCTf-zIgafXAc96JPPDYLL7rFBA7wnp95JgYTzYClEw15hIY1q-BYnWuKEPATsFldbbaZA0EuAZvsaDdOXnOIIRQL18AuWh-mWpUfwLBFQ0eb5micaPXov_amePLlFgj5n5XgP7Vj_jWeCBTu-RsBvLw_w5JI6GcyKsMX4dCDXlaeELyMewL-MhBsn3DwXzbakHrDfjhCHTc4QlBcax_5Hf-RudWwrUiO1CQxt56tKiok0TUJpdlQMq-5RCUuyDW_rTwvO9rTo7sWRimsul6Ztfzx_gJ7zODUre5CAFLD4LpmV8X66WmvZtiwlauxSKPnMWu3l5dDuRq8wrFxVy9ivb05i3-Iz5SajVWElIP9vq_8pCqcQBW4s2HrBUd0JjyKuA4i10SEvS3nDBL-n9aadnwocIGl55dfix_yEc41Ii6YZ6vkszlvVO1nexAvohHgYV0E8m8vlBnVTXZmdGVEul_yUbHeGmZNulKOFe5jCmhB-K29-AmbRrMja8nJ4TgVH3Fp0TZ3RdaNoyMWQ4LDhBFh18kAflC7ETf-WgCKBGJTlzGnhVHJiE9Tr5QNWk5NYEQLUtJDsvnlNFlnNNXzhTsXEPFKfmx6GnPWh5pqhB12DAQIC8Dd6ztlbUc6ze5ANJlncODV8NVZStVBaHLo-rIcv-sRCSMCzKZh0NfAwSyFvqTuesUdyJTEb6YqHp6RmmZ5YsV5VXvUmQFZ84_Io5_66aMU31_L3ZvRvM8PHDySzylcBnPIWV1CZaiNCuKt5PIwXKl60UwK0_qnmNNzDmXATmCCmZ1xLPRWpejihLuwloRiAfcR1AhM7Ge3wQsjQK7JJQ5hHuxr5jeY2qxkFqYQRDFXIU1JWkP20h8M-Cxb9k2_LydevW18Z7JvWt28KoZEiuLBL0avMItWZq9oL7HNIfFEKlp4PtjOG0YpRkV4WehG33yV77XbLXZ0dz7wzwc9mH78Jom2DCIivsCT1LgGbiH9nb_Z9lZRWD_3tKQvS71tXRmZRd-1UH6uuoo-j5PYUqdL45mXuykwjdOON2Uuj0GuTR0FpnJYv5gOZw8Bv_SuHz7zN4U9meUX0jfRN60tsUctV8WrtpUi7g37taxyDxrnl4Qe_2pWhrIPTLS-dVhdxkSjyxJB_RJRia77ysHGQ56QeJbK7BAR74SaiXh3qUPmb7wGUv8YyHHulYXLH5G-ghQzVSUMGcf0UmXM0eMKRA28gtlFP_u_r-TwCiyj3KFRsuw8IyjlHGvyIw0ZxAVWXBSMYI9LQoD87oNmgvz44xNI4_MRnh2Rrg3kaGyvbCAWzTr9usEQ6iO2c3Pk6JQeEtzH140f9QzczkkrurXbgvkoJ5a6_aENPuIllNn7AtCuDt9erURD_FLRoZT3lDLpH3cEG51t1tDw7TV-AXRSEcwV5JkZ8Ak0PFxK8xnrsEN0Zp2gRKvPea05Iosot5hpRJ4HsoTejVhqXJXUHkCJSuHIqB--IxvSKHBLjPN1sCGePHw2QqyeBNyOFp_4KgR4uO3XNo6Vmy76p7qj8_rTFM21MhHNfMCdTcqnjJtZi_EFQg9FzHdCNuYftaF6JFXIpBJmmSJDrU_Xle0RpaMFPwuoKnTXkN-nyBq8rhXYCY32rfuZA42Q9QOX2KUfCni53Lp45I9oUJjRBWIzHbbcPO_N4scny-QocRRRfimLKZWCFL2NLkHnDWn-XVEjxTjP8iStBWBbaxEADQOxfRVicVIJmkwBR7ecTsROOoQ0L2SejSgX_hX0xGqiCmjfK67ENXQQIk4N2yzDSY1y61TzToh18ik2ITefkwbS368ZswdsONAhJktsPAYqxCCiCDRrWEU1nB0xKqQF2WvyvA0qkm99aDydYd8XJxBepYz3e07C_CvFcH_Z2n3WpPFWDgCnp5Z9xSpYZp0_m_FgTcTswjYbpU0wjrPeL-IJisl5iCbGlKXe6n81EgHrYkL7-RT5WKZYVlZaAXzlOfGWZMFjEqvXPCaPJ9a1rZxEdGbv-v-EwmkkOM1sBGojVxkqAmTh2_OF_0cgCKF2EE2rQ9QR0xXVWxMwIJBHxduMcnPVOywlgT2Bkyk4zEJZp6cPQTKRgDMBr0sD-p7aSGQqpkakLjssbAdM_eOlwSvCaev38W_WdoY6KtYwwF0WEi0lyk3hYa2eTJn9bbM0E8x_Za_HEjnYYSm_MOTzaj91RkB7UwlvXAjGY4M1cLtgJ4JrWfTXLR_PLqOADV_pbjLbgCnUWdE1Kd_NsWOQ90Lm3PZH_G_-cpcxCHj863nSowMXjw-5QkSVV5B7xirVZN3aEWS9B_6nX_pG1dpVWm0MLq-SdVitxOQT2rQIriI400jf-KDLhIXB5__6t7UpobWexo7kwm6bC0y-7ja7XUTDhmSPqbvE20E8UD1sZKadw1nUXlgJod8ESDUJ0prd0H9VZoIjesU1Fc2v6V8kNY-A5-cIRLR2gQD8Alq6JZ5o3MYHjG4bGEX9uiFRUVzLmEeeSF4z-shqra2NrCOx7mZWCxytrplMcjypGHLA0ZPsHv6g6gcUqKTKDJLCEOwHJerlD4Dpgdm8huBBiGbvb7A_nyB7lOVBr4sW1cQ_cncA-f9aKKiCXK6T4ah0ezCrPGwKp5BM2WC6VmbtZP5yW_6RarNbH2FjkSZJqdPLxDVKaaCR-im2Ca1Exp1XcgG9dSRvqIpu9UVF_uxheWg6tpv25v82VldxIGrlh8C3jlEFDGFUTg1Y4IucTD1Y0_rFj15nr3r4u2CbrL-mVbaYni0TuyrlArpIdB4I1kYzOb-zZHdHx2hzt7NQZL2J29Rzy1jJtW2V5bOd4KtQQvIT-S6IM2H6lHFTRi6QzhbeXAvCXVmQzuOWYJCfDszooR4crN5nC9Y55DhgSlcBC0W09jZWiM_E1C5GFX1V4KgFGJArQrs9cophjTTLtAZUkgqguQX-hL4Abr5Fj86fALjX7_8OvaR5BeAknTNwyrtQ8Ry72aH7hfkGPsPBhmP1WP-yBguYcgte2jczxVXiwfXfZ7r1NWIZd62BKyNUOgk0lmmNQVPE7GBKBlSasuDQ0jbnRdQHk4CzKW50uNGgjqH2Y4ozqrlq0fiu7_1KllpH2AFKvGYm8pUj0lki19i8t9ybb2ZiqzkAofIF5oW2nt-ZFLU4ugFzKgKWqziUG_oE335I2mYqoHrNRQKE1bUfXQ1_iwIsVvXVa7iO9wnZorqE5DJewGu6jHKUkmVbr3fapZjdMVzZ5Bt5k94yiJTUi4VqxPmD4WLTLbvqAabNHUNL6BLWfxQlFxfeSYND2DqXsVr8YnKU1mnG7crvByfU1Von-gS49abtdYZlij4xPEBYbCjXxphs9snTIQ5XMcUBHL9-dXtlVpW2RI9tcqj4MwHQw32Id2fxGo1zz8OcxVl0jhKDxblszSdyGMkIS9kQbkXnKQCvwxQ8b-V-8yj595P5fDzbSCgHIeiZwPKTyB3Aaa0JpD9_SG6wmsg7Ob9711dze1w4i7HS0UEwYbV4SgnCW5x3DDkvm1Z7TUFsT6aGXp3XKGQGBTZxDoRSCwEoBNDiV67CRmO75eIyxT9kIbqNRu5iha6-UOCh8OysUS-GVyCJ6m8do7oO29WwoTDEVm1nwP4lzgL6Ww4vmUn0YNkHBOLBib9wPFGGI7ZzVmnEJxETeHlgly5BXDb3YZ5D4AZsuMUJMJMparLsjhbmYbgBdwese4U9Qc2tOPeCbqYw0l4ry4iotH1EAI5qLjaCDgrWA0vK8U2Thveq8QkyQgFM0UNBo8LMpgoabIXrd_orHedKY7p9pytTTvPMBjgW5burROcPEF2_brSBCJkNsECs1sv07BPOLeZ5tBppruHnZe-2CVT-_MyOXZ3zF3wUO696qoOuXWI5Fwr7MDO2LsCW4yF-FUhsD4uNReRICyiRFF6HY1nbZuoDNKRRGzWb6BWf00rrtQ_KfJOpuzVYROttSaMruP1aF47MhujtjvRSN7fE1Sq9yMxmLr-NNirNe8CbaQiv2PJ-yFcDCmd3BgyTyKlZDRan1sY0qgWujvms6U677saGXhzyRmO21OwRsm6MeI2WBXmCJnBzHdD5sNoV3f7_DKhoegkg_klqvmxF_UUN-TGU1oNUK94k1JdqbOQf0fZiFvZhDiH9HG8reEc7kBa4JNUseXdiXrFSzG3Zv-u7_Xr9Pnlp9D7kgTfJ_VyItAVamt3Bm66xECipJP0oHorGZmz88aBYOdjjmAa84GvyJ0pnj5aVF8yxaRaTh1IvgsLE64uAy5LalH0r2HXDmtOyqj2yAyzEa6AfuCF6prozwIjYvYjPZT1_48irWuPl0sJDq-otq8sVAUzglIlhLbQMMnUOdQWB3ZTkH4t3W8R-Q1z3uk3zIMNjiC0n-6tlo7TSkVgXXJqGONTuykBf7ZcUw6hAwQRmgzTX_5ahwCm-2ZTeKPafkfIB05sdgWrSqE_1xcJqgAprDrxooVPROfUgkdIfvVPTimSHtCt5ep573JRaQVOYb3H3BUDa5ErYJbEP0Xtlvko2ZYL8DnhEBhZMc2dgdwW1h_bRtJ-w3W96CCd00FPrs1c9YEXX7znb6MW92Lx1ZGkn3djP3xbRcMsP4fvF4UiL-JpiEZkwDYvTgqQIs46RrPtly0uSk-3n4BHdlY74Q2AbAT2RinJLC6doL2k5Ly4J7ZsM8mf8ZwpcyDz-c78xauU2vXcP1poHOc6DmrmFUJRl8_N5gyBO-X_4ZdVnD8q2vepOahrdCsCB3J2NO6xivloiRMRAV18AAHdL2IHsr0oSXf2UTEiXaGnDQuRukurfVwgOQ0nSg74hxL5VpeMFsW1rNk9spcvesadYCIdCCRkjgVndbcoRQIXqhLNz0hFinXBgrCuB_y5ds_cMU7FgTQyU7Z48aSxOpi_c-Si4kkICt2PsU5vacjONFZBYRKvunwTiNnbjUEkyoJO0Gc2jjk3P9HzDpOCBu_4-bzPFxwCLpqw5NXheaAEkdp7yBM9zYyq87tVRLZI_Y2BGdDFcPlEm4j8RJSQCTj51LDbb_mK7Oknf0h8k6GcdzAZjVd-eJr4ratsnjHWy7jbAAzUS7_JZWNC_jWJdj6e7VgmLJUIvGU21ouBcgX1mBngX-exYK6pbvkNRFk421nN-VFdrsaOfMm525W2J2XesM_20Je7SaI48o-1Tse1G6f2TlJ3twI6CScLnptFgD5L1clANbG_la0UrWC5-uWz1PJZ5C9tvX_FxV6rVY1zXApPLldqnbShREbsUNjv3M86iKRede_aIzMjJyXyYAC4418fT46RAfG9abgWS3DFPWOnP0ZHV0lQcbj8GrrTRd5OVJvyWVZwUEhdTTHzViDaqCjAHxpGyLk-NE_AEWOsT4VeGYMWorGKGTc2lzUxJk0SSomrfPZtlZPyzMEgHLsCdiH_h8Q32Mnrbhm7SfVoX67u9V7Hw-r_uxBx8lod-_bt_DHnP_9V1uPh-hoyGwOhtGw3oRFfwS-7QoGWgwn72ur0pWNxOX3yKA-f0bcoNHpi1hWRaVg8UhIeL49iiDrgmFmSpM7QJ50TdJlW29-kwVH-_13N5tdbYWMQeKzr7PdQyt1B7kYRHxRzh3b1yH39lxHz7lu29Mpd8tjvtpGBfQNdBL4vkY6IY1qryh-IURzCcos9_WeTkjW9NCn6Kbue9jTKlckQGER4zac5kFwSDqoAnPekQdG_Ol6daPdozbz07vTAiMNYCW1hJ0C-l9FCeN4yRS3DOxbR4a38YZhYBlCuJ1OIZwyiq-l40m4y1qY2W1a6BB3a1W3kYxep52zybap1Mc5v9E_3h5b8ognwHXTCWvJa0kFYcjevkUiL65mBZ4QEF5BZSRx9yGhvfLCwOT76r09r9yjc5nnk5RNxTh1lMNZEQrc7AxuLGr20S222DnL08HvbIy2wx2iejasgvlVHiLIFP9R6WHHlWLWMhDcbNb_LqitvIRSTCIltvp1Je5q8RjTc9azjmwqt0mUZHGj367g999SDSwHzJKFD5tTXUAkyr_EgAxUeMDb7urCRGS276D0DU0mnbkAoFrl71YpWrpet82ukR114uFNYFSiq190ExPzp1fDPc18hex0UKDr2H8MMT1ck9u5Shr_HHXq7oNYNUmziqOLjAKnNh6hByJjDAtBT0k2ju-Z84S2iKUlBjiyqLxB9ordIHzRtIbUdtP_HDgZzbX7MQ7HRB4qDqLdUhg6Pnyb7r1GBFEbkoUYKNnSKNt_XQ1N_9ZsGlPYIEJQo9DRx2-b6ZtCZQ8ctpiTIXM_7fCkxk3UovynqqZv2pRh-RUPJfx86ib1XbBhC4naIRigY7pxS5CgZlcqD_CtJJtEpVdIkau6BAluALktts4INgHOO693FWB92BoJ4fEXJKVel_eKdWmABaM1OPwhVQ2JqpAk_xM-pQD9BPgFscy15Oxd1w3WarGiiJEecdk0GSs6z99p7VxjvhIF5_haGe9QrxuEBeuK4ma1ei2wYBohy1b5amYLGMWeFKdXsIQEzFFv6Mrr8NtWh6yiM19b20xiX6iIsTYE4vMADXmCKWUi8LjGvFKUDKNTT7r5qiX3zNeDwRxa8ELWVG1SLE140TcXGWZn5SnGpmm0z1rAAah_ZjclF1_dgOwmwT6gXoZUObJ2b1h39cQ0ClJRA1Jli_N4am3Sg1p6TbSkIYR6PfJ-rKna87EspFmdmCZ-B-ZQXdx2ZZ95vT2xAi1m8n5YS0AUGQyQUyvbNuWePY7VV4dPznf0GK0QgRcpB6lGTMs2xki1TUGJoocDdAHHmK-CJRX_PLd7uc1D4h_uKbQePicOZlTmQSQuMvQsdNnuMJC2YhNBk0HAejU4HVV7Ssxl571ML-a8o6jtyYHRjLK5cgXyhCA7CBFrY1_x7qOjal83tSuO4vwkLXgsUZg-HWsYP7uz7sEfH6On8wOvztJQeTCMatlkgpbbhMDvcAn2Rj3Yw0NQSDtdKcp_G9WvZ9Z0j1EP9xmvmowlIYi7vBhEavDtbwfuYzz8f1GmzSQG6AFmgZ3Y3x8vdEd6fOhqPBgHM4vpf4IB6qEbktqUOKUYnL5raJgOqCrUS12Rf2Bk9mFbQk3ZriXWZbX8Oo9Uxbw8-Kp9iJgIfdbHdZRhA4ZA3iqlgdIVGEkkI1PghaVZiMB4IVOthBBIo8qiFGxCC1Ovv38bKYMtA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjYtbHVuYS0yMDI2MDcwOXxvcGVuYWkifQ\", \"format\": \"openai-responses-v1\", \"id\": \"rs_081db2242a18d0b9016b18c0cc23a487d1ad71a4da4a166a3b\", \"index\": 0}]"
+  },
+  "events_data": null,
+  "limit": null,
+  "turn_count": 1,
+  "token_limit": null,
+  "token_limit_type": null,
+  "token_limit_usage": null,
+  "message_limit": null,
+  "time_limit": null
+}

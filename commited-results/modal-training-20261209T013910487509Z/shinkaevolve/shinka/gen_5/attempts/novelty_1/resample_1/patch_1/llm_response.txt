@@ -1,0 +1,40 @@
+<NAME>
+check_contract_boundaries
+</NAME>
+
+<DESCRIPTION>
+The parent reaches submission on many failed tasks, and the archive’s separate patch reviewer often returned OK on patches that still failed. The traces do not identify the root causes, but they suggest a useful experiment: check the contract while choosing the fix, when the solver can still inspect callers, compare nearby behavior, or reject an invalid algorithm. For SWE, the prompt asks for one concrete compatibility check drawn from a neighboring implementation or public call path. For LCB, it distinguishes validating a mathematical reduction from checking whether its implementation fits the input bounds. The mutation also preserves the end of command output, where test summaries and tracebacks often appear. It adds no model calls or submission gates.
+</DESCRIPTION>
+
+<DIFF>
+<<<<<<< SEARCH
+  const tools = [
+    tool('bash', 'Execute a command in the task working directory.', schema({ command: string }),
+      args => api.exec(args.command, 180)),
+=======
+  const commandOutput = (value, limit) => {
+    const text = String(value ?? '');
+    if (text.length <= limit) return text;
+    const head = Math.floor(limit / 3);
+    return text.slice(0, head) + '\n[... omitted ...]\n' + text.slice(-(limit - head - 32));
+  };
+  const tools = [
+    tool('bash', 'Execute a command in the task working directory. For tests, prefer a focused selection. Long output keeps both its beginning and end.', schema({ command: string }),
+      async args => {
+        const result = await api.exec(args.command, 180);
+        const stdout = String(result.stdout ?? '');
+        const stderr = String(result.stderr ?? '');
+        const stderrBudget = Math.min(stderr.length, Math.max(5000, 19000 - stdout.length));
+        return `Exit code: ${result.returncode}\nSTDOUT:\n${commandOutput(stdout, 19000 - stderrBudget)}\nSTDERR:\n${commandOutput(stderr, stderrBudget)}`;
+      }),
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+${task.kind === 'lcb' ? 'Submit complete Python code with submit(code).' : 'Modify the repository and call submit() to submit its current state.'}` },
+=======
+${task.kind === 'lcb' ? `Submit complete Python code with submit(code), matching the required signature or stdin/stdout format.
+For a non-obvious reduction, identify the direction most likely to fail: can a reduced solution be converted back to a legal original solution, and can the reduction miss or double-count original solutions? Pick a small counterexample candidate that distinguishes the proposed rule from the literal statement. If practical, compare against a direct tiny-instance oracle; for non-unique outputs, check the required properties rather than equality to a sample.
+Separately estimate the work and memory on a legal input that actually maximizes the expensive loop or state space. Do not mistake a fast sample or an early exit for a worst-case bound. If the bound or reduction fails, revisit it rather than polishing the implementation.` : `Modify the repository and call submit() to submit its current state.
+Before editing, identify both what the issue asks to change and one nearby behavior the fix must preserve. Use a public caller, a sibling implementation, or an existing test to decide whether the change belongs in a shared helper or only in one caller. Check the concrete observable contract: return value, exception, warning, output, or side effect.
+When practical, check the reported case and one contrasting case that would fail if the patch were too broad. If the test runner is blocked, use a narrower check or trace both cases through the actual callers. Before submitting, inspect the diff and confirm it changes the intended path without changing unrelated defaults or public behavior.`}` },
+>>>>>>> REPLACE
+</DIFF>
