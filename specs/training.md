@@ -32,8 +32,8 @@ Status: round 2 planned (§0), not launched · Code: `src/evolution.py`, `script
 
 ### 0.1 SWE-only round (Astra proposer, 25 SWE tasks, 10 proposals)
 
-`commited-results/modal-training-20261208T053056978591Z/` holds all five setups. Its
-`status.json` says `running` but is stale: all ten proposals finished for every setup.
+The [SWE-only results archive](../commited-results/modal-training-20261208T053056978591Z/README.md)
+holds the final harnesses and scores for all five setups.
 
 | Setup | Seed score in that run | Winner |
 |---|---:|---:|

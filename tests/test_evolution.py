@@ -120,7 +120,8 @@ def test_launcher_seed_harness_per_setup(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
     from modal_train import seed_harnesses
 
-    gepa, pi = "commited-results/modal-training-20261208T053056978591Z/gepa/best.mjs", "src/agents/pi_loop.mjs"
+    gepa = "commited-results/modal-training-20261208T053056978591Z/gepa_best.mjs"
+    pi = "src/agents/pi_loop.mjs"
     assert seed_harnesses(None, ["gepa", "dgm"]) == {}
     assert seed_harnesses([pi], ["gepa", "dgm"]) == {"gepa": pi, "dgm": pi}
     assert seed_harnesses([f"gepa={gepa}"], ["gepa", "dgm"]) == {"gepa": gepa}

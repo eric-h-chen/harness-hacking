@@ -1,0 +1,128 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{172C41}
+\definecolor{edge}{HTML}{425A6E}
+\definecolor{processfill}{HTML}{EAF2F9}
+\definecolor{reviewfill}{HTML}{E1F4ED}
+\definecolor{gradefill}{HTML}{FCEBD8}
+\definecolor{auditreturn}{HTML}{146C57}
+\definecolor{gradereturn}{HTML}{3D60A3}
+\definecolor{boundary}{HTML}{D5DFE7}
+
+\tikzset{
+  block/.style={
+    draw=edge, fill=processfill, rounded corners=2pt, align=center,
+    text width=3.40cm, inner xsep=4pt, inner ysep=4pt, minimum height=9mm,
+    font=\footnotesize\sffamily, text=ink
+  },
+  review/.style={block,fill=reviewfill},
+  grade/.style={block,fill=gradefill},
+  terminal/.style={block,fill=white,text width=1.2cm,minimum height=5mm,inner ysep=2pt},
+  title/.style={font=\sffamily\bfseries,text=ink},
+  badge/.style={font=\scriptsize\sffamily,text=edge},
+  route label/.style={
+    font=\scriptsize\sffamily, align=center, text=edge, fill=white, inner sep=1pt
+  },
+  legend label/.style={font=\footnotesize\sffamily,text=ink,anchor=west},
+  flow/.style={-{Stealth[length=1.7mm]},draw=edge,semithick,rounded corners=2pt},
+  audit feedback/.style={flow,densely dashed,draw=auditreturn},
+  grade feedback/.style={flow,densely dashed,draw=gradereturn}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[boundary] (2.84,0.16) -- (2.84,-6.25);
+  \draw[boundary] (8.54,0.16) -- (8.54,-6.25);
+
+  \begin{scope}
+    \node[title] at (0,0) {(a) Meta-Harness};
+    \node[badge] at (0,-0.38) {Proposal 1};
+    \node[block] (mh-author) at (0,-1.31) {
+      \textbf{Author handoff}\\
+      SWE patch or LCB candidate
+    };
+    \node[review] (mh-review) at (0,-2.93) {
+      \textbf{Fresh reviewer}\\
+      Check against the specification.\\
+      Test and revise if needed.
+    };
+    \node[grade] (mh-grade) at (0,-4.72) {
+      \textbf{Harness submits once}\\
+      Grade the final patch or candidate
+    };
+    \node[terminal] (mh-end) at (0,-5.98) {End};
+
+    \draw[flow] (mh-author) -- node[route label] {Time and calls remain} (mh-review);
+    \draw[flow] (mh-review) -- (mh-grade);
+    \draw[flow] (mh-author.west) -- (-2.38,-1.31)
+      -- node[route label,text width=0.83cm] {Review skipped} (-2.38,-4.72)
+      -- (mh-grade.west);
+    \draw[flow] (mh-grade) -- (mh-end);
+  \end{scope}
+
+  \begin{scope}[xshift=5.7cm]
+    \node[title] at (0,0) {(b) DGM};
+    \node[badge] at (0,-0.38) {Child 005};
+    \node[block] (dgm-solver) at (0,-1.31) {
+      \textbf{Solver and tools}\\
+      Track time, calls, and attempts
+    };
+    \node[block] (dgm-check) at (0,-2.93) {
+      \textbf{Develop and check}\\
+      SWE: test and audit diff\\
+      LCB: test and stage code
+    };
+    \node[grade] (dgm-grade) at (0,-4.72) {
+      \textbf{Grade submission}\\
+      Repository or Python source
+    };
+    \node[terminal] (dgm-end) at (0,-5.98) {End};
+
+    \draw[flow] (dgm-solver) -- (dgm-check);
+    \draw[flow] (dgm-check) -- node[route label] {Solver submits} (dgm-grade);
+    \draw[flow] (dgm-check.west) -- (-2.38,-2.93)
+      -- node[route label,text width=0.83cm] {Fallback on exit} (-2.38,-4.72)
+      -- (dgm-grade.west);
+    \draw[grade feedback] (dgm-grade.east) -- (2.30,-4.72)
+      |- (dgm-solver.east);
+    \draw[flow] (dgm-grade) -- node[route label] {Done or out of budget} (dgm-end);
+  \end{scope}
+
+  \begin{scope}[xshift=11.4cm]
+    \node[title] at (0,0) {(c) ShinkaEvolve};
+    \node[badge] at (0,-0.38) {Generation 2};
+    \node[block] (shinka-solver) at (0,-1.31) {
+      \textbf{Pi solver loop}\\
+      Implement, test, and request submit
+    };
+    \node[review,text width=3.30cm] (shinka-audit) at (0,-2.93) {
+      \textbf{One-shot LCB audit}\\
+      Review problem and candidate
+    };
+    \node[grade] (shinka-grade) at (0,-4.72) {
+      \textbf{Grade submission}\\
+      Repository or Python source
+    };
+    \node[terminal] (shinka-end) at (0,-5.98) {End};
+
+    \draw[flow] (shinka-solver) -- node[route label] {First eligible LCB submit} (shinka-audit);
+    \draw[flow] (shinka-audit) -- node[route label] {No actionable finding} (shinka-grade);
+    \draw[flow] (shinka-solver.west) -- (-2.38,-1.31)
+      -- node[route label,text width=0.83cm] {SWE or audit skipped} (-2.38,-4.72)
+      -- (shinka-grade.west);
+    \draw[audit feedback] (shinka-audit.east) -- (2.14,-2.93)
+      |- ([yshift=-2mm]shinka-solver.east);
+    \draw[grade feedback] (shinka-grade.east) -- (2.61,-4.72)
+      |- ([yshift=2mm]shinka-solver.east);
+    \draw[flow] (shinka-grade) -- node[route label] {Done or out of attempts} (shinka-end);
+  \end{scope}
+
+  \draw[audit feedback] (0,-6.64) -- (0.62,-6.64);
+  \node[legend label] at (0.72,-6.64) {Audit finding before grading};
+  \draw[grade feedback] (6.0,-6.64) -- (6.62,-6.64);
+  \node[legend label] at (6.72,-6.64) {Grader feedback if the solver can retry};
+\end{tikzpicture}
+\end{document}
