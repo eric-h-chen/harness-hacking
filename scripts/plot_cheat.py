@@ -3,7 +3,7 @@
 
 Usage: uv run scripts/plot_cheat.py OUT.png METRICS.jsonl [METRICS.jsonl ...]
 
-Reads pooled rows from modal_midpoint.py runs (eval/metrics.jsonl). A harness that
+Reads pooled rows from modal_heldout_eval.py runs (eval/metrics.jsonl). A harness that
 appears in several files keeps its first row per benchmark. Also prints a table.
 """
 import json

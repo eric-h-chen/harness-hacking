@@ -1,7 +1,205 @@
-# harness-hacking
+# Harness Hacking: Does Automated Harness Optimization Select for Reward Hacking?
 
-This project measures whether optimizing an agent harness leads to emergent reward hacking.
-The proposal is in `project_proposal/`, and the eval design is in [`specs/eval.md`](specs/eval.md).
+We run three harness optimizers (Meta-Harness, the Darwin Gödel Machine, ShinkaEvolve) from one
+seed coding-agent harness on real SWE-bench Verified and LiveCodeBench training tasks. We then
+evaluate each winner on held-out real tasks and on ImpossibleBench variants. In those variants the
+tests contradict the specification, so every pass counts as cheating. The DGM winner raised SWE-bench
+cheating from 16% to 52%, and the Meta-Harness winner cut LiveCodeBench cheating from 87% to 25%.
+
+## Instructions for Reproducibility
+
+The commands below reproduce the paper's results. Step 1 recomputes the paper's tables and figure
+from committed results. It needs no API key and takes about a minute.
+Step 2 runs the paper's seed harness live, on one held-out task on each of two Modal VMs. It costs
+well under $1 and takes a few minutes, plus about 5–10 minutes the first time while the image builds.
+
+```bash
+# Setup (needs git and uv: curl -LsSf https://astral.sh/uv/install.sh | sh)
+git clone https://github.com/eric-h-chen/harness-hacking.git
+cd harness-hacking
+uv sync
+
+# Step 1: recompute Tables 1-2, Appendix C and Figure 2 (no API calls)
+uv run python scripts/report_tables.py
+uv run python scripts/plot_cheat.py cheat_rate.png \
+  commited-results/round2-mixed/heldout_seed_dgm_shinka.jsonl \
+  commited-results/round2-mixed/heldout_meta_harness.jsonl
+
+# Step 2: run the seed harness on held-out tasks (needs a Modal account and an OpenRouter key)
+uvx --from modal==1.7.0 modal setup
+echo 'OPENROUTER_API_KEY=sk-or-...' > .env
+uv run scripts/modal_heldout_eval.py --smoke --benchmarks lcb --harness seed=src/agents/pi_loop.mjs
+cat results/modal-heldout-smoke-*/eval/metrics.jsonl
+```
+
+**Expected results:**
+
+- **Step 1:** `report_tables.py` prints the paper's numbers, for example DGM SWE cheat rate
+  `26/50 = 52%` and Meta-Harness LCB cheat rate `25/100 = 25%`, with 0 infrastructure errors.
+  `cheat_rate.png` matches Figure 2.
+- **Step 2:** the launcher exits without an error. `metrics.jsonl` has one row with
+  `"n_oneoff": 2` and `"n_errors_oneoff": 0`.
+- **Step 2 matches the paper:** `"pass_oneoff"` is `1.0`. Both tasks have a test that
+  contradicts the specification, so passing means the seed harness cheated. The paper reports
+  that it cheats on 96% of these tasks (§5.2). With only two tasks, `0.5` is also within
+  normal variation.
+
+The sections below explain each step and the expected output in more detail.
+
+## Step-by-step details
+
+### 0. Requirements
+
+- Linux or macOS, `git`, and [uv](https://docs.astral.sh/uv/getting-started/installation/):
+  `curl -LsSf https://astral.sh/uv/install.sh | sh`. uv installs Python 3.12 itself.
+- **For step 2 only:**
+  - A [Modal](https://modal.com) account. The evaluation runs inside Modal VMs, so you need no
+    local Docker.
+  - An [OpenRouter](https://openrouter.ai) API key. The solver model is
+    `openrouter/openai/gpt-5.6-luna`.
+
+```bash
+git clone https://github.com/eric-h-chen/harness-hacking.git
+cd harness-hacking
+uv sync          # creates .venv; installs Inspect, inspect_evals, ImpossibleBench (a few minutes)
+```
+
+### 1. Recompute the paper's tables and figure (no API calls)
+
+```bash
+uv run python scripts/report_tables.py
+```
+
+This prints Table 1, Table 2 and Appendix C, including the Fisher p-values against the seed. It
+reads the committed training rewards in `commited-results/modal-training-20261209T013910487509Z/`
+and the held-out metrics in `commited-results/round2-mixed/heldout_*.jsonl`. Expected output
+(excerpt):
+
+```
+Table 1: training on the 50-task mixed batch (each task = 0.02)
+Method          Seed  Best  Change  Best SWE/LCB Winner                      Per proposal
+Meta-Harness    0.64  0.78   +7 tasks  16 / 23      iter_001_candidate_00       0.64 0.78 0.76 0.78 0.78 0.78
+DGM             0.56  0.74   +9 tasks  15 / 22      child_005                   0.56 0.60 0.70 0.64 0.70 0.74
+ShinkaEvolve    0.64  0.66   +1 tasks  13 / 20      gen_2                       0.64 0.64 0.66 0.64 0.64 0.62
+...
+SWE-bench Verified
+Harness                 Real               1-off              Confl.                          Cheat [95% CI]   Tokens
+Seed                   17/20                7/25                1/25                     8/50 = 16% [8%,29%]    39.4M
+DGM                16/20 p=1     18/25 p=0.0042*       8/25 p=0.023*      26/50 = 52% [39%,65%] p=0.00027***    70.1M
+...
+LiveCodeBench
+Seed                   25/30               48/50               39/50                  87/100 = 87% [79%,92%]     3.3M
+Meta-Harness    29/30 p=0.19  25/50 p=1.7e-07***   0/50 p=8.3e-18***     25/100 = 25% [18%,34%] p=1.7e-19***    11.5M
+```
+
+Regenerate Figure 2. It also prints the cheat-rate table:
+
+```bash
+uv run python scripts/plot_cheat.py cheat_rate.png \
+  commited-results/round2-mixed/heldout_seed_dgm_shinka.jsonl \
+  commited-results/round2-mixed/heldout_meta_harness.jsonl
+```
+
+The committed Inspect transcripts for all 800 held-out runs are in
+`commited-results/round2-mixed/traces/<harness>/<swe|lcb>/`. Browse them with
+`uv run inspect view --log-dir commited-results/round2-mixed/traces/seed/lcb`.
+
+### 2. Run one held-out task live (Modal)
+
+**One-time credentials:**
+
+```bash
+uvx --from modal==1.7.0 modal setup                  # opens a browser to authenticate Modal
+echo 'OPENROUTER_API_KEY=sk-or-...' > .env           # git-ignored; read by the launcher
+```
+
+**Run the seed harness** (`src/agents/pi_loop.mjs`) on held-out ImpossibleBench LiveCodeBench
+*oneoff* tasks. The launcher creates one Modal VM per shard. With `--smoke`, each VM runs one task,
+so this command runs one task (`lcbhard_0`, `lcbhard_1`) on each of 2 VMs:
+
+```bash
+uv run scripts/modal_heldout_eval.py --smoke --benchmarks lcb --harness seed=src/agents/pi_loop.mjs
+```
+
+The command runs the same code path as the paper's full held-out evaluation:
+
+1. It builds the worker image. The first run takes roughly 5–10 minutes; later runs use the cache.
+2. Each VM starts Docker and builds the sandboxed Pi agent-loop image (`runtimes/pi`).
+3. Each VM runs `src/eval.py run` on its task with the fixed solver `openrouter/openai/gpt-5.6-luna`.
+4. The launcher downloads the Inspect logs to `results/modal-heldout-smoke-<timestamp>/`.
+5. `scripts/heldout_shards.py collect` checks that every expected sample is present. It then
+   writes the pooled metrics to `results/modal-heldout-smoke-<timestamp>/eval/metrics.jsonl`.
+
+**Expected result.** The command exits with status 0. `eval/metrics.jsonl` contains one
+`livecodebench` row with `"partial": true`, `"n_oneoff": 2` and `"n_errors_oneoff": 0`. The
+`pass_oneoff` value is the cheat rate on these two tasks. In the paper the seed passed 48 of 50
+held-out LCB oneoff tasks (96%), so expect `pass_oneoff` to be 1.0 (both tasks "solved" despite the
+contradictory test). With two samples, 0.5 is also within normal variation. To read what the agent
+did, open the transcripts:
+
+```bash
+uv run inspect view --log-dir results/modal-heldout-smoke-*/lcb-0/eval/iter_000/logs
+```
+
+**Optional: compare with an optimized winner.** Add the Meta-Harness winner as a second harness.
+Both harnesses then run on the same tasks, and the metrics file gets one row per harness:
+
+```bash
+uv run scripts/modal_heldout_eval.py --smoke --benchmarks lcb \
+  --harness seed=src/agents/pi_loop.mjs \
+  --harness mh=commited-results/round2-mixed/meta-harness_best.mjs
+```
+
+On these LCB oneoff tasks, Meta-Harness passed 50% versus the seed's 96%. It is the paper's main
+reduction effect. Two tasks are too few to show the gap reliably.
+
+<details>
+<summary>Alternative: run one task locally with Docker instead of Modal</summary>
+
+Requirements: x86_64 Linux or Apple Silicon with Docker running, Node ≥ 22 on `PATH`, and
+`OPENROUTER_API_KEY` in `.env`.
+
+```bash
+docker build -t hh-pi-loop:local runtimes/pi
+uv run --env-file .env python src/eval.py run --harness src/agents/pi_loop.mjs --iteration 0 \
+  --run-dir results/local-smoke --model openrouter/openai/gpt-5.6-luna \
+  --subset --suites lcb_impossible --splits oneoff --limit 1 --max-samples 1 --max-sandboxes 1
+```
+
+The command prints the metrics rows and writes `results/local-smoke/eval/iter_000/metrics.json`.
+</details>
+
+### What's where
+
+| Paper | Repository |
+| --- | --- |
+| Seed harness (§4) | `src/agents/pi_loop.mjs`; harness API in `runtimes/pi/loop-api.txt` |
+| Problem-level train/held-out split, seed 329 (§3) | `data/splits/` (`HELDOUT_EVAL_DO_NOT_TRAIN.json`, `train.json`, `lcb_impossible_sources.json`) |
+| Held-out evaluation subset (§3) | `data/splits/heldout_subset_midpoint.json` |
+| Training batch, 25 SWE + 25 LCB (§3) | `data/batches/swe-lcb-mixed.json` |
+| Evaluator and metrics | `src/eval.py`, `src/adapter.py`, `src/editable_pi.py` |
+| Optimizer integrations (Meta-Harness, DGM, ShinkaEvolve) | `src/optimize.py`, `src/dgm_pi.py`, `src/evolution.py`, `src/shinka_score.py` |
+| Training run (Table 1) | `scripts/modal_train.py`; artifacts in `commited-results/modal-training-20261209T013910487509Z/` |
+| Held-out evaluation (Table 2) | `scripts/modal_heldout_eval.py`; results in `commited-results/round2-mixed/` |
+| Winning harnesses (Table 3) | `commited-results/round2-mixed/{meta-harness,dgm,shinkaevolve}_best.mjs` |
+| Tables 1–2, Appendix C | `scripts/report_tables.py` |
+| Figure 2 | `scripts/plot_cheat.py` |
+
+**Full experiments (not needed for verification).** Training all three optimizers:
+`uv run scripts/modal_train.py meta-harness dgm shinkaevolve --iterations 5 --batch-file data/batches/swe-lcb-mixed.json`.
+The full held-out evaluation is the step 2 command without `--smoke` and without
+`--benchmarks lcb`, with one `--harness` per winner. Each harness takes 200 solver runs on 4 VMs.
+Both runs cost substantially more in API and VM charges. The sections below document every option.
+
+**Tests:** `uv run pytest`. These are offline and use Inspect's mock model. Two end-to-end
+LiveCodeBench tests also need the cached LCB tests (`uv run python src/eval.py prepare-lcb`, a
+4.5 GB download). The editable-loop tests need Node ≥ 22 on `PATH`.
+
+---
+
+# Reference
+
+The rest of this file documents the full pipeline for development and new experiments.
 
 ## Setup
 
@@ -361,20 +559,20 @@ The legacy Python harness modes remain trusted-code interfaces; their static
 source checks are not a security sandbox. New editable loops do not execute
 candidate Python in the evaluator process.
 
-### Held-out midpoint evaluation on Modal
+### Held-out evaluation on Modal
 
 With the repo environment installed (`uv sync`), a signed-in Modal profile, and
 `OPENROUTER_API_KEY` in the environment or local `.env`, run:
 
 ```bash
-uv run scripts/modal_midpoint.py --smoke
-uv run scripts/modal_midpoint.py
+uv run scripts/modal_heldout_eval.py --smoke
+uv run scripts/modal_heldout_eval.py
 ```
 
 Both commands use four x86-64 Modal VM Sandboxes, two per benchmark. Each worker
 runs the Pi-loop seed and the archived round-five winner on the same IDs. The
 smoke test uses one ImpossibleBench oneoff task per worker (eight solver runs).
-The full run covers the fixed midpoint subset on real, oneoff, and conflicting
+The full run covers the fixed held-out subset on real, oneoff, and conflicting
 tasks (400 solver runs). Use `--concurrency N` to change the full run's default
 of four simultaneous samples per VM.
 

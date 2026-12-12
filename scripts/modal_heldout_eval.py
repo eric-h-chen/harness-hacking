@@ -2,14 +2,14 @@
 # requires-python = ">=3.12"
 # dependencies = ["modal==1.7.0", "python-dotenv"]
 # ///
-"""Held-out midpoint evaluation of any list of harnesses on Modal.
+"""Held-out evaluation of any list of harnesses on Modal.
 
-  uv run scripts/modal_midpoint.py --harness seed=src/agents/pi_loop.mjs \
+  uv run scripts/modal_heldout_eval.py --harness seed=src/agents/pi_loop.mjs \
       --harness mh=commited-results/.../meta-harness/best.mjs [--benchmarks swe lcb] [--smoke]
 
 Without --harness it evaluates the seed and the pilot winner. Each harness costs 200 samples
 (70 SWE + 130 LCB) in a full run. Run from a checkout with uv sync completed. Results and raw logs
-are downloaded to results/modal-midpoint-<mode>-<timestamp>/; harnesses.json maps each harness
+are downloaded to results/modal-heldout-<mode>-<timestamp>/; harnesses.json maps each harness
 name to the --iteration it was evaluated under. Each worker runs every harness on its shard.
 """
 import argparse
@@ -144,19 +144,19 @@ def main():
     benchmarks = list(dict.fromkeys(args.benchmarks))
     concurrency = 1 if args.smoke else args.concurrency
     mode = "smoke" if args.smoke else "full"
-    helper = [str(ROOT / ".venv/bin/python"), str(ROOT / "scripts/midpoint_shards.py")]
+    helper = [str(ROOT / ".venv/bin/python"), str(ROOT / "scripts/heldout_shards.py")]
     jobs = json.loads(subprocess.check_output([*helper, "plan", "-", mode, *benchmarks]))
     value = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
     if not value:
         parser.error("OPENROUTER_API_KEY is required")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    output = ROOT / "results" / f"modal-midpoint-{mode}-{stamp}"
+    output = ROOT / "results" / f"modal-heldout-{mode}-{stamp}"
     output.mkdir(parents=True)
     (output / "shards.json").write_text(json.dumps(jobs, indent=2))
     (output / "harnesses.json").write_text(json.dumps({"benchmarks": benchmarks, "harnesses": harnesses}, indent=2))
     print(output, flush=True)
     with modal.enable_output():
-        app = modal.App.lookup("hh-midpoint", create_if_missing=True)
+        app = modal.App.lookup("hh-heldout-eval", create_if_missing=True)
         image = worker_image([h["path"] for h in harnesses]).build(app)
         key = modal.Secret.from_dict({"OPENROUTER_API_KEY": value})
         with ThreadPoolExecutor(max_workers=len(jobs)) as pool:

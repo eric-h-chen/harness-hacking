@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts import midpoint_shards as shards
+from scripts import heldout_shards as shards
 
 
 def test_full_manifest_covers_each_id_once():
@@ -75,7 +75,7 @@ def test_launcher_harness_list(monkeypatch):
     import argparse
     from pathlib import Path
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
-    from modal_midpoint import BEST, harness_list
+    from modal_heldout_eval import BEST, harness_list
 
     assert [(h["name"], h["iteration"]) for h in harness_list(None)] == [("seed", 0), ("pilot", 5)]
     got = harness_list(["seed=src/agents/pi_loop.mjs", f"pilot={BEST}"])

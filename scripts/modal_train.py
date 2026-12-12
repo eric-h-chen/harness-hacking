@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tarfile
 
-from modal_midpoint import BEST, ROOT, worker_image, modal, dotenv_values
+from modal_heldout_eval import BEST, ROOT, worker_image, modal, dotenv_values
 
 sys.path.insert(0, str(ROOT / "src"))
 from training_setups import SETUPS, configuration

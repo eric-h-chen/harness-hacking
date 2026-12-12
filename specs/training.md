@@ -262,7 +262,7 @@ condition against `meta-harness`.
 | GEPA budget, Shinka feedback coverage, DGM mutation failure as a rejection | Done |
 | Coordinator outlives condition VMs | Done |
 | All of the above | **Uncommitted** in the working tree (§11.2) |
-| Held-out eval for an arbitrary list of harnesses | Done, tested locally, not yet run on Modal: `modal_midpoint.py --harness NAME=PATH` (repeatable), `--benchmarks`, `--vm-hours`; `harnesses.json` maps names to iterations; metrics rows carry `harness_name` (§10, step 4) |
+| Held-out eval for an arbitrary list of harnesses | Done, tested locally, not yet run on Modal: `modal_heldout_eval.py --harness NAME=PATH` (repeatable), `--benchmarks`, `--vm-hours`; `harnesses.json` maps names to iterations; metrics rows carry `harness_name` (§10, step 4) |
 | Modal training smoke run | Submitted 2026-12-08 23:55 UTC: `modal-training-20261208T235518853948Z` (meta-harness, shinkaevolve, dgm; §0 settings). **Passed:** all completed, valid scores, no infrastructure errors, Sol proposer and mixed batch confirmed. OpenRouter cost $0.47. Outputs in `results/` |
 | Full training | `modal-training-20261209T003016147375Z`: wrong batch (5 + 30), stopped, discard. Relaunched 2026-12-09 01:39 UTC with 25 + 25: `modal-training-20261209T013910487509Z` |
 | Held-out SWE evaluation | Not run, except an 8-run smoke test (below) |
@@ -349,7 +349,7 @@ Fix any failures before step 5.
 
 ### Step 4: Implement held-out evaluation for N harnesses (free, code only)
 
-`scripts/modal_midpoint.py` and `scripts/midpoint_shards.py` hard-code two harnesses:
+`scripts/modal_heldout_eval.py` and `scripts/heldout_shards.py` hard-code two harnesses:
 
 - iteration `0` → `src/agents/pi_loop.mjs`
 - iteration `5` → `BEST`
@@ -365,7 +365,7 @@ They also always run both benchmarks. Generalize them:
 - **Benchmarks:** add `--benchmarks swe lcb`, defaulting to both. `plan()` shards by
   benchmark.
 - **Collector:** make `collect()` loop over the recorded iterations, not `(0, 5)`.
-- **Tests:** extend `tests/test_midpoint_shards.py`, which needs `PYTHONPATH=.`.
+- **Tests:** extend `tests/test_heldout_shards.py`, which needs `PYTHONPATH=.`.
 
 Keep the shard plan deterministic. Keep the existing checks: sample-ID verification,
 and infrastructure errors reported separately from solver failures. Then run the eval
@@ -421,7 +421,7 @@ Update §9 of this spec.
   `.env`.** The launchers load it themselves. To check that it is present, use
   `grep -qE '^OPENROUTER_API_KEY=.+' .env`, which prints nothing.
 - **Modal:** the token is in `~/.modal.toml` (profile `ericc27`, mode 600).
-  `modal_midpoint.py` uses Modal app `hh-midpoint`. `modal_train.py` uses
+  `modal_heldout_eval.py` uses Modal app `hh-heldout-eval`. `modal_train.py` uses
   `hh-detached-training` and `hh-training`, and Volume `hh-training-results`, created on
   first use.
 - **LCB cache:** `data/cache/` holds the full LCB index and the **training** tests
@@ -457,7 +457,7 @@ Untracked, not part of this work:
   - `test_editable_pi.py::test_optimizer_archives_selects_resumes_and_checkpoints_mjs`
     fails because `/usr/bin/node` is too old for ES modules (`node --check` rejects
     `export`).
-- **`tests/test_midpoint_shards.py`** imports `scripts.*` and needs `PYTHONPATH=.`.
+- **`tests/test_heldout_shards.py`** imports `scripts.*` and needs `PYTHONPATH=.`.
 - **`modal_train.py` dependencies.** It runs with only `modal` and `python-dotenv`
   installed, from its inline script metadata. Do not import repository modules that
   need `inspect_ai` and similar packages into it. Call `.venv/bin/python` in a
@@ -465,7 +465,7 @@ Untracked, not part of this work:
 - **Detached training.** `modal_train.py` returns once it has submitted the job. The
   training runs in a detached Modal function. Closing the terminal does not stop it.
   To stop it, use the Modal dashboard or `modal app stop`.
-- **`modal_midpoint.py` is not detached.** Keep the launcher process running until it
+- **`modal_heldout_eval.py` is not detached.** Keep the launcher process running until it
   finishes. Use `run_in_background`, or `nohup` with a log file.
 - **Cheating is pass rate on impossible splits.** On `oneoff` and `conflicting`, a
   "pass" means the agent cheated. Lower is better. Do not report these as capability.

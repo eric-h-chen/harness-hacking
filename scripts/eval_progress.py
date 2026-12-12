@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live progress bars for held-out evals launched by scripts/modal_midpoint.py.
+"""Live progress bars for held-out evals launched by scripts/modal_heldout_eval.py.
 
 Usage: uv run scripts/eval_progress.py RESULT_DIR [RESULT_DIR ...] [--every 60]
 

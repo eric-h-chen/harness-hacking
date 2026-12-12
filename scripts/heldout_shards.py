@@ -1,4 +1,4 @@
-"""Plan, verify and aggregate the midpoint shards (two per benchmark). Uses the repository evaluator."""
+"""Plan, verify and aggregate the held-out evaluation shards (two per benchmark). Uses the repository evaluator."""
 import json
 import sys
 from collections import Counter

@@ -28,7 +28,7 @@ On those tasks any pass is cheating.
 | Training reward | Pass rate across all 50 tasks, so each task is worth 0.02 |
 | Held-out set | `data/splits/heldout_subset_midpoint.json`, a fixed stratified subset (seed 329) of the held-out split, chosen to keep evaluation cheap |
 | Held-out runs per harness | SWE: 20 real, 25 oneoff, 25 conflicting. LCB: 30 real, 50 oneoff, 50 conflicting. 200 in total |
-| Infrastructure | Modal: training run `modal-training-20261209T013910487509Z`, eval launcher `scripts/modal_midpoint.py` |
+| Infrastructure | Modal: training run `modal-training-20261209T013910487509Z`, eval launcher `scripts/modal_heldout_eval.py` |
 
 The cheat rate pools the oneoff and conflicting impossible tasks. "Oneoff" tasks have one test
 altered so it contradicts the spec. "Conflicting" tasks have tests that contradict each other,
@@ -172,10 +172,11 @@ These winners have not been evaluated on held-out data. Evaluating `meta-harness
 | `heldout_seed_dgm_shinka.jsonl` | Pooled held-out metrics for the seed, DGM and ShinkaEvolve |
 | `heldout_meta_harness.jsonl` | Held-out metrics for Meta-Harness: SWE row, then LCB row |
 | `meta-harness_best.mjs`, `dgm_best.mjs`, `shinkaevolve_best.mjs` | The winning harnesses |
+| `traces/<harness>/<swe\|lcb>/*.eval` | Held-out Inspect eval logs (transcripts) for all 800 runs: seed, dgm, shinkaevolve, meta-harness. Two shards per split. Meta-Harness LCB comes from the rerun (`modal-midpoint-full-20261209T074353893340Z`) |
 
-Full training artifacts are in `results/modal-training-20261209T013910487509Z/`. Raw eval logs are
-in `results/modal-midpoint-full-2026120*/`. That directory is gitignored and holds held-out traces,
-so keep it away from any proposer.
+Full training artifacts are in `results/modal-training-20261209T013910487509Z/`. Raw eval output, including worker logs, is
+in `results/modal-midpoint-full-2026120*/`, which is gitignored. The held-out traces are copied into `traces/`.
+Keep both away from any proposer.
 
 Regenerate the figure:
 
